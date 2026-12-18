@@ -1,0 +1,67 @@
+import argparse
+import sys
+from pathlib import Path
+
+
+def main():
+    if sys.argv[1:2] == ["benchmark"]:
+        from .benchmark import main as benchmark
+
+        return benchmark(sys.argv[2:])
+    parser = argparse.ArgumentParser(
+        prog="svvarm",
+        description="Local MCP coordinator. Use svvarm benchmark --help for the synthetic evaluation.",
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, help_text in [
+        ("init", "Create new project-only Codex and Claude MCP configs"),
+        ("config", "Print configuration snippets"),
+    ]:
+        cmd = commands.add_parser(name, help=help_text)
+        cmd.add_argument("project", type=Path, nargs="?", default=Path.cwd())
+    mcp = commands.add_parser("mcp", help="Start a local stdio MCP server")
+    mcp.add_argument("--agent", required=True)
+    mcp.add_argument("--db", required=True, type=Path)
+    dashboard = commands.add_parser(
+        "dashboard", help="Read-only local monitor with a synthetic demo"
+    )
+    dashboard.add_argument("--db", type=Path)
+    dashboard.add_argument("--port", type=int, default=8732)
+    commands.add_parser("benchmark", help="Run the synthetic swarm evaluation")
+    replay = commands.add_parser(
+        "replay", help="Replay the seed-37 simulation in a NEW database"
+    )
+    replay.add_argument("--db", type=Path, required=True)
+    replay.add_argument(
+        "--savant",
+        action="store_true",
+        help="Deliver verified saved Savant routes instead of local rules",
+    )
+    args = parser.parse_args()
+    if args.command in ("init", "config"):
+        from .connect import configs, init
+
+        if args.command == "init":
+            return init(args.project)
+        for name, body in configs(args.project).items():
+            print(name, body, sep="\n")
+    if args.command == "mcp":
+        import anyio
+
+        from .server import serve
+
+        anyio.run(serve, args.db, args.agent)
+    if args.command == "replay":
+        import json
+
+        from .replay import replay
+
+        print(json.dumps(replay(args.db, args.savant), indent=2))
+    if args.command == "dashboard":
+        from .dashboard import run
+
+        run(args.port, args.db)
+
+
+if __name__ == "__main__":
+    main()

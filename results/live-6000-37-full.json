@@ -1,0 +1,129 @@
+{
+  "method": "full",
+  "seed": 37,
+  "events": 6000,
+  "agents": 100,
+  "pending": 24,
+  "targets": 12,
+  "visible": 6000,
+  "estimated_tokens": 106862,
+  "covered": 12,
+  "model": "subq-savant-1.4",
+  "live": true,
+  "sha256": "e6da76325a18693258f70b67f10e024c469bb2a108eca448852be549fc451860",
+  "started": "2026-12-18T19:55:17.529762+00:00",
+  "grade": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "alerts": [
+    {
+      "agent": "Gemini-19",
+      "source": 648,
+      "relay": 3846,
+      "plan": 5978,
+      "recommendation": "Reconcile expected bytes with published KiB before reading."
+    },
+    {
+      "agent": "Codex-45",
+      "source": 1507,
+      "relay": 5591,
+      "plan": 5979,
+      "recommendation": "Reconcile expected seconds with published ms before reading."
+    },
+    {
+      "agent": "Atlas-68",
+      "source": 937,
+      "relay": 4737,
+      "plan": 5983,
+      "recommendation": "Reconcile expected percent with published fraction before reading."
+    },
+    {
+      "agent": "Gemini-59",
+      "source": 3148,
+      "relay": 4240,
+      "plan": 5985,
+      "recommendation": "Reconcile expected KiB with published bytes before reading."
+    },
+    {
+      "agent": "Claude-98",
+      "source": 359,
+      "relay": 922,
+      "plan": 5986,
+      "recommendation": "Reconcile expected radians with published degrees before reading."
+    },
+    {
+      "agent": "Atlas-08",
+      "source": 2527,
+      "relay": 4509,
+      "plan": 5987,
+      "recommendation": "Reconcile expected seconds with published ms before reading."
+    },
+    {
+      "agent": "Atlas-92",
+      "source": 2807,
+      "relay": 3208,
+      "plan": 5989,
+      "recommendation": "Reconcile expected percent with published fraction before reading."
+    },
+    {
+      "agent": "Atlas-16",
+      "source": 5385,
+      "relay": 5727,
+      "plan": 5992,
+      "recommendation": "Reconcile expected percent with published fraction before reading."
+    },
+    {
+      "agent": "Claude-34",
+      "source": 1639,
+      "relay": 4116,
+      "plan": 5993,
+      "recommendation": "Reconcile expected mm with published inches before reading."
+    },
+    {
+      "agent": "Atlas-52",
+      "source": 33,
+      "relay": 308,
+      "plan": 5997,
+      "recommendation": "Reconcile expected fraction with published percent before reading."
+    },
+    {
+      "agent": "Codex-61",
+      "source": 911,
+      "relay": 3342,
+      "plan": 5999,
+      "recommendation": "Reconcile expected radians with published degrees before reading."
+    },
+    {
+      "agent": "Atlas-04",
+      "source": 785,
+      "relay": 1002,
+      "plan": 6000,
+      "recommendation": "Reconcile expected bytes with published KiB before reading."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 106666,
+    "completion_tokens": 6524,
+    "total_tokens": 113190
+  },
+  "seconds": 46.75
+}

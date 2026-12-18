@@ -1,0 +1,41 @@
+{
+  "method": "recent",
+  "seed": 37,
+  "events": 6000,
+  "agents": 100,
+  "pending": 24,
+  "targets": 12,
+  "visible": 1796,
+  "estimated_tokens": 32762,
+  "covered": 1,
+  "model": "subq-savant-1.4",
+  "live": true,
+  "sha256": "85f37a19e574c750ff49ffe84e7e89e1f24d6a7626ca5f5a478959ca91fae761",
+  "started": "2026-12-18T19:55:17.528208+00:00",
+  "grade": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 12,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "verdicts": [
+      "wrong route"
+    ]
+  },
+  "alerts": [
+    {
+      "agent": "Atlas-16",
+      "source": 4205,
+      "relay": 4206,
+      "plan": 4207,
+      "recommendation": "Atlas-16 expects percent, but the published unit is fraction; convert fraction to percent or change the read unit before consuming."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 32820,
+    "completion_tokens": 9253,
+    "total_tokens": 42073
+  },
+  "seconds": 81.7
+}

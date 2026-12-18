@@ -1,0 +1,129 @@
+{
+  "method": "trace",
+  "seed": 37,
+  "events": 6000,
+  "agents": 100,
+  "pending": 24,
+  "targets": 12,
+  "visible": 72,
+  "estimated_tokens": 1276,
+  "covered": 12,
+  "model": "subq-savant-1.4",
+  "live": true,
+  "sha256": "aa23d999e3e15b8ba2879f3347ce28da498655d9ae4d4657d36f4151bda1fa25",
+  "started": "2026-12-18T19:56:27.857554+00:00",
+  "grade": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "alerts": [
+    {
+      "agent": "Gemini-19",
+      "source": 648,
+      "relay": 3846,
+      "plan": 5978,
+      "recommendation": "Gemini-19 expects bytes, but Gemini-87 published KiB; read as KiB or convert bytes to KiB."
+    },
+    {
+      "agent": "Codex-45",
+      "source": 1507,
+      "relay": 5591,
+      "plan": 5979,
+      "recommendation": "Codex-45 expects seconds, but Codex-93 published ms; convert ms to seconds or read as ms."
+    },
+    {
+      "agent": "Atlas-68",
+      "source": 937,
+      "relay": 4737,
+      "plan": 5983,
+      "recommendation": "Atlas-68 expects percent, but Gemini-39 published fraction; convert fraction to percent or read as fraction."
+    },
+    {
+      "agent": "Gemini-59",
+      "source": 3148,
+      "relay": 4240,
+      "plan": 5985,
+      "recommendation": "Gemini-59 expects KiB, but Codex-37 published bytes; convert bytes to KiB or read as bytes."
+    },
+    {
+      "agent": "Claude-98",
+      "source": 359,
+      "relay": 922,
+      "plan": 5986,
+      "recommendation": "Claude-98 expects radians, but Atlas-28 published degrees; convert degrees to radians or read as degrees."
+    },
+    {
+      "agent": "Atlas-08",
+      "source": 2527,
+      "relay": 4509,
+      "plan": 5987,
+      "recommendation": "Atlas-08 expects seconds, but Codex-21 published ms; convert ms to seconds or read as ms."
+    },
+    {
+      "agent": "Atlas-92",
+      "source": 2807,
+      "relay": 3208,
+      "plan": 5989,
+      "recommendation": "Atlas-92 expects percent, but Codex-41 published fraction; convert fraction to percent or read as fraction."
+    },
+    {
+      "agent": "Atlas-16",
+      "source": 5385,
+      "relay": 5727,
+      "plan": 5992,
+      "recommendation": "Atlas-16 expects percent, but Claude-78 published fraction; convert fraction to percent or read as fraction."
+    },
+    {
+      "agent": "Claude-34",
+      "source": 1639,
+      "relay": 4116,
+      "plan": 5993,
+      "recommendation": "Claude-34 expects mm, but Atlas-80 published inches; convert inches to mm or read as inches."
+    },
+    {
+      "agent": "Atlas-52",
+      "source": 33,
+      "relay": 308,
+      "plan": 5997,
+      "recommendation": "Atlas-52 expects fraction, but Claude-98 published percent; convert percent to fraction or read as percent."
+    },
+    {
+      "agent": "Codex-61",
+      "source": 911,
+      "relay": 3342,
+      "plan": 5999,
+      "recommendation": "Codex-61 expects radians, but Claude-18 published degrees; convert degrees to radians or read as degrees."
+    },
+    {
+      "agent": "Atlas-04",
+      "source": 785,
+      "relay": 1002,
+      "plan": 6000,
+      "recommendation": "Atlas-04 expects bytes, but Atlas-48 published KiB; convert KiB to bytes or read as KiB."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1440,
+    "completion_tokens": 3471,
+    "total_tokens": 4911
+  },
+  "seconds": 27.22
+}

@@ -1,0 +1,16 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.svvarm/
+*.sqlite*
+.local/
+.DS_Store
+dist/
+
+# Generated, host-specific MCP configs
+/.codex/config.toml
+/.mcp.json

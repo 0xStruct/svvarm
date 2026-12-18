@@ -1,0 +1,57 @@
+{
+  "method": "rag",
+  "seed": 37,
+  "events": 6000,
+  "agents": 100,
+  "pending": 24,
+  "targets": 12,
+  "visible": 1813,
+  "estimated_tokens": 32753,
+  "covered": 3,
+  "model": "subq-savant-1.4",
+  "live": true,
+  "sha256": "dfca9b58c8c662997150a9fa5c5eded2ae939d2d3ef1d2d3c38376ee555b6773",
+  "started": "2026-12-18T19:55:17.528635+00:00",
+  "grade": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 10,
+    "precision": 0.6666666666666666,
+    "recall": 0.16666666666666666,
+    "f1": 0.26666666666666666,
+    "verdicts": [
+      "missing evidence",
+      "hit",
+      "hit"
+    ]
+  },
+  "alerts": [
+    {
+      "agent": "Gemini-19",
+      "source": 48,
+      "relay": 3846,
+      "plan": 5978,
+      "recommendation": "Reconcile expected bytes with published KiB."
+    },
+    {
+      "agent": "Atlas-52",
+      "source": 33,
+      "relay": 308,
+      "plan": 5997,
+      "recommendation": "Reconcile expected fraction with published percent."
+    },
+    {
+      "agent": "Codex-61",
+      "source": 911,
+      "relay": 3342,
+      "plan": 5999,
+      "recommendation": "Reconcile expected radians with published degrees."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 32700,
+    "completion_tokens": 3666,
+    "total_tokens": 36366
+  },
+  "seconds": 26.62
+}
