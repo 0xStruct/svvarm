@@ -1,0 +1,89 @@
+# Svvarm implementation plan
+
+Start from [the v0.1 baseline](../README.md) at `cb87aaf`. The next release should help an agent recover the right evidence with fewer repeated tokens, even after a restart. A separate experiment will test whether Savant can find dependencies that the agents never declared.
+
+## Implementation model
+
+Use **GPT-6.3 Astra in Codex with high reasoning** as the default implementer. I would keep one model responsible for changes that span SQLite, MCP delivery and evaluation. Use **GPT-6.2 Sol with medium reasoning** for scoped tasks with clear expected outputs, such as fixtures, UI components and documentation. The phase recommendations below are engineering choices, not results of a model comparison.
+
+Use **Savant 1.4** as the long-context reviewer being evaluated on synthetic material. Keep the benchmark answer key and scoring logic outside its prompts. Keep actual sessions, local memory and project evidence on the machine. Never submit those inputs to the hosted reviewer.
+
+## Starting evidence
+
+- In the [saved full review](../results/live-6000-37-full.json), Savant identified 12 of 12 mismatches using 106,666 input tokens. [Following channel identifiers](../results/live-6000-37-trace.json) matched it with 1,440 input tokens. Local rules also found all 12 with structured fields. Retain this fixture as a regression test.
+- In a local replay across the 12 recipients, the median estimated cost of an inbox read plus three event reads was 717 tokens. Combining the alert and three records in one serialized object measured 400. These are content estimates using cl100k_base, excluding host overhead.
+- The current server repeats unread alerts on each tool response. There are no measured results yet for native compaction frequency, recovery quality or mistakes prevented.
+
+The targets below are proposed acceptance criteria. Record actual measurements alongside them.
+
+## Phase 1 — Measure and reduce repeated context
+
+**Model** · GPT-6.3 Astra, high. **Start here.** Work in [server.py](../svvarm/server.py), [memory.py](../svvarm/memory.py) and [the MCP tests](../tests/test_mcp.py).
+
+- [ ] **1.1** Add a repeatable offline measurement command for the 12 seed-37 recipients. Measure inbox reads, three evidence lookups, default briefing and repeated calls. Record tokenizer, serialization, tool count, median and p95. Separate payload estimates from host-reported token counts.
+- [ ] **1.2** Add a bundled alert read that verifies the recipient and returns the alert with ordered evidence in one database snapshot. Support a size limit and explicit continuation for long evidence.
+- [ ] **1.3** Add opt-in incremental delivery. Track a per-agent change cursor covering new, acknowledged and invalidated alerts. Keep delivery separate from acknowledgement. A retry with the same cursor must be safe. Preserve existing clients during rollout.
+- [ ] **1.4** Test restart, duplicate delivery, concurrent updates and an alert closing during pagination. Keep the existing resource subscription and polling paths working.
+
+**Exit check** · All 12 correct alerts still reach their recipients with complete citations. Target at least 30% lower median payload for the same evidence. An unchanged incremental read repeats no alert bodies.
+
+## Phase 2 — Make memory and intent durable
+
+**Model** · GPT-6.3 Astra, high. Depends on Phase 1.
+
+- [ ] **2.1** Add versioned SQLite migrations. Test upgrades from a populated v0.1 database, a failed migration and a second run. Preserve event IDs, links, owners and acknowledgements.
+- [ ] **2.2** Extend intents with optional objective, affected resources, assumptions, dependencies and completion checks. Keep the existing topic and body sufficient for simple plans.
+- [ ] **2.3** Represent decisions, failed approaches, constraints and verified fixes with evidence, scope and a supersedes link. Retain the old record for audit. Exclude superseded claims from current advice.
+- [ ] **2.4** Add conflict tests for two agents touching the same resource, compatible work on the same topic, revised decisions and previously failed approaches whose assumptions have changed.
+
+**Exit check** · In a two-client handoff, the second agent sees the current decision, why a previous fix failed and who owns the remaining work. Retiring an obsolete fact withdraws its warning.
+
+## Phase 3 — Give each agent a focused briefing and recovery path
+
+**Model** · GPT-6.3 Astra, high. Depends on Phase 2.
+
+- [ ] **3.1** Rank local evidence by active intent, explicit dependency, unresolved conflict and recency. Return the reason for each inclusion. Suppress unrelated activity and duplicated facts.
+- [ ] **3.2** Add a configurable briefing budget. Start with 800 estimated tokens and prioritize blockers, constraints and links to evidence. Report omitted items and support expansion by event ID.
+- [ ] **3.3** Add checkpoint and resume tools. Store objective, verified progress, open obligations, failed attempts and a change cursor. On resume, reconcile the checkpoint with decisions made while the agent was away.
+- [ ] **3.4** Exercise handoffs with two independent MCP clients. Restart one client, supersede an old decision and verify that the returning client receives the correction and a useful next step.
+
+**Exit check** · A restarted agent recovers every required obligation in the seeded cases without replaying the transcript. Report briefing size, missed obligations, irrelevant inclusions and recovery calls. A restart is a proxy for lost context.
+
+**First release candidate** · Ship Phases 1–3 as the local coordination upgrade if the regression checks pass. It remains usable without a provider key.
+
+## Phase 4 — Test what large context adds
+
+**Model** · GPT-6.3 Astra, high for design and scoring. GPT-6.2 Sol, medium for fixture variants. Can start after 1.1.
+
+- [ ] **4.1** Extend [synthetic.py](../svvarm/synthetic.py) with independent scenarios involving renamed components, interacting retry policies, gradual requirement drift and decisions revoked midway. Include compatible lookalikes and cases with insufficient evidence.
+- [ ] **4.2** Separate visible reports from hidden labels. Vary names and event order, remove shared ticket IDs where appropriate and reserve unseen seeds. Label affected agents, valid evidence sets, useful actions and the last point when intervention could help.
+- [ ] **4.3** Extend [benchmark.py](../svvarm/benchmark.py) to compare recent history, BM25, identifier tracing, iterative retrieval, hierarchical summaries and full context. Give each strategy the same visible history up to the decision point. Account for all retrieval and summarization calls.
+- [ ] **4.4** Run offline checks first. For live synthetic trials, pin the reviewer and prompt, record input hashes and compare paired runs across at least three seeds. Report precision, recall, false alerts per agent, evidence validity, latency and total tokens. Include failures and inspect suggested actions separately.
+
+**Decision** · Identify which scenario families benefit from a full review at comparable false-alert rates. Keep the cheaper method wherever it ties. A tie or loss is a useful result.
+
+## Phase 5 — Route and verify proactive interventions
+
+**Model** · GPT-6.3 Astra, high for the router. GPT-6.2 Sol, medium for dashboard work. Depends on Phases 3 and 4.
+
+- [ ] **5.1** Route local findings immediately. In an isolated synthetic run, schedule asynchronous Savant reviews at milestones for the unresolved scenarios identified in Phase 4. Cap requests, tokens and elapsed time. Exercise timeout and offline fallback.
+- [ ] **5.2** Require recipient, active intent, cited event IDs, proposed action and uncertainty. Check citations against the reviewed snapshot. Recheck current ownership and event validity before delivery. Drop stale, duplicate and unsupported findings.
+- [ ] **5.3** Deliver urgent conflicts immediately and batch lower-priority discoveries. Let recipients mark alerts useful, irrelevant or resolved. Preserve the distinction between seeing an alert and resolving a problem.
+- [ ] **5.4** Extend the monitor with trigger, evidence, recipient, delivery time and outcome. Label local rules, synthetic live inference and saved replay distinctly. Test both desktop and mobile layouts.
+
+**Exit check** · A late review cannot revive a withdrawn warning. A provider failure leaves local MCP coordination available. A private marker in a project database never appears in a provider request, log or benchmark export.
+
+## Phase 6 — Measure compaction and task outcomes
+
+**Model** · GPT-6.3 Astra, high for experiment design and review. GPT-6.2 Sol, medium for reports. Depends on Phase 3 for local trials and Phase 5 for the full comparison.
+
+- [ ] **6.1** Build a synthetic coding task with a known prior fix, an updated requirement and end-to-end tests. Replay equivalent workloads with independent agents, shared Markdown, retrieval, local Svvarm and synthetic Svvarm plus Savant.
+- [ ] **6.2** Hold the worker model, host, context budget, workload and stopping conditions fixed within each comparison. Collect worker input, coordinator tokens, tool calls, elapsed time, repeated work, completed requirements and passing tests.
+- [ ] **6.3** Track native compaction events only when the host exposes them. Separately inject controlled resets and measure forgotten constraints, time to resume and duplicate work. Report unavailable native counts as unknown.
+- [ ] **6.4** Compare paired runs and publish a reproducible report with per-run results. Distinguish an alert delivered, a plan changed and a failure actually avoided. Retest the packaged wheel and the two MCP launchers.
+
+**Exit check** · Claim fewer compactions only if measured native counts fall at comparable task quality. Report improved recovery independently. Include combined worker and coordinator costs so a smaller worker prompt cannot hide a more expensive system.
+
+## Verification for each change
+
+Run `uv run pytest -q` and `uv run ruff check svvarm tests`. For dashboard changes run `uv run python tests/browser.py` with the synthetic viewer on port 8732. Before release run `uv build --wheel` and test a fresh installation. Keep private data, secrets, generated host configs and local databases outside Git.

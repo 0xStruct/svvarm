@@ -4,6 +4,8 @@ Svvarm gives MCP agents a shared project memory and individual inboxes. An agent
 
 Shared project memory and routing run locally. A separate synthetic evaluation tests how well SubQ Savant can route findings from plain text. No API key is needed to use the MCP tools, dashboard or replay.
 
+See the [implementation plan](docs/implementation-plan.md) for the next release, proposed benchmarks and model recommendations.
+
 ## Start here
 
 Use Python 3.12 or 3.13 and uv. From the repository root, run
