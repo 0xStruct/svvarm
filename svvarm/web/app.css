@@ -405,6 +405,7 @@ td strong {
   font: 12px var(--mono);
   overflow-wrap: anywhere;
 }
+.cards article small,
 .record small {
   display: block;
   margin-top: 5px;

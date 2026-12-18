@@ -31,14 +31,16 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 ## Phase 2 — Make memory and intent durable
 
-**Model** · GPT-6.3 Astra, high. Depends on Phase 1.
+**Model** · GPT-6.3 Astra, high. **Complete.** See [structured memory and handoffs](../README.md#record-a-decision-and-explain-a-failure).
 
-- [ ] **2.1** Add versioned SQLite migrations. Test upgrades from a populated v0.1 database, a failed migration and a second run. Preserve event IDs, links, owners and acknowledgements.
-- [ ] **2.2** Extend intents with optional objective, affected resources, assumptions, dependencies and completion checks. Keep the existing topic and body sufficient for simple plans.
-- [ ] **2.3** Represent decisions, failed approaches, constraints and verified fixes with evidence, scope and a supersedes link. Retain the old record for audit. Exclude superseded claims from current advice.
-- [ ] **2.4** Add conflict tests for two agents touching the same resource, compatible work on the same topic, revised decisions and previously failed approaches whose assumptions have changed.
+- [x] **2.1** Add versioned SQLite migrations. Test upgrades from a populated v0.1 database, a failed migration and a second run. Preserve event IDs, links, owners and acknowledgements.
+- [x] **2.2** Extend intents with optional objective, affected resources, assumptions, dependencies and completion checks. Keep the existing topic and body sufficient for simple plans.
+- [x] **2.3** Represent decisions, failed approaches, constraints and verified fixes with evidence, scope and a supersedes link. Retain the old record for audit. Exclude superseded claims from current advice.
+- [x] **2.4** Add conflict tests for two agents touching the same resource, compatible work on the same topic, revised decisions and previously failed approaches whose assumptions have changed.
 
 **Exit check** · In a two-client handoff, the second agent sees the current decision, why a previous fix failed and who owns the remaining work. Retiring an obsolete fact withdraws its warning.
+
+**Verified result** · The [two-client MCP test](../tests/test_mcp.py) found the revised decision, failure reason, owner and pending check, then confirmed obsolete alerts disappeared. [Migration tests](../tests/test_migrations.py) exercised populated v0.1 and Phase 1 databases, repeat opens, rollback and retry. The [synthetic replay](../results/context-6000-37.json) retained 12/12 complete routes and a median of 407 bundled response tokens. Estimated tool definition size grew from 1,702 to 2,369 tokens under the same serialization.
 
 ## Phase 3 — Give each agent a focused briefing and recovery path
 

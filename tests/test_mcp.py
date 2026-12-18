@@ -186,3 +186,86 @@ def test_incremental_stdio_restart_and_polling(tmp_path):
             assert not (await call(reader, "get_event", event=1, cursor=2))["changes"]
 
     anyio.run(run, tmp_path / "db")
+
+
+def test_phase_two_handoff(tmp_path):
+    async def run(path):
+        async with client(path, "claude") as owner, client(path, "codex") as next_agent:
+
+            async def publish(kind, body, **fields):
+                return (
+                    await call(
+                        owner,
+                        "publish_memory",
+                        kind=kind,
+                        topic="preview",
+                        scope="stable",
+                        body=body,
+                        evidence="layout.md:5",
+                        **fields,
+                    )
+                )["event"]
+
+            old = await publish("decision", "Use whole inches")
+            failure = await publish(
+                "failed_approach",
+                "Round early",
+                reason="Fractional widths were lost",
+                assumptions={"layout": "v2"},
+            )
+            plan = await call(
+                owner,
+                "announce_intent",
+                topic="preview",
+                scope="stable",
+                body="Implement converter",
+                resources=["convert.py"],
+                objective="Keep precision",
+                completion_checks=["Run layout tests"],
+            )
+            await call(
+                next_agent,
+                "announce_intent",
+                topic="preview",
+                scope="stable",
+                body="Review converter",
+                resources=["tests.py"],
+                assumptions={"layout": "v2"},
+            )
+            previous = await call(next_agent, "check_inbox")
+            assert {a["category"] for a in previous["inbox"]} == {
+                "Decision",
+                "Failed approach",
+            }
+            new = await publish(
+                "decision", "Preserve fractional inches", supersedes=old
+            )
+            briefing = await call(
+                next_agent, "get_briefing", topic="preview", scope="stable"
+            )
+            records = {r["id"]: r for r in briefing["memory"]}
+            assert old not in records
+            assert records[new]["body"] == "Preserve fractional inches"
+            assert records[new]["supersedes"] == old
+            assert records[failure]["reason"] == "Fractional widths were lost"
+            remaining = records[plan["event"]]
+            assert remaining["agent"] == "claude" and remaining[
+                "completion_checks"
+            ] == ["Run layout tests"]
+            assert all(old not in a["refs"] for a in briefing["inbox"])
+            assert (await call(next_agent, "get_event", event=old))["record"][
+                "superseded_by"
+            ] == new
+            await call(owner, "close_event", event=failure)
+            current = (await call(next_agent, "get_alert"))["alert"]
+            assert current["refs"][0] == new
+            await call(owner, "close_event", event=new)
+            assert not (await call(next_agent, "check_inbox"))["inbox"]
+            assert (
+                await next_agent.call_tool(
+                    "publish_memory",
+                    {"kind": "intent", "topic": "x", "body": "bad", "evidence": "x"},
+                )
+            ).isError
+
+    anyio.run(run, tmp_path / "db")

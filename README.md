@@ -48,9 +48,10 @@ The same warning fires when the discovery comes first. For an automated version 
 
 | Tool | What the agent does |
 | --- | --- |
-| `get_briefing` | Search shared memory by optional literal `query`. Page with `before` and `limit` up to 40. Use `include_closed` to see retired events. |
-| `announce_intent` | Publish a plan with `topic`, `body`, optional `unit` and `evidence`. Another agent planning work on the same topic triggers a warning for both. |
-| `publish_discovery` | Publish a fact with the same fields. An optional unit describes a producer. |
+| `get_briefing` | Search shared memory by literal `query`, exact `topic` or `scope`. Page with `before` and `limit` up to 40. Use `include_closed` to see retired events. |
+| `announce_intent` | Publish a plan with `topic` and `body`. Optionally add an objective, resources, dependencies, assumptions, checks, scope, unit and evidence. |
+| `publish_discovery` | Publish a `topic` and `body` with optional `evidence` and producer `unit`. |
+| `publish_memory` | Record an evidenced decision, constraint, failed approach or verified fix. |
 | `link_topics` | Declare that `upstream` feeds `topic` without conversion. Include `body` and optional `evidence`. |
 | `get_alert` | Read the oldest unread alert or a specific owned `alert` and its ordered evidence. A read never acknowledges it. |
 | `get_event` | Read the cited `event` even after closure. |
@@ -58,9 +59,72 @@ The same warning fires when the discovery comes first. For an automated version 
 | `acknowledge` | Mark an `alert` for the current identity handled. |
 | `close_event` | Retire an owned `event` and invalidate alerts that used it. Publish a replacement to revise it. |
 
-The original eight tools include the caller's unread inbox by default. Pass an optional `cursor` for incremental updates. The new `get_alert` tool returns only the requested bundle. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
+All tools except `get_alert` include the caller's unread inbox by default. Pass an optional `cursor` for incremental updates. The `get_alert` tool returns only the requested bundle. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
 
 Each MCP process has a fixed agent name. SQLite serializes writes and commits each event with its alerts. Repeating an identical active event reuses its ID. Topics are case-insensitive exact keys. Discovery routing follows unchanged links upstream, guards against cycles and cites a path. When both sides give units, matching strings suppress a warning and different strings trigger one. Use consistent case and spelling. General discoveries from peers route by topic. Monitor citations before acting. No automatic code changes, task cancellation, agent spawning or semantic matching of unrelated topics occurs.
+
+### Record a decision and explain a failure
+
+Use `publish_memory` for a `decision`, `constraint`, `failed_approach` or `verified_fix`. Supply a nonblank evidence reference. A failed approach also requires a reason. The publishing agent is responsible for checking the evidence. Svvarm stores references without opening files or running tests.
+
+For example, Claude can publish this failed approach.
+
+```json
+{
+  "kind": "failed_approach",
+  "topic": "paper/width",
+  "scope": "stable",
+  "body": "Rounded the width before scaling.",
+  "reason": "Fractional widths disappeared on the preview.",
+  "assumptions": {"layout": "v2"},
+  "evidence": "tests/test_width.py:42"
+}
+```
+
+Codex can then call `announce_intent` with the following plan. Only `topic` and `body` are required.
+
+```json
+{
+  "topic": "preview",
+  "body": "Update the preview renderer.",
+  "objective": "Preserve fractional widths.",
+  "resources": ["src/preview.py"],
+  "dependencies": ["paper/width"],
+  "assumptions": {"layout": "v2"},
+  "completion_checks": ["Run fractional width regression tests"],
+  "scope": "stable"
+}
+```
+
+Codex gets a warning through the declared dependency in either arrival order. The evidence bundle includes the failed approach, its reason and the plan. Claude can use `get_briefing` with `{"topic":"preview","scope":"stable"}` to see the plan's owner and outstanding checks.
+
+- **Resources** are exact, case-sensitive file paths or identifiers for work that may conflict. Use consistent project-relative paths. When both plans list resources, the agents get an overlap warning only for shared resources, even across different topics. If either list is absent or empty, the same topic triggers a warning. Two different explicit scopes separate the plans.
+- **Dependencies** are topic IDs. They carry advice and discoveries upstream of the declared dependency to the plan. Unit comparisons apply only on the plan's own topic and unchanged forwarding links.
+- **Scope** is a case-insensitive identifier, such as a branch or deployment name. Unscoped facts apply globally. A scoped fact routes to matching plans only. Briefings filtered by scope include global records. An unfiltered search spans all scopes. Scope is a relevance filter and provides no access control.
+- **Assumptions** are exact, case-sensitive string pairs. A conflicting value suppresses the associated advice. An unknown value prompts the agent to check assumptions. Search keeps the historical context available. Up to 12 items per list or map and 8,192 bytes of structured details are supported.
+
+### Revise a record without losing its history
+
+Pass the previous event ID as `supersedes` on `announce_intent`, `publish_discovery` or `publish_memory`. For example, to replace failed approach 17 with a verified fix, the original author can publish the following memory.
+
+```json
+{
+  "kind": "verified_fix",
+  "topic": "paper/width",
+  "scope": "stable",
+  "body": "Round once after scaling.",
+  "evidence": "tests/test_width.py:42 passed",
+  "supersedes": 17
+}
+```
+
+Revisions must target the caller's active record in the same topic and scope. Plans replace plans. Facts can replace other facts. To update a forwarding link, close it and publish another. A single transaction retires the old record, invalidates its alerts and routes the replacement. If two revisions race, only one can replace the original. Retiring the successor leaves its predecessor retired.
+
+Current briefings omit retired records. Use `get_event` or `include_closed` to follow `supersedes` and `superseded_by` in either direction. The dashboard's Memory tab shows the audit history. The name of the publishing MCP process identifies the owner.
+
+### Upgrade an existing project
+
+Restart all Svvarm processes on the same build so every reader understands structured records. Opening a database upgrades it automatically under a SQLite write lock. Schema version 1 establishes the existing tables and change journal. Version 2 adds optional event details and revision links. Failed upgrades roll back together with the version marker. Opening a newer unsupported version fails. Old event IDs, links, owners, acknowledgements and existing cursors are preserved.
 
 ### Read only what changed
 

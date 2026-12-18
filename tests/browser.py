@@ -1,8 +1,54 @@
 """Run directly while svvarm dashboard is listening on port 8732."""
 
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
+
+from svvarm.dashboard import handler
+from svvarm.memory import Memory
+
+
+def check_structured_memory(browser):
+    with TemporaryDirectory() as tmp:
+        store = Memory(Path(tmp) / "test.db")
+        store.record("a", "decision", "preview", "Keep fractions", evidence="spec:5")
+        store.record(
+            "a",
+            "decision",
+            "preview",
+            "Keep exact width",
+            evidence="spec:6",
+            supersedes=1,
+        )
+        store.record(
+            "b",
+            "intent",
+            "preview",
+            "Build the preview",
+            resources=["src/preview.py"],
+            completion_checks=["Test <width>"],
+        )
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler(store, False)) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                page = browser.new_page(viewport={"width": 390, "height": 930})
+                page.goto(f"http://127.0.0.1:{server.server_port}")
+                expect(page.locator("#evidence")).to_contain_text("Test <width>")
+                expect(page.locator("#evidence")).to_contain_text("src/preview.py")
+                expect(page.locator("#evidence")).not_to_contain_text("Keep fractions")
+                page.get_by_role("link", name="Memory", exact=True).click()
+                expect(page.locator("#rows")).to_contain_text("Superseded by · #2")
+                expect(page.locator("#rows")).to_contain_text("Supersedes · #1")
+                assert page.evaluate("document.body.scrollWidth<=innerWidth")
+                page.close()
+            finally:
+                server.shutdown()
+                thread.join()
+
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
@@ -41,5 +87,6 @@ with sync_playwright() as pw:
                 assert p.locator("tbody tr").count() == 4
         assert not errors, errors
         p.close()
+    check_structured_memory(browser)
     browser.close()
 print("Browser checks passed")

@@ -120,6 +120,31 @@ function chart(a) {
       '<text x="355" y="163" text-anchor="middle" fill="#d5e6d9">Waiting for a shared discovery</text>';
   return s + "</svg>";
 }
+function recordDetails(r) {
+  const fields = [
+    ["Scope", r.scope],
+    ["Objective", r.objective],
+    ["Resources", r.resources?.join(", ")],
+    ["Dependencies", r.dependencies?.join(", ")],
+    [
+      "Assumptions",
+      Object.entries(r.assumptions || {})
+        .map(([k, v]) => k + " = " + v)
+        .join(", "),
+    ],
+    ["Completion checks", r.completion_checks?.join(" · ")],
+    ["Reason", r.reason],
+    ["Evidence", r.evidence],
+    ["Supersedes", r.supersedes && "#" + r.supersedes],
+    ["Superseded by", r.superseded_by && "#" + r.superseded_by],
+  ];
+  return fields
+    .filter(([, value]) => value)
+    .map(
+      ([label, value]) => "<small>" + label + " · " + esc(value) + "</small>",
+    )
+    .join("");
+}
 function drawSelection() {
   const a = state.alerts.find((x) => x.id === selected) || state.alerts[0];
   selected = a?.id;
@@ -142,6 +167,10 @@ function drawSelection() {
               discovery: "Discovery",
               link: "Forwarding link",
               intent: "Planned work",
+              decision: "Decision",
+              verified_fix: "Verified fix",
+              constraint: "Constraint",
+              failed_approach: "Failed approach",
             }[r.kind] || "Report") +
             '</span><span class="label">#' +
             r.id +
@@ -149,7 +178,9 @@ function drawSelection() {
             esc(r.agent) +
             "</b><p>" +
             esc(r.body) +
-            "</p></article>",
+            "</p>" +
+            recordDetails(r) +
+            "</article>",
         )
         .join("") +
       '</div><div class="notice"><b>' +
@@ -238,7 +269,7 @@ async function memory() {
             "</span><p>" +
             esc(r.body) +
             "</p>" +
-            (r.evidence ? "<small>" + esc(r.evidence) + "</small>" : "") +
+            recordDetails(r) +
             "</div>",
         )
         .join("") || '<p class="empty">No matching project events.</p>';
