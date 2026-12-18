@@ -1,6 +1,6 @@
 # Svvarm implementation plan
 
-Start from [the v0.1 baseline](../README.md) at `cb87aaf`. The next release should help an agent recover the right evidence with fewer repeated tokens, even after a restart. A separate experiment will test whether Savant can find dependencies that the agents never declared.
+The v0.1 baseline is commit `cb87aaf`. The next release should help an agent recover the right evidence with fewer repeated tokens, even after a restart. A separate experiment will test whether Savant can find dependencies that the agents never declared.
 
 ## Implementation model
 
@@ -12,20 +12,22 @@ Use **Savant 1.4** as the long-context reviewer being evaluated on synthetic mat
 
 - In the [saved full review](../results/live-6000-37-full.json), Savant identified 12 of 12 mismatches using 106,666 input tokens. [Following channel identifiers](../results/live-6000-37-trace.json) matched it with 1,440 input tokens. Local rules also found all 12 with structured fields. Retain this fixture as a regression test.
 - In a local replay across the 12 recipients, the median estimated cost of an inbox read plus three event reads was 717 tokens. Combining the alert and three records in one serialized object measured 400. These are content estimates using cl100k_base, excluding host overhead.
-- The current server repeats unread alerts on each tool response. There are no measured results yet for native compaction frequency, recovery quality or mistakes prevented.
+- The v0.1 server repeats unread alerts on each tool response. There are no measured results yet for native compaction frequency, recovery quality or mistakes prevented.
 
 The targets below are proposed acceptance criteria. Record actual measurements alongside them.
 
 ## Phase 1 — Measure and reduce repeated context
 
-**Model** · GPT-6.3 Astra, high. **Start here.** Work in [server.py](../svvarm/server.py), [memory.py](../svvarm/memory.py) and [the MCP tests](../tests/test_mcp.py).
+**Model** · GPT-6.3 Astra, high. **Complete.** Implemented in [server.py](../svvarm/server.py), [memory.py](../svvarm/memory.py) and [the MCP tests](../tests/test_mcp.py).
 
-- [ ] **1.1** Add a repeatable offline measurement command for the 12 seed-37 recipients. Measure inbox reads, three evidence lookups, default briefing and repeated calls. Record tokenizer, serialization, tool count, median and p95. Separate payload estimates from host-reported token counts.
-- [ ] **1.2** Add a bundled alert read that verifies the recipient and returns the alert with ordered evidence in one database snapshot. Support a size limit and explicit continuation for long evidence.
-- [ ] **1.3** Add opt-in incremental delivery. Track a per-agent change cursor covering new, acknowledged and invalidated alerts. Keep delivery separate from acknowledgement. A retry with the same cursor must be safe. Preserve existing clients during rollout.
-- [ ] **1.4** Test restart, duplicate delivery, concurrent updates and an alert closing during pagination. Keep the existing resource subscription and polling paths working.
+- [x] **1.1** Add a repeatable offline measurement command for the 12 seed-37 recipients. Measure inbox reads, three evidence lookups, default briefing and repeated calls. Record tokenizer, serialization, tool count, median and p95. Separate payload estimates from host-reported token counts.
+- [x] **1.2** Add a bundled alert read that verifies the recipient and returns the alert with ordered evidence in one database snapshot. Support a size limit and explicit continuation for long evidence.
+- [x] **1.3** Add opt-in incremental delivery. Track a per-agent change cursor covering new, acknowledged and invalidated alerts. Keep delivery separate from acknowledgement. A retry with the same cursor must be safe. Preserve existing clients during rollout.
+- [x] **1.4** Test restart, duplicate delivery, concurrent updates and an alert closing during pagination. Keep the existing resource subscription and polling paths working.
 
 **Exit check** · All 12 correct alerts still reach their recipients with complete citations. Target at least 30% lower median payload for the same evidence. An unchanged incremental read repeats no alert bodies.
+
+**Measured result** · [Seed-37 offline replay](../results/context-6000-37.json) verified 12/12 routes with identical ordered evidence. Median estimated response tokens fell from 717 to 407 (43.24%) for a complete review and from 303 to 88.5 for three unchanged polls. Incremental reads carried no unchanged alert bodies. See [usage and limitations](../README.md#measure-the-context-cost).
 
 ## Phase 2 — Make memory and intent durable
 

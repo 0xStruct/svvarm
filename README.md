@@ -40,7 +40,7 @@ Open [local project activity](http://127.0.0.1:8733). The monitor refreshes ever
 1. Ask Codex to call `announce_intent` with topic `preview/width`, body `Render the preview` and unit `mm`.
 2. Ask Claude to call `publish_discovery` with topic `paper/width`, body `Paper sizes are recorded in inches`, unit `inches` and evidence `spec.md:24`.
 3. Ask Claude to call `link_topics` with upstream `paper/width`, topic `preview/width` and body `The preview copies the value unchanged`.
-4. Ask Codex to call `check_inbox`. Follow each event ID with `get_event`. Verify the conversion, call `acknowledge` with the alert ID and retire the finished plan through `close_event`.
+4. Ask Codex to call `get_alert` for the oldest unread alert and all three citations. Verify the conversion, call `acknowledge` with the alert ID and retire the finished plan through `close_event`.
 
 The same warning fires when the discovery comes first. For an automated version using two MCP clients with no paid model calls, run `uv run pytest -q tests/test_mcp.py`.
 
@@ -52,14 +52,54 @@ The same warning fires when the discovery comes first. For an automated version 
 | `announce_intent` | Publish a plan with `topic`, `body`, optional `unit` and `evidence`. Another agent planning work on the same topic triggers a warning for both. |
 | `publish_discovery` | Publish a fact with the same fields. An optional unit describes a producer. |
 | `link_topics` | Declare that `upstream` feeds `topic` without conversion. Include `body` and optional `evidence`. |
+| `get_alert` | Read the oldest unread alert or a specific owned `alert` and its ordered evidence. A read never acknowledges it. |
 | `get_event` | Read the cited `event` even after closure. |
 | `check_inbox` | Return up to 20 unread alerts, optionally waiting up to 30 seconds using `wait_seconds`. |
 | `acknowledge` | Mark an `alert` for the current identity handled. |
 | `close_event` | Retire an owned `event` and invalidate alerts that used it. Publish a replacement to revise it. |
 
-Every tool response includes the caller's unread inbox. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
+The original eight tools include the caller's unread inbox by default. Pass an optional `cursor` for incremental updates. The new `get_alert` tool returns only the requested bundle. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
 
 Each MCP process has a fixed agent name. SQLite serializes writes and commits each event with its alerts. Repeating an identical active event reuses its ID. Topics are case-insensitive exact keys. Discovery routing follows unchanged links upstream, guards against cycles and cites a path. When both sides give units, matching strings suppress a warning and different strings trigger one. Use consistent case and spelling. General discoveries from peers route by topic. Monitor citations before acting. No automatic code changes, task cancellation, agent spawning or semantic matching of unrelated topics occurs.
+
+### Read only what changed
+
+Call `check_inbox` with `{"cursor":0}` to start. An example response for one new alert follows.
+
+```json
+{
+  "agent": "codex",
+  "changes": [{"cursor": 7, "alert": 3, "kind": "new"}],
+  "cursor": 7,
+  "more": false
+}
+```
+
+1. Apply changes in order. A `new` notice gives the alert ID. Use `get_alert` with `{"alert":3}` to retrieve it. Remove handled or obsolete work on `acknowledged` or `invalidated`. A notice records a past transition, so a later change can already have retired the alert.
+2. Persist the last applied cursor per project and agent. Pass it on the next call, including after a restart. Drain pages of up to 20 changes while `more` is true. Gaps are normal because the sequence is shared across agents. Retrying the same read replays transitions after that cursor. Deduplicate by cursor. A read never consumes changes for another client.
+3. When caught up, `check_inbox` with `{"cursor":7,"wait_seconds":10}` waits for a newer transition. Unchanged reads have an empty `changes` array and no alert bodies. Omit the cursor to see current unread alerts at any time. Use `acknowledge` explicitly after review.
+
+Opening a v0.1 database adds an append-only change journal and seeds it once with existing unread alerts. Historical transitions before the upgrade are unavailable. The journal stores IDs, recipients and transition types. It is retained with the local database.
+
+### Read evidence in pages
+
+Call `get_alert` without arguments for the oldest unread alert. An empty queue returns a null `alert`. An explicit alert ID can also retrieve an acknowledged alert while it remains active. Each page reads one SQLite snapshot. The returned `alert.refs` lists only the citations on that page, in the same order as `evidence`.
+
+The default page holds up to 10 whole records and 16,384 bytes of indented JSON. Set `limit` from 1 to 20 and `max_bytes` from 512 to 131,072. If `next_offset` is non-null, pass the original alert ID and that offset, for example `{"alert":3,"offset":2}`. A record too large for the page produces an error with the required byte count. If an alert is invalidated between pages, discard the earlier pages and refresh the inbox.
+
+### Measure the context cost
+
+Run `uv run svvarm measure` for the [saved comparison](results/context-6000-37.json). The command creates a temporary synthetic database, checks all 12 routes and compares the exact records returned to each recipient. It requires the cached cl100k_base vocabulary. If it is missing, run `uv run svvarm benchmark` once with network access to populate the cache. Neither command requests model inference.
+
+| Operation | Tool calls | Median estimated tokens | p95 |
+| --- | ---: | ---: | ---: |
+| Inbox and three separate evidence reads | 4 | 717 | 732 |
+| Oldest unread alert with evidence | 1 | 407 | 412 |
+| Initial change read and alert by ID | 2 | 463 | 469 |
+| Three unchanged inbox polls | 3 | 303 | 312 |
+| Three unchanged incremental polls | 3 | 88.5 | 90 |
+
+The bundled review saved 43.24% of the median response tokens on this fixture. Estimates count one copy of each result serialized with `json.dumps(result, indent=2)` and use nearest-rank p95. Tool definitions, request arguments, transport framing and host-specific duplication are outside those totals. The report estimates tool definitions separately. Hosts may include them in context, so savings on a short session can be smaller. Actual host usage and compaction frequency remain unmeasured.
 
 ## Synthetic Savant benchmark
 

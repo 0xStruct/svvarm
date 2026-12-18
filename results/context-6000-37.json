@@ -1,0 +1,58 @@
+{
+  "seed": 37,
+  "recipients": 12,
+  "complete_routes": 12,
+  "tokenizer": "cl100k_base",
+  "serialization": "json.dumps(result, indent=2), one copy per call",
+  "p95_method": "nearest rank",
+  "host_reported_tokens": null,
+  "estimated_result_tokens": {
+    "inbox": {
+      "calls": 1,
+      "median": 101.0,
+      "p95": 104
+    },
+    "three_event_reads": {
+      "calls": 3,
+      "median": 616.0,
+      "p95": 628
+    },
+    "legacy_review": {
+      "calls": 4,
+      "median": 717.0,
+      "p95": 732
+    },
+    "bundled_review": {
+      "calls": 1,
+      "median": 407.0,
+      "p95": 412
+    },
+    "default_briefing": {
+      "calls": 1,
+      "median": 1318.0,
+      "p95": 1321
+    },
+    "initial_changes": {
+      "calls": 1,
+      "median": 56.5,
+      "p95": 57
+    },
+    "changes_then_bundle": {
+      "calls": 2,
+      "median": 463.0,
+      "p95": 469
+    },
+    "three_unchanged_polls": {
+      "calls": 3,
+      "median": 303.0,
+      "p95": 312
+    },
+    "three_unchanged_incremental_polls": {
+      "calls": 3,
+      "median": 88.5,
+      "p95": 90
+    }
+  },
+  "estimated_tool_schema_tokens": 1702,
+  "median_reduction_percent": 43.24
+}

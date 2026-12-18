@@ -42,7 +42,7 @@ async def exchange(path):
             arrived.set()
 
     async with client(path, "codex", handle) as c, client(path, "claude") as a:
-        assert len((await c.list_tools()).tools) == 8
+        assert "get_alert" in {t.name for t in (await c.list_tools()).tools}
         assert (await c.list_resources()).resources[0].uri == INBOX
         await c.subscribe_resource(INBOX)
         plan = await call(
@@ -139,3 +139,50 @@ def test_project_launchers(tmp_path):
         assert p["inbox"][0]["refs"] == [1, 2]
 
     anyio.run(handoff)
+
+
+def test_incremental_stdio_restart_and_polling(tmp_path):
+    async def run(path):
+        async with client(path, "a") as reader, client(path, "b") as publisher:
+            await call(reader, "announce_intent", topic="x", body="Plan", cursor=0)
+            fact = await call(
+                publisher, "publish_discovery", topic="x", body="Check crop marks"
+            )
+            result = await call(reader, "check_inbox", cursor=0)
+            assert result == await call(reader, "check_inbox", cursor=0)
+            assert result["changes"] == [{"alert": 1, "kind": "new", "cursor": 1}]
+            assert "inbox" not in result
+            assert (await publisher.call_tool("get_alert", {"alert": 1})).isError
+            first = await call(reader, "get_alert", alert=1, limit=1)
+            assert first["evidence"][0]["id"] == fact["event"]
+            for tool, args in [
+                ("get_alert", {"limit": 0}),
+                ("get_alert", {"max_bytes": 10}),
+                ("check_inbox", {"cursor": -1}),
+            ]:
+                assert (await reader.call_tool(tool, args)).isError
+        async with client(path, "a") as reader, client(path, "b") as publisher:
+            cursor = result["cursor"]
+            assert (await call(reader, "check_inbox", cursor=cursor))["changes"] == []
+            assert len((await call(reader, "check_inbox"))["inbox"]) == 1
+
+            async def close():
+                await anyio.sleep(0.35)
+                await call(publisher, "close_event", event=fact["event"])
+
+            async with anyio.create_task_group() as tasks:
+                tasks.start_soon(close)
+                changed = await call(
+                    reader, "check_inbox", wait_seconds=4, cursor=cursor
+                )
+            assert changed["changes"] == [
+                {"alert": 1, "kind": "invalidated", "cursor": 2}
+            ]
+            assert (
+                await reader.call_tool(
+                    "get_alert", {"alert": 1, "offset": first["next_offset"]}
+                )
+            ).isError
+            assert not (await call(reader, "get_event", event=1, cursor=2))["changes"]
+
+    anyio.run(run, tmp_path / "db")

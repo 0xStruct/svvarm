@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = """
+BEGIN IMMEDIATE;
 CREATE TABLE IF NOT EXISTS events(
  id INTEGER PRIMARY KEY, agent TEXT NOT NULL, kind TEXT NOT NULL,
  topic TEXT NOT NULL, body TEXT NOT NULL, evidence TEXT NOT NULL,
@@ -20,6 +21,32 @@ CREATE TABLE IF NOT EXISTS alerts(
  message TEXT NOT NULL, refs TEXT NOT NULL, acknowledged INTEGER DEFAULT 0,
  active INTEGER DEFAULT 1, UNIQUE(recipient,category,refs));
 CREATE INDEX IF NOT EXISTS by_recipient ON alerts(recipient,active,acknowledged);
+
+-- Keep transitions in the same transaction as their alert, including replay and
+-- writes from older clients. The journal contains identifiers, never messages.
+CREATE TABLE IF NOT EXISTS alert_changes(
+ cursor INTEGER PRIMARY KEY, recipient TEXT NOT NULL, alert INTEGER NOT NULL,
+ kind TEXT NOT NULL, UNIQUE(alert,kind));
+CREATE INDEX IF NOT EXISTS by_cursor ON alert_changes(recipient,cursor);
+INSERT OR IGNORE INTO alert_changes(recipient,alert,kind)
+ SELECT recipient,id,'new' FROM alerts
+ WHERE active AND NOT acknowledged AND NOT EXISTS (SELECT 1 FROM alert_changes)
+ ORDER BY id;
+CREATE TRIGGER IF NOT EXISTS alert_created AFTER INSERT ON alerts
+BEGIN
+ INSERT INTO alert_changes(recipient,alert,kind) VALUES(NEW.recipient,NEW.id,'new');
+END;
+CREATE TRIGGER IF NOT EXISTS alert_ack AFTER UPDATE OF acknowledged ON alerts
+WHEN NOT OLD.acknowledged AND NEW.acknowledged
+BEGIN
+ INSERT INTO alert_changes(recipient,alert,kind) VALUES(NEW.recipient,NEW.id,'acknowledged');
+END;
+CREATE TRIGGER IF NOT EXISTS alert_closed AFTER UPDATE OF active ON alerts
+WHEN OLD.active AND NOT NEW.active
+BEGIN
+ INSERT INTO alert_changes(recipient,alert,kind) VALUES(NEW.recipient,NEW.id,'invalidated');
+END;
+COMMIT;
 """
 
 
@@ -90,10 +117,8 @@ class Memory:
             VALUES(?,?,?,?,?,?,?,?)""",
             (*args, int(kind != "history")),
         ).lastrowid
-        before = db.total_changes
-        if kind != "history":
-            route(db, i, topic, kind)
-        return {"event": i, "repeated": False, "routed": db.total_changes - before}
+        count = route(db, i, topic, kind) if kind != "history" else 0
+        return {"event": i, "repeated": False, "routed": count}
 
     def close(self, agent, event):
         with self.connection(True) as db:
@@ -151,13 +176,96 @@ class Memory:
 
     def version(self, agent):
         with self.connection() as db:
-            return tuple(
-                db.execute(
-                    """SELECT count(*),max(id),sum(id) FROM alerts
-                WHERE recipient=? AND active AND NOT acknowledged""",
+            return db.execute(
+                "SELECT coalesce(max(cursor),0) FROM alert_changes WHERE recipient=?",
+                (agent,),
+            ).fetchone()[0]
+
+    def validate_cursor(self, agent, cursor):
+        if type(cursor) is not int or not 0 <= cursor <= 2**63 - 1:
+            raise ValueError("Invalid inbox cursor")
+        if cursor:
+            with self.connection() as db:
+                if not db.execute(
+                    "SELECT 1 FROM alert_changes WHERE recipient=? AND cursor=?",
+                    (agent, cursor),
+                ).fetchone():
+                    raise ValueError("Unknown cursor for this inbox. Restart from 0.")
+
+    def changes(self, agent, cursor):
+        """Read a page without consuming it. Clients persist their last applied cursor."""
+        self.validate_cursor(agent, cursor)
+        with self.connection() as db:
+            rows = db.execute(
+                """SELECT cursor,alert,kind FROM alert_changes
+                WHERE recipient=? AND cursor>? ORDER BY cursor LIMIT 21""",
+                (agent, cursor),
+            ).fetchall()
+        page = [dict(row) for row in rows[:20]]
+        return {
+            "changes": page,
+            "cursor": page[-1]["cursor"] if page else cursor,
+            "more": len(rows) > 20,
+        }
+
+    def get_alert(self, agent, alert=None, offset=0, limit=10, max_bytes=16384):
+        """Fetch an owned alert and whole citation records in a single read snapshot."""
+        if not 1 <= limit <= 20 or not 512 <= max_bytes <= 131072 or offset < 0:
+            raise ValueError("Invalid evidence page bounds")
+        if offset and alert is None:
+            raise ValueError("Continue with the original alert ID and next_offset")
+        with self.connection() as db:
+            db.execute("BEGIN")
+            if alert is None:
+                row = db.execute(
+                    """SELECT * FROM alerts WHERE recipient=? AND active AND NOT acknowledged
+                    ORDER BY id LIMIT 1""",
                     (agent,),
                 ).fetchone()
-            )
+                if row is None:
+                    return {"alert": None, "evidence": [], "next_offset": None}
+            else:
+                row = db.execute(
+                    "SELECT * FROM alerts WHERE recipient=? AND id=?", (agent, alert)
+                ).fetchone()
+                if row is None:
+                    raise ValueError("Unknown alert for this agent")
+                if not row["active"]:
+                    raise ValueError(
+                        "Alert invalidated. Discard earlier pages and refresh the inbox."
+                    )
+            header = dict(row)
+            refs = json.loads(header.pop("refs"))
+            if offset >= len(refs):
+                raise ValueError("Evidence offset out of range")
+            page = refs[offset : offset + limit]
+            records = db.execute(
+                """SELECT e.* FROM json_each(?) AS ref JOIN events e ON e.id=ref.value
+                WHERE e.active ORDER BY ref.key""",
+                (json.dumps(page),),
+            ).fetchall()
+            if len(records) != len(page):
+                raise ValueError("Evidence unavailable. Refresh the inbox.")
+
+        # Match the MCP SDK's indented JSON text representation. Never truncate
+        # an individual record or return a continuation that makes no progress.
+        result = {"alert": {**header, "refs": []}, "evidence": [], "next_offset": None}
+        for i, record in enumerate(records, 1):
+            result["alert"]["refs"].append(record["id"])
+            result["evidence"].append(dict(record))
+            end = offset + i
+            result["next_offset"] = end if end < len(refs) else None
+            size = len(json.dumps(result, indent=2).encode())
+            if size > max_bytes:
+                if i == 1:
+                    raise ValueError(
+                        f"First citation needs max_bytes of at least {size}"
+                    )
+                result["alert"]["refs"].pop()
+                result["evidence"].pop()
+                result["next_offset"] = end - 1
+                break
+        return result
 
     def snapshot(self):
         with self.connection() as db:
@@ -178,11 +286,14 @@ class Memory:
 def route(db, event, topic, kind):
     """Walk explicit dependencies in either arrival order. Each message cites every hop."""
 
+    routed = 0
+
     def notify(intent, category, message, refs):
-        db.execute(
+        nonlocal routed
+        routed += db.execute(
             "INSERT OR IGNORE INTO alerts(recipient,category,message,refs) VALUES(?,?,?,?)",
             (intent["agent"], category, message, json.dumps(refs)),
-        )
+        ).rowcount
 
     if kind == "intent":
         current = db.execute("SELECT * FROM events WHERE id=?", (event,)).fetchone()
@@ -237,3 +348,4 @@ def route(db, event, topic, kind):
                         f"{row['agent']} on {name} · {row['body'][:220]}",
                         [row["id"], *links, plan["id"]],
                     )
+    return routed

@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -27,6 +28,10 @@ def main():
     )
     dashboard.add_argument("--db", type=Path)
     dashboard.add_argument("--port", type=int, default=8732)
+    commands.add_parser(
+        "measure",
+        help="Measure MCP response tokens offline using the saved synthetic replay",
+    )
     commands.add_parser("benchmark", help="Run the synthetic swarm evaluation")
     replay = commands.add_parser(
         "replay", help="Replay the seed-37 simulation in a NEW database"
@@ -51,9 +56,11 @@ def main():
         from .server import serve
 
         anyio.run(serve, args.db, args.agent)
-    if args.command == "replay":
-        import json
+    if args.command == "measure":
+        from .measure import measure
 
+        print(json.dumps(measure(), indent=2))
+    if args.command == "replay":
         from .replay import replay
 
         print(json.dumps(replay(args.db, args.savant), indent=2))
