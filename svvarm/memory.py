@@ -139,6 +139,34 @@ class Memory:
                 raise ValueError("Unknown or inactive alert for this agent")
         return {"acknowledged": alert}
 
+    def record_outcome(self, agent, alert, outcome):
+        if outcome not in ("useful", "irrelevant", "resolved"):
+            raise ValueError("Unknown intervention outcome")
+        with self.connection(True) as db:
+            if not db.execute(
+                """UPDATE intervention_meta SET outcome=?,outcome_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+                   WHERE alert=? AND EXISTS (SELECT 1 FROM alerts WHERE id=? AND recipient=?)""",
+                (outcome, alert, alert, agent),
+            ).rowcount:
+                raise ValueError("Unknown alert for this agent")
+        return {"alert": alert, "outcome": outcome}
+
+    def monitor(self):
+        state = self.snapshot()
+        with self.connection() as db:
+            rows = db.execute(
+                """SELECT a.*, m.source,m.trigger,m.uncertainty,m.priority,m.delivered,
+                          m.outcome,m.outcome_at
+                   FROM alerts a JOIN intervention_meta m ON m.alert=a.id
+                   WHERE a.active OR m.outcome IS NOT NULL
+                   ORDER BY a.active DESC,a.acknowledged,a.id DESC LIMIT 100"""
+            ).fetchall()
+        state["alerts"] = sorted(
+            [dict(dict(r), refs=json.loads(r["refs"])) for r in rows],
+            key=lambda r: (not r["active"], r["acknowledged"], r["id"]),
+        )
+        return state
+
     def search(
         self,
         query="",

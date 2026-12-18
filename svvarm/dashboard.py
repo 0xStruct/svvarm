@@ -37,7 +37,7 @@ def handler(store, synthetic):
             else:
                 mime = "application/json"
                 if url.path == "/state":
-                    state = store.snapshot()
+                    state = store.monitor()
                     for a in state["alerts"]:
                         a["records"] = [store.event(i) for i in a["refs"]]
                     obj = dict(

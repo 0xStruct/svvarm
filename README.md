@@ -49,6 +49,10 @@ The same warning fires when the discovery comes first. For an automated version 
 | Tool | What the agent does |
 | --- | --- |
 | `get_briefing` | Search shared memory by literal `query`, exact `topic` or `scope`. Page with `before` and `limit` up to 40. Use `include_closed` to see retired events. |
+| `focus_briefing` | Rank evidence for an owned active intent with an optional `budget`. |
+| `save_checkpoint` | Store an objective, verified progress event IDs, open obligations, failed attempt IDs and an optional inbox cursor. |
+| `resume_checkpoint` | Recover your latest or a specific checkpoint and the changes since it was saved. |
+| `record_outcome` | Mark an owned alert useful, irrelevant or resolved independently of acknowledging it. |
 | `announce_intent` | Publish a plan with `topic` and `body`. Optionally add an objective, resources, dependencies, assumptions, checks, scope, unit and evidence. |
 | `publish_discovery` | Publish a `topic` and `body` with optional `evidence` and producer `unit`. |
 | `publish_memory` | Record an evidenced decision, constraint, failed approach or verified fix. |
@@ -59,7 +63,7 @@ The same warning fires when the discovery comes first. For an automated version 
 | `acknowledge` | Mark an `alert` for the current identity handled. |
 | `close_event` | Retire an owned `event` and invalidate alerts that used it. Publish a replacement to revise it. |
 
-All tools except `get_alert` include the caller's unread inbox by default. Pass an optional `cursor` for incremental updates. The `get_alert` tool returns only the requested bundle. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
+The general memory and inbox tools include the caller's unread inbox by default. Pass an optional `cursor` for incremental updates. Bundle and recovery tools return their requested data directly. Hosts supporting [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-06-18/server/resources) can subscribe to `svvarm://local/inbox`. The server checks for changes every 250 ms while subscribed. A notification tells the host to reread the resource. Hosts decide when to surface changes. Agents without subscriptions should check at milestones. An idle model may need another turn to react.
 
 Each MCP process has a fixed agent name. SQLite serializes writes and commits each event with its alerts. Repeating an identical active event reuses its ID. Topics are case-insensitive exact keys. Discovery routing follows unchanged links upstream, guards against cycles and cites a path. When both sides give units, matching strings suppress a warning and different strings trigger one. Use consistent case and spelling. General discoveries from peers route by topic. Monitor citations before acting. No automatic code changes, task cancellation, agent spawning or semantic matching of unrelated topics occurs.
 
@@ -124,7 +128,15 @@ Current briefings omit retired records. Use `get_event` or `include_closed` to f
 
 ### Upgrade an existing project
 
-Restart all Svvarm processes on the same build so every reader understands structured records. Opening a database upgrades it automatically under a SQLite write lock. Schema version 1 establishes the existing tables and change journal. Version 2 adds optional event details and revision links. Failed upgrades roll back together with the version marker. Opening a newer unsupported version fails. Old event IDs, links, owners, acknowledgements and existing cursors are preserved.
+Restart all Svvarm processes on the same build so every reader understands structured records. Opening a database upgrades it automatically under a SQLite write lock. Schema version 1 establishes the existing tables and change journal. Version 2 adds optional event details and revision links. Versions 3 and 4 add checkpoints and intervention provenance. Failed upgrades roll back together with the version marker. Opening a newer unsupported version fails. Old event IDs, links, owners, acknowledgements and existing cursors are preserved.
+
+### Checkpoint an agent's work
+
+Use `focus_briefing` on the latest active intent or supply an owned intent ID. Its default budget is 800 tokens over indented JSON. The budget accepts 192–4,096. If the vocabulary cache is absent, Svvarm uses an offline UTF-8 byte bound. The response includes each selected item's relevance, citation ID and an omitted count. Get full records with `get_event`. The response excludes transport and tool definitions from its budget.
+
+Before a restart, call `save_checkpoint` with `objective`, `progress` and `failed_attempts` as evidence ID lists, and `obligations` as a list of outstanding work. Supply the last applied `cursor` when available. After restart, use the same agent name and call `resume_checkpoint`. The tool returns saved work, current completion checks, retired evidence, a scoped briefing for events since the checkpoint and the saved inbox cursor. Resume polling from that cursor to process alert withdrawals. A retired plan with no successor prompts the agent to confirm ownership.
+
+The [evaluation report](docs/evaluation.md) includes the measured recovery, six-strategy semantic comparison, live milestone simulation and paired controlled-reset coding trials.
 
 ### Read only what changed
 

@@ -46,10 +46,10 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 **Model** · GPT-6.3 Astra, high. Depends on Phase 2.
 
-- [ ] **3.1** Rank local evidence by active intent, explicit dependency, unresolved conflict and recency. Return the reason for each inclusion. Suppress unrelated activity and duplicated facts.
-- [ ] **3.2** Add a configurable briefing budget. Start with 800 estimated tokens and prioritize blockers, constraints and links to evidence. Report omitted items and support expansion by event ID.
-- [ ] **3.3** Add checkpoint and resume tools. Store objective, verified progress, open obligations, failed attempts and a change cursor. On resume, reconcile the checkpoint with decisions made while the agent was away.
-- [ ] **3.4** Exercise handoffs with two independent MCP clients. Restart one client, supersede an old decision and verify that the returning client receives the correction and a useful next step.
+- [x] **3.1** Rank local evidence by active intent, explicit dependency, unresolved conflict and recency. Return the reason for each inclusion. Suppress unrelated activity and duplicated facts.
+- [x] **3.2** Add a configurable briefing budget. Start with 800 estimated tokens and prioritize blockers, constraints and links to evidence. Report omitted items and support expansion by event ID.
+- [x] **3.3** Add checkpoint and resume tools. Store objective, verified progress, open obligations, failed attempts and a change cursor. On resume, reconcile the checkpoint with decisions made while the agent was away.
+- [x] **3.4** Exercise handoffs with two independent MCP clients. Restart one client, supersede an old decision and verify that the returning client receives the correction and a useful next step.
 
 **Exit check** · A restarted agent recovers every required obligation in the seeded cases without replaying the transcript. Report briefing size, missed obligations, irrelevant inclusions and recovery calls. A restart is a proxy for lost context.
 
@@ -59,10 +59,10 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 **Model** · GPT-6.3 Astra, high for design and scoring. GPT-6.2 Sol, medium for fixture variants. Can start after 1.1.
 
-- [ ] **4.1** Extend [synthetic.py](../svvarm/synthetic.py) with independent scenarios involving renamed components, interacting retry policies, gradual requirement drift and decisions revoked midway. Include compatible lookalikes and cases with insufficient evidence.
-- [ ] **4.2** Separate visible reports from hidden labels. Vary names and event order, remove shared ticket IDs where appropriate and reserve unseen seeds. Label affected agents, valid evidence sets, useful actions and the last point when intervention could help.
-- [ ] **4.3** Extend [benchmark.py](../svvarm/benchmark.py) to compare recent history, BM25, identifier tracing, iterative retrieval, hierarchical summaries and full context. Give each strategy the same visible history up to the decision point. Account for all retrieval and summarization calls.
-- [ ] **4.4** Run offline checks first. For live synthetic trials, pin the reviewer and prompt, record input hashes and compare paired runs across at least three seeds. Report precision, recall, false alerts per agent, evidence validity, latency and total tokens. Include failures and inspect suggested actions separately.
+- [x] **4.1** Extend [synthetic.py](../svvarm/synthetic.py) with independent scenarios involving renamed components, interacting retry policies, gradual requirement drift and decisions revoked midway. Include compatible lookalikes and cases with insufficient evidence.
+- [x] **4.2** Separate visible reports from hidden labels. Vary names and event order, remove shared ticket IDs where appropriate and reserve unseen seeds. Label affected agents, valid evidence sets, useful actions and the last point when intervention could help.
+- [x] **4.3** Extend [benchmark.py](../svvarm/benchmark.py) to compare recent history, BM25, identifier tracing, iterative retrieval, hierarchical summaries and full context. Give each strategy the same visible history up to the decision point. Account for all retrieval and summarization calls.
+- [x] **4.4** Run offline checks first. For live synthetic trials, pin the reviewer and prompt, record input hashes and compare paired runs across at least three seeds. Report precision, recall, false alerts per agent, evidence validity, latency and total tokens. Include failures and inspect suggested actions separately.
 
 **Decision** · Identify which scenario families benefit from a full review at comparable false-alert rates. Keep the cheaper method wherever it ties. A tie or loss is a useful result.
 
@@ -70,10 +70,10 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 **Model** · GPT-6.3 Astra, high for the router. GPT-6.2 Sol, medium for dashboard work. Depends on Phases 3 and 4.
 
-- [ ] **5.1** Route local findings immediately. In an isolated synthetic run, schedule asynchronous Savant reviews at milestones for the unresolved scenarios identified in Phase 4. Cap requests, tokens and elapsed time. Exercise timeout and offline fallback.
-- [ ] **5.2** Require recipient, active intent, cited event IDs, proposed action and uncertainty. Check citations against the reviewed snapshot. Recheck current ownership and event validity before delivery. Drop stale, duplicate and unsupported findings.
-- [ ] **5.3** Deliver urgent conflicts immediately and batch lower-priority discoveries. Let recipients mark alerts useful, irrelevant or resolved. Preserve the distinction between seeing an alert and resolving a problem.
-- [ ] **5.4** Extend the monitor with trigger, evidence, recipient, delivery time and outcome. Label local rules, synthetic live inference and saved replay distinctly. Test both desktop and mobile layouts.
+- [x] **5.1** Route local findings immediately. In an isolated synthetic run, schedule asynchronous Savant reviews at milestones for the unresolved scenarios identified in Phase 4. Cap requests, tokens and elapsed time. Exercise timeout and offline fallback.
+- [x] **5.2** Require recipient, active intent, cited event IDs, proposed action and uncertainty. Check citations against the reviewed snapshot. Recheck current ownership and event validity before delivery. Drop stale, duplicate and unsupported findings.
+- [x] **5.3** Deliver urgent conflicts immediately and batch lower-priority discoveries. Let recipients mark alerts useful, irrelevant or resolved. Preserve the distinction between seeing an alert and resolving a problem.
+- [x] **5.4** Extend the monitor with trigger, evidence, recipient, delivery time and outcome. Label local rules, synthetic live inference and saved replay distinctly. Test both desktop and mobile layouts.
 
 **Exit check** · A late review cannot revive a withdrawn warning. A provider failure leaves local MCP coordination available. A private marker in a project database never appears in a provider request, log or benchmark export.
 
@@ -81,12 +81,16 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 **Model** · GPT-6.3 Astra, high for experiment design and review. GPT-6.2 Sol, medium for reports. Depends on Phase 3 for local trials and Phase 5 for the full comparison.
 
-- [ ] **6.1** Build a synthetic coding task with a known prior fix, an updated requirement and end-to-end tests. Replay equivalent workloads with independent agents, shared Markdown, retrieval, local Svvarm and synthetic Svvarm plus Savant.
-- [ ] **6.2** Hold the worker model, host, context budget, workload and stopping conditions fixed within each comparison. Collect worker input, coordinator tokens, tool calls, elapsed time, repeated work, completed requirements and passing tests.
-- [ ] **6.3** Track native compaction events only when the host exposes them. Separately inject controlled resets and measure forgotten constraints, time to resume and duplicate work. Report unavailable native counts as unknown.
-- [ ] **6.4** Compare paired runs and publish a reproducible report with per-run results. Distinguish an alert delivered, a plan changed and a failure actually avoided. Retest the packaged wheel and the two MCP launchers.
+- [x] **6.1** Build a synthetic coding task with a known prior fix, an updated requirement and end-to-end tests. Replay equivalent workloads with independent agents, shared Markdown, retrieval, local Svvarm and synthetic Svvarm plus Savant.
+- [x] **6.2** Hold the worker model, host, context budget, workload and stopping conditions fixed within each comparison. Collect worker input, coordinator tokens, tool calls, elapsed time, repeated work, completed requirements and passing tests.
+- [x] **6.3** Track native compaction events only when the host exposes them. Separately inject controlled resets and measure forgotten constraints, time to resume and duplicate work. Report unavailable native counts as unknown.
+- [x] **6.4** Compare paired runs and publish a reproducible report with per-run results. Distinguish an alert delivered, a plan changed and a failure actually avoided. Retest the packaged wheel and the two MCP launchers.
 
 **Exit check** · Claim fewer compactions only if measured native counts fall at comparable task quality. Report improved recovery independently. Include combined worker and coordinator costs so a smaller worker prompt cannot hide a more expensive system.
+
+## Results for phases 3–6
+
+The [evaluation report](evaluation.md) contains the measured recovery, context comparison, intervention results, paired coding outcomes and reproduction commands. The local coordination upgrade is packaged and works without a provider key. Phase 4 ties are routed through BM25 in Phase 5. The Phase 6 measurements cover controlled resets. Native compactions were unavailable on the trial host.
 
 ## Verification for each change
 

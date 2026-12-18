@@ -5,6 +5,18 @@ from pathlib import Path
 
 
 def main():
+    if sys.argv[1:2] == ["semantic-benchmark"]:
+        from .semantic_benchmark import main as semantic_benchmark
+
+        return semantic_benchmark(sys.argv[2:])
+    if sys.argv[1:2] == ["simulate"]:
+        from .interventions import main as simulate
+
+        return simulate(sys.argv[2:])
+    if sys.argv[1:2] == ["evaluate-handoffs"]:
+        from .outcomes import main as evaluate
+
+        return evaluate(sys.argv[2:])
     if sys.argv[1:2] == ["benchmark"]:
         from .benchmark import main as benchmark
 
@@ -31,6 +43,15 @@ def main():
     commands.add_parser(
         "measure",
         help="Measure MCP response tokens offline using the saved synthetic replay",
+    )
+    commands.add_parser(
+        "semantic-benchmark", help="Compare six methods on the semantic swarm"
+    )
+    commands.add_parser(
+        "simulate", help="Run synthetic milestone coordination in a new database"
+    )
+    commands.add_parser(
+        "evaluate-handoffs", help="Compare five controlled-reset workflows"
     )
     commands.add_parser("benchmark", help="Run the synthetic swarm evaluation")
     replay = commands.add_parser(

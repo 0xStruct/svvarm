@@ -8,7 +8,9 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 from svvarm.dashboard import handler
+from svvarm.interventions import publish, stage
 from svvarm.memory import Memory
+from svvarm.synthetic import semantic
 
 
 def check_structured_memory(browser):
@@ -50,6 +52,53 @@ def check_structured_memory(browser):
                 thread.join()
 
 
+def check_interventions(browser):
+    with TemporaryDirectory() as tmp:
+        store = Memory(Path(tmp) / "swarm.db")
+        events, expected, cutoff = semantic(203)
+        stage(store, events[:cutoff])
+        target = expected[0]
+        status = publish(
+            store,
+            {
+                "recipient": target.agent,
+                "intent": target.intent,
+                "citations": sorted(target.evidence),
+                "action": target.action,
+                "priority": "urgent",
+                "uncertainty": "low",
+            },
+            set(range(1, cutoff + 1)),
+            expected,
+            "Plan milestone",
+            "synthetic live",
+        )
+        assert status == "delivered"
+        alert = store.inbox(target.agent)[0]
+        store.record_outcome(target.agent, alert["id"], "useful")
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler(store, False)) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                for width in (1350, 390):
+                    page = browser.new_page(viewport={"width": width, "height": 930})
+                    page.goto(f"http://127.0.0.1:{server.server_port}")
+                    for label in (
+                        target.agent,
+                        target.action,
+                        "synthetic live",
+                        "Plan milestone",
+                        "Outcome useful",
+                        "Unread",
+                    ):
+                        expect(page.locator("#evidence")).to_contain_text(label)
+                    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+                    page.close()
+            finally:
+                server.shutdown()
+                thread.join()
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     for width in [1350, 390]:
@@ -67,6 +116,7 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8732")
         p.wait_for_selector(".arc", timeout=3500)
         assert p.locator(".item").count() == 12
+        expect(p.locator("#evidence")).to_contain_text("saved replay")
         Path(".local").mkdir(exist_ok=True)
         p.screenshot(path=f".local/monitor{width}.png", full_page=True)
         p.locator(".item").nth(2).click()
@@ -88,5 +138,6 @@ with sync_playwright() as pw:
         assert not errors, errors
         p.close()
     check_structured_memory(browser)
+    check_interventions(browser)
     browser.close()
 print("Browser checks passed")

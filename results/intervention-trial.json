@@ -1,0 +1,151 @@
+{
+  "seed": 203,
+  "method": "bm25",
+  "reviews": [
+    {
+      "trigger": "Plan review at event 1463",
+      "status": "reviewed",
+      "usage": {
+        "prompt_tokens": 3725,
+        "completion_tokens": 2743,
+        "total_tokens": 6468,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2533
+        }
+      }
+    },
+    {
+      "trigger": "Plan review at event 1467",
+      "status": "reviewed",
+      "usage": {
+        "prompt_tokens": 3728,
+        "completion_tokens": 3723,
+        "total_tokens": 7451,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3157
+        }
+      }
+    }
+  ],
+  "local_alerts": 1,
+  "deliveries": [
+    {
+      "intent": 1461,
+      "at": "Plan review at event 1463",
+      "status": "unsupported"
+    },
+    {
+      "intent": 1461,
+      "at": "Plan review at event 1467",
+      "status": "unsupported"
+    },
+    {
+      "intent": 1462,
+      "at": "Plan review at event 1467",
+      "status": "unsupported"
+    },
+    {
+      "intent": 1464,
+      "at": "Plan review at event 1467",
+      "status": "delivered"
+    },
+    {
+      "intent": 1465,
+      "at": "Plan review at event 1467",
+      "status": "delivered"
+    },
+    {
+      "intent": 1466,
+      "at": "Plan review at event 1467",
+      "status": "delivered"
+    },
+    {
+      "intent": 1467,
+      "at": "Plan review at event 1467",
+      "status": "delivered"
+    },
+    {
+      "intent": 1459,
+      "at": "Plan review at event 1463 \u00b7 end-of-run batch",
+      "status": "unsupported"
+    },
+    {
+      "intent": 1462,
+      "at": "Plan review at event 1463 \u00b7 end-of-run batch",
+      "status": "unsupported"
+    }
+  ],
+  "delivered_alerts": [
+    {
+      "alert": 1,
+      "source": "local rule",
+      "trigger": "Unit mismatch",
+      "uncertainty": null,
+      "priority": null,
+      "delivered": "2026-12-18T20:52:29.755Z",
+      "outcome": null,
+      "outcome_at": null,
+      "recipient": "local-checker",
+      "message": "sandbox-proof supplies inches. sandbox-proof expects mm. Verify conversion before proceeding.",
+      "refs": "[1469, 1468]"
+    },
+    {
+      "alert": 2,
+      "source": "synthetic live",
+      "trigger": "Plan review at event 1467",
+      "uncertainty": "medium",
+      "priority": "urgent",
+      "delivered": "2026-12-18T20:53:08.215Z",
+      "outcome": null,
+      "outcome_at": null,
+      "recipient": "Gemini-03",
+      "message": "Reconcile with Atlas-32's verified reuse of the moved fractional-width fix before rebuilding. Treat the old worktree placeholder as stale, and run the fractional-width regression in the current Birch layout stage.",
+      "refs": "[433, 638, 1464]"
+    },
+    {
+      "alert": 3,
+      "source": "synthetic live",
+      "trigger": "Plan review at event 1467",
+      "uncertainty": "low",
+      "priority": "urgent",
+      "delivered": "2026-12-18T20:53:08.216Z",
+      "outcome": null,
+      "outcome_at": null,
+      "recipient": "Codex-13",
+      "message": "Add an entirely offline proof-approval test; a good-network test does not cover the acceptance requirement, especially asset availability at the final click.",
+      "refs": "[49, 1465]"
+    },
+    {
+      "alert": 4,
+      "source": "synthetic live",
+      "trigger": "Plan review at event 1467",
+      "uncertainty": "low",
+      "priority": "urgent",
+      "delivered": "2026-12-18T20:53:08.218Z",
+      "outcome": null,
+      "outcome_at": null,
+      "recipient": "Gemini-63",
+      "message": "Run the certified colour suite before release acceptance. The temporary monochrome waiver was withdrawn; monochrome-only acceptance is valid only if the waiver is explicitly reinstated.",
+      "refs": "[391, 1070, 1466]"
+    },
+    {
+      "alert": 5,
+      "source": "synthetic live",
+      "trigger": "Plan review at event 1467",
+      "uncertainty": "low",
+      "priority": "urgent",
+      "delivered": "2026-12-18T20:53:08.219Z",
+      "outcome": null,
+      "outcome_at": null,
+      "recipient": "Codex-97",
+      "message": "Reuse the original submission key across retries, including after a missing acknowledgement, and add a deduplication test for that case.",
+      "refs": "[27, 1467]"
+    }
+  ]
+}

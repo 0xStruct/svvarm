@@ -1,9 +1,10 @@
-"""The only inference path in Svvarm. Only seeded presets can reach the network."""
+"""Benchmark routing over seeded print-swarm fixtures."""
 
 import argparse
 import hashlib
 import json
 import os
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
@@ -187,6 +188,11 @@ def run(
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["semantic"]:
+        from .semantic_benchmark import main as semantic_main
+
+        return semantic_main(argv[1:])
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--live", action="store_true")
     p.add_argument("--seed", type=int, choices=[37, 91, 156], default=37)

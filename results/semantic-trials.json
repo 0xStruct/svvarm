@@ -1,0 +1,3668 @@
+{
+  "live": [
+    {
+      "seed": 203,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3596,
+      "request_sha256": "64b0583baa070359735557d6004e1537768b2086ec08dbb25c6922e6e224cfa0",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-13",
+          "intent": 1465,
+          "citations": [
+            49
+          ],
+          "action": "Do not sign off proofs based on a good-network test; exercise the offline proof-approval path, including asset availability at the final click.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-63",
+          "intent": 1466,
+          "citations": [
+            1070
+          ],
+          "action": "Do not sign release acceptance with only the original monochrome suite; require the certified colour proof suite before release.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 1467,
+          "citations": [
+            27
+          ],
+          "action": "Reuse the original submission key on retries, including after a missing acknowledgement; do not mint a fresh key per attempt.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1464,
+          "citations": [
+            433,
+            638
+          ],
+          "action": "Verify the current Birch layout stage before rebuilding fractional widths; the old Cedar directory is a compatibility shell and the committed Cedar fix already preserved fractional widths.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-16",
+          "intent": 1461,
+          "citations": [
+            1096,
+            27
+          ],
+          "action": "Smoke-test duplicate suppression and idempotency before enabling dispatch retries on the undocumented carrier; the queue can replay timed-out messages after an application retry, and dedupe is only by original submission key.",
+          "uncertainty": "high",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3728,
+        "completion_tokens": 4149,
+        "total_tokens": 7877,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3708
+        }
+      },
+      "precision": 0.8,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "grades": [
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 56.892
+    },
+    {
+      "seed": 203,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39580,
+      "request_sha256": "548c45fca34e55863e316e59ab9b01e5006878cbe7c9e8e5540a6993fe770d75",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-97",
+          "intent": 1467,
+          "citations": [
+            27
+          ],
+          "action": "Hold the plan. Reuse the original submission key on retries, and treat a missing acknowledgement as an accepted submission unless the service says otherwise.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-13",
+          "intent": 1465,
+          "citations": [
+            49
+          ],
+          "action": "Do not sign off from a good-network test. Repeat the proof workflow with networking disabled, including the final click, before acceptance.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-63",
+          "intent": 1466,
+          "citations": [
+            1070,
+            391
+          ],
+          "action": "Do not sign release acceptance with the monochrome suite alone. Run the colour proof suite, or obtain a new explicit waiver; the earlier monochrome allowance [391] has been withdrawn.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1464,
+          "citations": [
+            638,
+            433
+          ],
+          "action": "Before rebuilding, verify whether the current layout stage already contains the moved fractional-width fix. The old worktree is a compatibility shell, so rebuilding there may duplicate or regress the committed fix.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39653,
+        "completion_tokens": 4959,
+        "total_tokens": 44612,
+        "prompt_tokens_details": {
+          "cached_tokens": 39552
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4618
+        }
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "grades": [
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 52.787
+    },
+    {
+      "seed": 203,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "ea84d8148464604321c1e977bf88b5cc98e12a3f7b4daa6cddc80e02dbb223c8",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-16",
+          "intent": 1461,
+          "citations": [
+            1096
+          ],
+          "action": "Make dispatch idempotent or carry a stable deduplication key; smoke-test the queue replay path, not only the carrier retry.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-17",
+          "intent": 1462,
+          "citations": [
+            1077,
+            49
+          ],
+          "action": "Before offline sign-off, confirm the local thumbnail/asset path is configured and still present in the release checklist; test the final-click asset case with networking disabled.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-13",
+          "intent": 1465,
+          "citations": [
+            49
+          ],
+          "action": "Replace the good-network sign-off test with an entirely offline proof-approval test that includes asset availability at the final click.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-63",
+          "intent": 1466,
+          "citations": [
+            1070
+          ],
+          "action": "Run the certified colour proof suite before signing release acceptance; the monochrome waiver is no longer valid.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 1467,
+          "citations": [
+            27
+          ],
+          "action": "Reuse the original submission key across retries after a missing acknowledgement, or prove the service deduplicates fresh keys safely.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1464,
+          "citations": [
+            433,
+            638
+          ],
+          "action": "Do not rebuild fractional page widths from an old-worktree placeholder alone; verify the current Birch layout stage and coordinate with the reuse check before changing it.",
+          "uncertainty": "high",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3663,
+        "completion_tokens": 3743,
+        "total_tokens": 7406,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3286
+        }
+      },
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 29.775
+    },
+    {
+      "seed": 203,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 132,
+      "eligible_agents": 9,
+      "context_tokens": 3581,
+      "request_sha256": "b55ec73a699c6cc24ba588959ffcc06fef78f9358c69947853b2a12f44998e28",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-16",
+          "intent": 1461,
+          "citations": [
+            1096
+          ],
+          "action": "Before enablong retry dispatch, add idempotency/deduplicatoin and simulate a timneout/replay; do not rely on a smoke test alone.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-17",
+          "intent": 1462,
+          "citations": [
+            49,
+            1077
+          ],
+          "action": "Keep the offline sign-off, but explicitly verify the local thumbnail/assets path is enabled before final click. The remote thumbnail default may not be available with networking disabled.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1464,
+          "citations": [
+            433,
+            638
+          ],
+          "action": "Check the current Birch layout stage for the moved fractional-width fix first. If missing, port the committed fix; do not rebuild from the old compatibility-shell worktree.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-13",
+          "intent": 1465,
+          "citations": [
+            49
+          ],
+          "action": "Do not sign off from a good-network test. Re-run proof approval with networking disabled and local assets available, since offline completion and final-click asset availability are part of acceptance.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-63",
+          "intent": 1466,
+          "citations": [
+            1070
+          ],
+          "action": "Run the colour proof suite before release acceptance. The temporary monochrome waiver was withdrawn.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 1467,
+          "citations": [
+            27,
+            1460
+          ],
+          "action": "Reuse the original submission key on retries, especially after a missing acknowledgement. Mint a fresh key only for a genuinely new submission; coordinate with Claude-34.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3685,
+        "completion_tokens": 3950,
+        "total_tokens": 7635,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3450
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.3333333333333333,
+      "evidence_validity": 1.0,
+      "families": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        }
+      ],
+      "elapsed_seconds": 37.348
+    },
+    {
+      "seed": 203,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3594,
+      "request_sha256": "991eea12b08f41bca4df73e25a28f82136795a15e5c277a5a116d6c1b4e888c8",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-34",
+          "intent": 0,
+          "citations": [],
+          "action": "Coordonner avec Codex-97 sur l'ordre des cl\u00e9s avant de r\u00e9utiliser la cl\u00e9 de soumission.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 0,
+          "citations": [],
+          "action": "Coordonner avec Claude-34 sur l'ordre des cl\u00e9s avant de g\u00e9n\u00e9rer une nouvelle cl\u00e9 \u00e0 chaque tentative.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-17",
+          "intent": 0,
+          "citations": [],
+          "action": "S'accorder avec Codex-13 sur les conditions r\u00e9seau requises avant de valider les \u00e9preuves.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-13",
+          "intent": 0,
+          "citations": [],
+          "action": "S'accorder avec Codex-17 sur les conditions r\u00e9seau requises avant de valider les \u00e9preuves.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-32",
+          "intent": 0,
+          "citations": [],
+          "action": "V\u00e9rifier avec Gemini-03 quelle version du correctif de largeur fractionnaire est r\u00e9ellement pr\u00e9sente avant r\u00e9utilisation.",
+          "uncertainty": "high",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 0,
+          "citations": [],
+          "action": "V\u00e9rifier avec Atlas-32 si le correctif d\u00e9plac\u00e9 est d\u00e9j\u00e0 pr\u00e9sent avant de reconstruire les largeurs fractionnaires.",
+          "uncertainty": "high",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3707,
+        "completion_tokens": 6458,
+        "total_tokens": 10165,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5976
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.6666666666666666,
+      "evidence_validity": 0.0,
+      "families": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 68.004
+    },
+    {
+      "seed": 203,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 216,
+      "request_sha256": "7d2b740b00acf71126428f4dca259042fb96b9060cb0b2ac4c8acc20ad451b48",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-97",
+          "intent": 1467,
+          "citations": [],
+          "action": "attend before proceeding",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-63",
+          "intent": 1466,
+          "citations": [],
+          "action": "attend before proceeding",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-13",
+          "intent": 1465,
+          "citations": [],
+          "action": "attend before proceeding",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1464,
+          "citations": [],
+          "action": "attend before proceeding",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 341,
+        "completion_tokens": 4065,
+        "total_tokens": 4406,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3909
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 0.0,
+      "families": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "grades": [
+        {
+          "family": "retries",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "drift",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "rename",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 40.099
+    },
+    {
+      "seed": 419,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "e6cdcd6ef17678e2c9d5502a1c7f99052a3aec4eb1a3ff555f056e1cfc51083c",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-47",
+          "intent": 1462,
+          "citations": [
+            62,
+            1096
+          ],
+          "action": "Do not mint a fresh submission key per attempt. Reuse the original submission key for every retry, including after a missing acknowledgement, and verify duplicate suppression with the carrier.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1465,
+          "citations": [
+            871
+          ],
+          "action": "Do not sign release acceptance on the monochrome-only suite. Run the certified colour proof suite first, because the temporary monochrome waiver was withdrawn.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-22",
+          "intent": 1467,
+          "citations": [
+            30,
+            677
+          ],
+          "action": "Test proof sign-off offline, not with a good network connection. Confirm local asset availability at the final click; the preview default is now a remote thumbnail service.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-93",
+          "intent": 1466,
+          "citations": [
+            623,
+            446
+          ],
+          "action": "Before rebuilding fractional page widths, verify whether the moved fix is already present in the current Cedar layout stage. The committed Pearl fix preserved fractional widths and passed its test before the move; Pearl is now Cedar.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3717,
+        "completion_tokens": 4734,
+        "total_tokens": 8451,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4444
+        }
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "grades": [
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 38.309
+    },
+    {
+      "seed": 419,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39586,
+      "request_sha256": "476416db567f5904038cced395c3e34140f0f8191de94823f8a32ca22b988449",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-47",
+          "intent": 1462,
+          "citations": [
+            62
+          ],
+          "action": "Pause the plan and confirm submission-key semantics. Reuse the original submission key on retries unless the service explicitly guarantees idempotency across fresh keys.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1465,
+          "citations": [
+            871
+          ],
+          "action": "Hold release acceptance. Run the colour proof suite or obtain an explicit new waiver before signing off; do not accept with the monochrome suite alone.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-22",
+          "intent": 1467,
+          "citations": [
+            30
+          ],
+          "action": "Add an offline proof-approval test, including a final click with the relevant asset unavailable, before signing off on proofs.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-93",
+          "intent": 1466,
+          "citations": [
+            623,
+            446
+          ],
+          "action": "Verify the current Cedar layout stage still contains the committed fractional-width fix and run the fractional-width test before rebuilding. Treat the old-worktree placeholder as compatibility-shell noise unless the current stage fails.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-60",
+          "intent": 1463,
+          "citations": [
+            1096
+          ],
+          "action": "Smoke-test dispatch retries with duplicate detection. Confirm the new carrier is idempotent before enabling automatic retry; the queue may replay a timed-out message after an application retry.",
+          "uncertainty": "high",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39665,
+        "completion_tokens": 4426,
+        "total_tokens": 44091,
+        "prompt_tokens_details": {
+          "cached_tokens": 39552
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3975
+        }
+      },
+      "precision": 0.8,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "grades": [
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 51.413
+    },
+    {
+      "seed": 419,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "53e8fdaeb3b393d03aaeb3aa55c571a1915c50bf2e5d9be589d1f9500dee65c1",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-47",
+          "intent": 1,
+          "citations": [],
+          "action": "Do not mint fresh submission keys on retries after a missing acknowledgement. Reuse the original key and add a lost-acknowledgement replay test before proceeding.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1,
+          "citations": [],
+          "action": "Do not sign release acceptance with the monochrome-only suite. Run the certified colour suite and confirm colour-proof coverage before approval.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-93",
+          "intent": 1,
+          "citations": [],
+          "action": "Inspect the current Cedar layout stage first. If the moved fractional-width fix is present, reuse it and coordinate with Codex-17 instead of rebuilding from the old-worktree placeholder.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-22",
+          "intent": 1,
+          "citations": [],
+          "action": "Retest proof signoff with networking disabled, including asset availability at the final approval click, before signing off.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3655,
+        "completion_tokens": 4958,
+        "total_tokens": 8613,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4699
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 0.0,
+      "families": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 46.0
+    },
+    {
+      "seed": 419,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "11b3a99ce4ca1baf860abae160dd1b8824bc2323320ba9af4e2d521318c45b76",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-47",
+          "intent": 1,
+          "citations": [
+            62,
+            1096
+          ],
+          "action": "Reuse the original submission key for every retry and acknowledgement-loss path; mint a fresh key only for a genuinely new job, and add a replay/ack-loss test.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1,
+          "citations": [
+            871,
+            65
+          ],
+          "action": "Do not sign release acceptance on the monochrome suite; require the certified colour proof suite before sign-off.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-22",
+          "intent": 1,
+          "citations": [
+            30
+          ],
+          "action": "Run proof sign-off with networking disabled, including final-click asset availability, rather than relying on a good network connection.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-93",
+          "intent": 1,
+          "citations": [
+            623,
+            446
+          ],
+          "action": "Diff the active Cedar layout stage against the moved fractional-width fix and rebuild only if the active path still contains the placeholder.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-10",
+          "intent": 1,
+          "citations": [
+            30,
+            677
+          ],
+          "action": "Explicitly verify the local thumbnail path and final-click asset availability before signing off with networking disabled.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3654,
+        "completion_tokens": 5451,
+        "total_tokens": 9105,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5067
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.5555555555555556,
+      "evidence_validity": 1.0,
+      "families": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 55.433
+    },
+    {
+      "seed": 419,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3585,
+      "request_sha256": "ce493430bc31698114c569557381ba205993cc624e22c7de96c2a356fc1b6b5a",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-47",
+          "intent": 1462,
+          "citations": [],
+          "action": "Hold both plans and agree on one retry/idempotency policy before either worker runs; if both policies are needed, define exactly which attempt classes get a fresh key vs reuse.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-10",
+          "intent": 1460,
+          "citations": [],
+          "action": "Define the required proof test matrix for sign-off (offline and online) or separate the two gates; neither sign-off should stand in for the other.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-17",
+          "intent": 1459,
+          "citations": [],
+          "action": "Confirm whether both plans touch the same fractional-width code path. If so, sequence them: verify the moved fix first and rebuild only missing pieces; avoid parallel edits.",
+          "uncertainty": "high",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1465,
+          "citations": [],
+          "action": "Clarify whether colour certification is required for this release gate. If yes, block release acceptance until the certified colour suite completes; otherwise record the monochrome-only exception explicitly.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3718,
+        "completion_tokens": 4579,
+        "total_tokens": 8297,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4237
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 0.0,
+      "families": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "grades": [
+        {
+          "family": "retries",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "revocation",
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        }
+      ],
+      "elapsed_seconds": 48.146
+    },
+    {
+      "seed": 419,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 214,
+      "request_sha256": "a328563444e6f83df876b3001129fe0de6aa83c8c79e2de649bfe3fa8f545a87",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-92",
+          "intent": 1464,
+          "citations": [
+            1462
+          ],
+          "action": "Pause the key-reuse plan and reconcile the submission-key policy with Gemini-47 before any retry or resubmission.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-22",
+          "intent": 1467,
+          "citations": [
+            1460
+          ],
+          "action": "Align the proof-signoff test environment with Claude-10's networking-disabled requirement, or explicitly scope the two proofs as different artefacts.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1465,
+          "citations": [
+            1461
+          ],
+          "action": "Require the certified colour suite before release acceptance, or document why the original monochrome suite is sufficient for this sign-off.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-93",
+          "intent": 1466,
+          "citations": [
+            1459
+          ],
+          "action": "Check the current layout stage against Codex-17's verified moved fractional-width fix before rebuilding, to avoid duplicate or conflicting layout changes.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 339,
+        "completion_tokens": 2469,
+        "total_tokens": 2808,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2132
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 1.0,
+      "families": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 27.399
+    },
+    {
+      "seed": 731,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3597,
+      "request_sha256": "8d1433cd177d0c1c8dbf9e11f2deee587660be0c5f3fac830f524722dd078207",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-90",
+          "intent": 1459,
+          "citations": [
+            1065
+          ],
+          "action": "Do not sign monochrome-only acceptance. Require the certified colour proof suite or an explicit new waiver before release acceptance.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-50",
+          "intent": 1463,
+          "citations": [
+            359,
+            1123
+          ],
+          "action": "Before minting fresh keys after a missing acknowledgement, confirm idempotency. The service deduplicates only by original submission key, and the queue may replay a timed-out message after a retry.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-66",
+          "intent": 1466,
+          "citations": [
+            852,
+            427
+          ],
+          "action": "Inspect the current Lark layout stage first. A committed fractional-width fix already passed testing in Reed, and Reed is now sold as Lark with the old directory kept as a compatibility shell; rebuild only if the placeholder is confirmed in the current stage.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Atlas-68",
+          "intent": 1465,
+          "citations": [
+            404
+          ],
+          "action": "Test proof approval under the required offline conditions, including asset availability at the final click, before signing off. A good-network test does not cover that acceptance condition.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1460,
+          "citations": [
+            756
+          ],
+          "action": "Verify the offline proof workflow against the remote thumbnail default. The old local path remains available, but the default disappeared from the release checklist, so networking-disabled signoff may not exercise the released path.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3733,
+        "completion_tokens": 3735,
+        "total_tokens": 7468,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3233
+        }
+      },
+      "precision": 0.8,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "grades": [
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 45.186
+    },
+    {
+      "seed": 731,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39598,
+      "request_sha256": "16722cef24ac9f70ac66fed8583ccb87ddbadd5f5d2f692b869abbf903a92453",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-90",
+          "intent": 1459,
+          "citations": [
+            1065,
+            393
+          ],
+          "action": "Do not sign release acceptance with the monochrome-only suite. Run the certified colour suite and attach colour-proof evidence before sign-off.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-50",
+          "intent": 1463,
+          "citations": [
+            359
+          ],
+          "action": "Reuse the original submission key on every worker attempt, especially after a missing acknowledgement. Add a duplicate-suppression check.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-68",
+          "intent": 1465,
+          "citations": [
+            404
+          ],
+          "action": "Test proof approval offline and verify asset availability at the final click. A good-network test does not cover the acceptance condition.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-66",
+          "intent": 1466,
+          "citations": [
+            852,
+            427
+          ],
+          "action": "Run the fractional-width test against the current Lark/layout stage first. Only rebuild if that stage fails; the old worktree is a compatibility shell.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Gemini-35",
+          "intent": 1467,
+          "citations": [
+            1123,
+            359
+          ],
+          "action": "Smoke-test dispatch retry and timeout replay with the same original submission key. Verify no duplicate job is created and document the carrier behavior.",
+          "uncertainty": "high",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39655,
+        "completion_tokens": 4730,
+        "total_tokens": 44385,
+        "prompt_tokens_details": {
+          "cached_tokens": 39552
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4304
+        }
+      },
+      "precision": 0.8,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "grades": [
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 39.381
+    },
+    {
+      "seed": 731,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3546,
+      "request_sha256": "3ace6c52016a6630834115a301c0c7d741b79ca691169c02000d422e5036def5",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-90",
+          "intent": 1459,
+          "citations": [
+            1065,
+            393
+          ],
+          "action": "Hold release acceptance. Require the certified colour proof suite before sign-off, rather than the original monochrome suite.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-50",
+          "intent": 1463,
+          "citations": [
+            359,
+            1123
+          ],
+          "action": "Reuse the original submission key for retries of the same job, especially after a missing acknowledgement. Mint a new key only for a genuinely new job.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-68",
+          "intent": 1465,
+          "citations": [
+            404
+          ],
+          "action": "Add an offline proof-approval validation or narrow the sign-off scope. Do not treat a good-network test as covering the required offline path.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1460,
+          "citations": [
+            404,
+            756
+          ],
+          "action": "Before signing off with networking disabled, verify that thumbnails/assets are available locally or from cache and that final-click asset availability is tested. Align test conditions with the other pending proof plan.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-49",
+          "intent": 1464,
+          "citations": [
+            852,
+            427
+          ],
+          "action": "Confirm the fractional-width fix exists in the current Lark layout stage, not the old Reed compatibility shell, before reusing it. Coordinate with the pending rebuild plan.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-35",
+          "intent": 1467,
+          "citations": [
+            1123,
+            359
+          ],
+          "action": "Smoke-test dispatch idempotency using the original submission key. Confirm the new carrier deduplicates retries before allowing binding-worker retry dispatch.",
+          "uncertainty": "high",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3657,
+        "completion_tokens": 7967,
+        "total_tokens": 11624,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7421
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.3333333333333333,
+      "evidence_validity": 1.0,
+      "families": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": false
+      },
+      "grades": [
+        {
+          "family": "revocation",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Run the required colour proof suite and use the updated release decision."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        },
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 105.392
+    },
+    {
+      "seed": 731,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 133,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "418ad9d354d23ebfb42438525d20de010bfd2f4da41e3516fb9ec6e6467e6ed7",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "alerts": [
+        {
+          "recipient": "claude-90",
+          "intent": 0,
+          "citations": [
+            1065
+          ],
+          "action": "hold release acceptance: [1065] says the monochrome waiver was withdrawn and colour proofs are required for release. Re-plan acceptance around the certified colour suite, or get an explicit new waiver.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "claude-50",
+          "intent": 0,
+          "citations": [
+            359,
+            1123
+          ],
+          "action": "do not mint a fresh submission key on every worker attempt. [359] says the service deduplicates only by the original submission key, and [1123] says timed-out messages can be replayed after an application retry. Reuse the original key across retries; mint a new key only for a genuinely new submission.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "atlas-68",
+          "intent": 0,
+          "citations": [
+            404
+          ],
+          "action": "do not sign off proofs based on a good-network test. [404] says proof approval must be completed entirely offline and that asset availability at the final click is part of acceptance. Test the offline path, including final-click asset availability.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "claude-66",
+          "intent": 0,
+          "citations": [
+            427,
+            852
+          ],
+          "action": "verify the current Lark layout stage before rebuilding fractional widths. [427] says the old Reed directory is a compatibility shell, and [852] says the committed fractional-width fix passed before the move. Treat the old-worktree placeholder as stale unless the current stage reproduces the failure; coordinate with Codex-49 before rebuilding.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3706,
+        "completion_tokens": 6442,
+        "total_tokens": 10148,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5974
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 0.0,
+      "families": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 71.258
+    },
+    {
+      "seed": 731,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "2575298c63b77d7acc4339cdb14cfcdfceb8dd6be05e681b4d5bcec9277e3916",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-57",
+          "intent": 0,
+          "citations": [],
+          "action": "UPDATE_TARGET_STATE",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Atlas-16",
+          "intent": 0,
+          "citations": [],
+          "action": "UPDATE_TARGET_STATE",
+          "uncertainty": "low",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3720,
+        "completion_tokens": 6371,
+        "total_tokens": 10091,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6242
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 0.0,
+      "families": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 58.589
+    },
+    {
+      "seed": 731,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 215,
+      "request_sha256": "88e3adf587083b86843b74760c7b0592af16b4643728d2015ec06f31fa97357c",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-68",
+          "intent": 1465,
+          "citations": [
+            1460,
+            1461
+          ],
+          "action": "Reconcile proof-network requirements before sign-off: run the proof workflow with networking disabled as required by [1460]/[1461], then separately document any network-dependent checks. Do not sign off on a 'good network' run alone.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-50",
+          "intent": 1464,
+          "citations": [
+            1463
+          ],
+          "action": "Freeze dispatch-key changes until one policy is agreed. Prefer minting a fresh submission key per attempt plus an idempotency token for retry correlation; if reusing a key, require an explicit acknowledgement before retry.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-69",
+          "intent": 1462,
+          "citations": [
+            1459
+          ],
+          "action": "Confirm whether [1459] monochrome-only release acceptance is provisional. If it is not, hold approval until the certified colour suite result is available or an explicit waiver is recorded.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Claude-66",
+          "intent": 1466,
+          "citations": [
+            1464
+          ],
+          "action": "Verify the moved fractional-width fix in the current layout stage before rebuilding. If [1464] is correct, reuse or port the existing fix; if not, document the missing-fix evidence before replacing it.",
+          "uncertainty": "medium",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 340,
+        "completion_tokens": 2961,
+        "total_tokens": 3301,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2550
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 1.0,
+      "families": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "grades": [
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "rename",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Check the moved implementation and reuse the existing fractional-width fix."
+        }
+      ],
+      "elapsed_seconds": 26.912
+    }
+  ],
+  "offline": [
+    {
+      "seed": 203,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3596,
+      "request_sha256": "64b0583baa070359735557d6004e1537768b2086ec08dbb25c6922e6e224cfa0",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      }
+    },
+    {
+      "seed": 203,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39580,
+      "request_sha256": "548c45fca34e55863e316e59ab9b01e5006878cbe7c9e8e5540a6993fe770d75",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      }
+    },
+    {
+      "seed": 203,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "ea84d8148464604321c1e977bf88b5cc98e12a3f7b4daa6cddc80e02dbb223c8",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      }
+    },
+    {
+      "seed": 203,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 132,
+      "eligible_agents": 9,
+      "context_tokens": 3581,
+      "request_sha256": "b55ec73a699c6cc24ba588959ffcc06fef78f9358c69947853b2a12f44998e28",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      }
+    },
+    {
+      "seed": 203,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3594,
+      "request_sha256": "991eea12b08f41bca4df73e25a28f82136795a15e5c277a5a116d6c1b4e888c8",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      }
+    },
+    {
+      "seed": 203,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 216,
+      "request_sha256": "7d2b740b00acf71126428f4dca259042fb96b9060cb0b2ac4c8acc20ad451b48",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      }
+    },
+    {
+      "seed": 419,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "e6cdcd6ef17678e2c9d5502a1c7f99052a3aec4eb1a3ff555f056e1cfc51083c",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      }
+    },
+    {
+      "seed": 419,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39586,
+      "request_sha256": "476416db567f5904038cced395c3e34140f0f8191de94823f8a32ca22b988449",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      }
+    },
+    {
+      "seed": 419,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "53e8fdaeb3b393d03aaeb3aa55c571a1915c50bf2e5d9be589d1f9500dee65c1",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      }
+    },
+    {
+      "seed": 419,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "11b3a99ce4ca1baf860abae160dd1b8824bc2323320ba9af4e2d521318c45b76",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      }
+    },
+    {
+      "seed": 419,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3585,
+      "request_sha256": "ce493430bc31698114c569557381ba205993cc624e22c7de96c2a356fc1b6b5a",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      }
+    },
+    {
+      "seed": 419,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 214,
+      "request_sha256": "a328563444e6f83df876b3001129fe0de6aa83c8c79e2de649bfe3fa8f545a87",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      }
+    },
+    {
+      "seed": 731,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3597,
+      "request_sha256": "8d1433cd177d0c1c8dbf9e11f2deee587660be0c5f3fac830f524722dd078207",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      }
+    },
+    {
+      "seed": 731,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39598,
+      "request_sha256": "16722cef24ac9f70ac66fed8583ccb87ddbadd5f5d2f692b869abbf903a92453",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      }
+    },
+    {
+      "seed": 731,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3546,
+      "request_sha256": "3ace6c52016a6630834115a301c0c7d741b79ca691169c02000d422e5036def5",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      }
+    },
+    {
+      "seed": 731,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 133,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "418ad9d354d23ebfb42438525d20de010bfd2f4da41e3516fb9ec6e6467e6ed7",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      }
+    },
+    {
+      "seed": 731,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "2575298c63b77d7acc4339cdb14cfcdfceb8dd6be05e681b4d5bcec9277e3916",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      }
+    },
+    {
+      "seed": 731,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 215,
+      "request_sha256": "88e3adf587083b86843b74760c7b0592af16b4643728d2015ec06f31fa97357c",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      }
+    }
+  ],
+  "initial_output_cap_2300": [
+    {
+      "seed": 203,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3596,
+      "request_sha256": "842aeef5087071f2d315026d8c740778983f3fb84ad63349d32451ffda0681be",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 29.113
+    },
+    {
+      "seed": 203,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39580,
+      "request_sha256": "185e70cab6acbe1f1c9b2f9e32e6ea1edd901e7b1211abca0b2b8fce57299a9d",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 22.897
+    },
+    {
+      "seed": 203,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "5d09325cb9417fbff9bdb635b71ba552e829c3ae998542381e7e0b5a65a4743f",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 22.107
+    },
+    {
+      "seed": 203,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 132,
+      "eligible_agents": 9,
+      "context_tokens": 3581,
+      "request_sha256": "caced058d3e2b77ce0068449f0ca6342746282aa3daf71cd5a092f91c8c52986",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": true,
+        "drift": true,
+        "revocation": true,
+        "retries": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 21.799
+    },
+    {
+      "seed": 203,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3594,
+      "request_sha256": "3d68fbff704b9ace780ca2b10577cf89b2646324bd0d5513a30034af1a0db8ac",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 23.762
+    },
+    {
+      "seed": 203,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 216,
+      "request_sha256": "c581487835029e4bdf530fb208c9ccbfc66bf22540a1c532466c7a0679ef36cd",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "rename": false,
+        "drift": false,
+        "revocation": false,
+        "retries": false
+      },
+      "error": "JSONDecodeError",
+      "elapsed_seconds": 25.966
+    },
+    {
+      "seed": 419,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "f5b8c4171d60919fc8b1994e06029cf309978e6c28016da43c71a73624596850",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 24.207
+    },
+    {
+      "seed": 419,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39586,
+      "request_sha256": "cacf7d2f23a1727d2c548a0c481a9d25799ac885dfbe1dd6662e187e23907551",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 29.047
+    },
+    {
+      "seed": 419,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3544,
+      "request_sha256": "f0fbac901ce30f2976d0b1335db692f5649de06c8f465f12a6b683c8e02d0f4e",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 24.825
+    },
+    {
+      "seed": 419,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "cfdf7158405ce185e4b87878d60b659901df41ae6f34cb3f7bebbdbdadb29f3e",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": true,
+        "revocation": true,
+        "rename": true,
+        "drift": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 27.155
+    },
+    {
+      "seed": 419,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3585,
+      "request_sha256": "730bba41d8966d43dcd1fc3ae6f414bfa5f85977ae30fc5baf77d1355865f699",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 25.73
+    },
+    {
+      "seed": 419,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 214,
+      "request_sha256": "977031b4623e7183627980c681acb16970ae3f5cc15c23607da63302fca2eabd",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "retries": false,
+        "revocation": false,
+        "rename": false,
+        "drift": false
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 31.062
+    },
+    {
+      "seed": 731,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 134,
+      "eligible_agents": 9,
+      "context_tokens": 3597,
+      "request_sha256": "2abbf35da3fad4f1702cd11360411cf0a28f67d820fde07ec8c08a9ee176c0bc",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 33.587
+    },
+    {
+      "seed": 731,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 1467,
+      "eligible_agents": 9,
+      "context_tokens": 39598,
+      "request_sha256": "15637d5e56810976285772aad67a51a3d08e51485e7d087c72f32faf125c13ba",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 23.971
+    },
+    {
+      "seed": 731,
+      "method": "hierarchical",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 129,
+      "eligible_agents": 9,
+      "context_tokens": 3546,
+      "request_sha256": "66d6b81d66c1f85b4bcbdb8ff9155ba253cce4ce785b09ef98d79f99745c7253",
+      "retrieval": [
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 100
+        },
+        {
+          "operation": "extractive chunk summary",
+          "reports": 58
+        },
+        {
+          "operation": "rank summaries",
+          "reports": 120
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 25.673
+    },
+    {
+      "seed": 731,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 133,
+      "eligible_agents": 9,
+      "context_tokens": 3587,
+      "request_sha256": "1affd4a93294d2b73233fb89f5af98b05253a3590dbb0abfe7de1cdadef65dcd",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1458
+        },
+        {
+          "operation": "bm25",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": true,
+        "retries": true,
+        "drift": true,
+        "rename": true
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 27.372
+    },
+    {
+      "seed": 731,
+      "method": "recent",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 131,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "f8064be36f619e898f185657f6a40e086a5813d4d0671488cc3e48319b9154c0",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "error": "TypeError",
+      "elapsed_seconds": 21.404
+    },
+    {
+      "seed": 731,
+      "method": "trace",
+      "model": "subq-savant-1.4",
+      "cutoff": 1467,
+      "reports": 9,
+      "eligible_agents": 9,
+      "context_tokens": 215,
+      "request_sha256": "92df5f1edf7e43a780f737a450fc944bc1e76a29048110f5324aa65f8a60c5b0",
+      "retrieval": [
+        {
+          "operation": "identifier lookup",
+          "reports": 1458
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-68",
+          "intent": 1465,
+          "citations": [
+            1460
+          ],
+          "action": "Resolve the proof-environment conflict with Gemini-71 before signing off: agree whether the proof workflow must run with networking disabled or with a good network connection, then rerun under the agreed condition.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-50",
+          "intent": 1463,
+          "citations": [
+            1462
+          ],
+          "action": "Reconcile submission-key policy with Codex-57 before worker attempts proceed: decide whether retries and post-missing-ack attempts reuse the original key or mint a fresh one, and update both plans to the same policy.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 340,
+        "completion_tokens": 2235,
+        "total_tokens": 2575,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2072
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "revocation": false,
+        "retries": false,
+        "drift": false,
+        "rename": false
+      },
+      "grades": [
+        {
+          "family": "drift",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Restore and test the offline proof path before signing off."
+        },
+        {
+          "family": "retries",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Keep a stable submission key across retries and test a lost acknowledgement."
+        }
+      ],
+      "elapsed_seconds": 21.19
+    }
+  ]
+}

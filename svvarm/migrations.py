@@ -50,7 +50,45 @@ ALTER TABLE events ADD COLUMN supersedes INTEGER REFERENCES events(id);
 CREATE UNIQUE INDEX one_successor ON events(supersedes) WHERE supersedes IS NOT NULL;
 """
 
-MIGRATIONS = (BASE, STRUCTURED_MEMORY)
+RECOVERY = """
+CREATE TABLE checkpoints (
+ id INTEGER PRIMARY KEY,
+ agent TEXT NOT NULL,
+ intent INTEGER NOT NULL REFERENCES events(id),
+ state TEXT NOT NULL CHECK(json_valid(state)),
+ event_cursor INTEGER NOT NULL,
+ alert_cursor INTEGER NOT NULL
+);
+CREATE INDEX checkpoints_by_agent ON checkpoints(agent, id DESC);
+"""
+
+INTERVENTIONS = """
+CREATE TABLE intervention_keys (
+ intent INTEGER NOT NULL REFERENCES events(id),
+ family TEXT NOT NULL,
+ PRIMARY KEY(intent, family)
+);
+CREATE TABLE intervention_meta (
+ alert INTEGER PRIMARY KEY REFERENCES alerts(id),
+ source TEXT NOT NULL,
+ trigger TEXT NOT NULL,
+ uncertainty TEXT,
+ priority TEXT,
+ delivered TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ outcome TEXT,
+ outcome_at TEXT
+);
+CREATE TRIGGER stamp_alert AFTER INSERT ON alerts
+BEGIN
+ INSERT INTO intervention_meta(alert,source,trigger)
+ VALUES(NEW.id, CASE WHEN NEW.category='Savant' THEN 'saved replay' ELSE 'local rule' END,
+        CASE WHEN NEW.category='Savant' THEN 'Saved synthetic review' ELSE NEW.category END);
+END;
+INSERT INTO intervention_meta(alert,source,trigger,delivered)
+ SELECT id,CASE WHEN category='Savant' THEN 'saved replay' ELSE 'local rule' END,category,NULL FROM alerts;
+"""
+
+MIGRATIONS = (BASE, STRUCTURED_MEMORY, RECOVERY, INTERVENTIONS)
 
 
 def migrate(db):

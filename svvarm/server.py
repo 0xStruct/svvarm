@@ -9,6 +9,7 @@ from mcp.server.lowlevel.helper_types import ReadResourceContents
 from mcp.server.stdio import stdio_server
 from pydantic import AnyUrl
 
+from . import recovery
 from .memory import Memory
 from .records import MEMORY_KINDS, identifier
 
@@ -52,7 +53,7 @@ def tool(name, description, fields, required=()):
         inputSchema={
             "type": "object",
             "properties": fields
-            if name == "get_alert"
+            if name in ("get_alert", "focus_briefing", "resume_checkpoint")
             else {**fields, "cursor": CURSOR},
             "required": list(required),
             "additionalProperties": False,
@@ -75,6 +76,31 @@ TOOLS = [
             "include_closed": {"type": "boolean"},
             "before": ID,
             "limit": {"type": "integer", "minimum": 1, "maximum": 40},
+        },
+    ),
+    tool(
+        "focus_briefing",
+        "Rank evidence for your active intent within a local context budget.",
+        {"intent": ID, "budget": {"type": "integer", "minimum": 192, "maximum": 4096}},
+    ),
+    tool(
+        "save_checkpoint",
+        "Save objective, verified event IDs, open obligations, failed attempt IDs and the last applied inbox cursor.",
+        {
+            "objective": NOTE,
+            "intent": ID,
+            "progress": {"type": "array", "items": ID, "maxItems": 12},
+            "obligations": TEXT_LIST,
+            "failed_attempts": {"type": "array", "items": ID, "maxItems": 12},
+        },
+        ["objective", "progress", "obligations", "failed_attempts"],
+    ),
+    tool(
+        "resume_checkpoint",
+        "Recover your checkpoint and changes to current work.",
+        {
+            "checkpoint": ID,
+            "budget": {"type": "integer", "minimum": 192, "maximum": 4096},
         },
     ),
     tool(
@@ -157,6 +183,15 @@ TOOLS = [
         ["alert"],
     ),
     tool(
+        "record_outcome",
+        "Record usefulness or resolution separately from seeing an alert.",
+        {
+            "alert": ID,
+            "outcome": {"type": "string", "enum": ["useful", "irrelevant", "resolved"]},
+        },
+        ["alert", "outcome"],
+    ),
+    tool(
         "close_event",
         "Retire your plan, discovery or link and its dependent alerts. Publish a new event to replace it.",
         {"event": ID},
@@ -168,6 +203,12 @@ TOOLS = [
 def execute(store, agent, name, args):
     if name == "get_alert":
         return store.get_alert(agent, **args)
+    if name == "focus_briefing":
+        return recovery.focus(store, agent, **args)
+    if name == "save_checkpoint":
+        return recovery.save(store, agent, **args)
+    if name == "resume_checkpoint":
+        return recovery.resume(store, agent, **args)
     args = args.copy()
     cursor = args.pop("cursor", None)
     # Reject an invalid cursor before a mutating tool can have side effects.
@@ -186,6 +227,8 @@ def execute(store, agent, name, args):
         result = store.record(agent, kinds[name], **args)
     elif name == "close_event":
         result = store.close(agent, **args)
+    elif name == "record_outcome":
+        result = store.record_outcome(agent, **args)
     elif name == "acknowledge":
         result = store.acknowledge(agent, **args)
     elif name == "get_briefing":
@@ -209,7 +252,7 @@ async def serve(path, agent):
     store = Memory(path)
     app = Server(
         "svvarm",
-        instructions=f"""You are {agent}. Call get_briefing at start and before finishing.
+        instructions=f"""You are {agent}. Use focus_briefing for active work and save_checkpoint before handoff. Use resume_checkpoint after a restart.
     Use topic IDs like api/invoice.total, matching case-sensitive units and file or test references for evidence.
     Announce intent with shared topics, resources and completion checks. Publish decisions and failed attempts with evidence via publish_memory. Never share secrets or transcripts.
     Use get_alert for bundled evidence. On other tools, pass cursor=0 then the last applied cursor to replace the inbox with change IDs.

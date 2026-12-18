@@ -269,3 +269,80 @@ def test_phase_two_handoff(tmp_path):
             ).isError
 
     anyio.run(run, tmp_path / "db")
+
+
+async def recovery_handoff(path):
+    async with client(path, "claude") as author, client(path, "codex") as worker:
+        old = await call(
+            author,
+            "publish_memory",
+            kind="decision",
+            topic="paper",
+            body="Use inches",
+            evidence="spec:1",
+        )
+        failure = await call(
+            author,
+            "publish_memory",
+            kind="failed_approach",
+            topic="paper",
+            body="Rounded early",
+            reason="Lost fractions",
+            evidence="test:7",
+        )
+        await call(author, "publish_discovery", topic="box", body="Unrelated bonus")
+        await call(
+            worker,
+            "announce_intent",
+            topic="preview",
+            body="Update width conversion",
+            dependencies=["paper"],
+        )
+        brief = await call(worker, "focus_briefing")
+        saved = await call(
+            worker,
+            "save_checkpoint",
+            objective="Preserve precision",
+            progress=[old["event"]],
+            obligations=["Run width tests", "Compare both profiles"],
+            failed_attempts=[failure["event"]],
+            cursor=0,
+        )
+    async with client(path, "claude") as author:
+        current = await call(
+            author,
+            "publish_memory",
+            kind="decision",
+            topic="paper",
+            body="Use exact millimetres",
+            evidence="spec:2",
+            supersedes=old["event"],
+        )
+    async with client(path, "codex") as restarted:
+        reply = await call(
+            restarted, "resume_checkpoint", checkpoint=saved["checkpoint"]
+        )
+        assert reply["retired_evidence"] == [
+            {"event": old["event"], "superseded_by": current["event"]}
+        ]
+        expected = {"Run width tests", "Compare both profiles"}
+        missing = expected - set(reply["open_obligations"])
+        assert not missing and "Review changed evidence" in reply["next_step"]
+        assert (
+            reply["changes_since_checkpoint"]["items"][0]["body"]
+            == "Use exact millimetres"
+        )
+        unrelated = sum(item["body"] == "Unrelated bonus" for item in brief["items"])
+        assert unrelated == 0
+        assert reply["failed_attempts"] == [failure["event"]]
+        return {
+            "briefing_size": brief["estimated_size"],
+            "estimator": brief["estimator"],
+            "missed_obligations": len(missing),
+            "irrelevant_inclusions": unrelated,
+            "recovery_calls": 1,
+        }
+
+
+def test_recovery_handoff(tmp_path):
+    anyio.run(recovery_handoff, tmp_path / "db")

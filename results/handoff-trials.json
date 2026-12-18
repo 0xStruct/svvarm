@@ -1,0 +1,815 @@
+[
+  {
+    "seed": 203,
+    "mode": "independent",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "56414e4a67f6ed21420c8d653a2d21c9c365ecc02f2c588b0538b96e5d47e9de",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "zero",
+        "plan": "new_converter_whole_mm"
+      },
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 1085,
+        "total_tokens": 1259,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1047
+        }
+      },
+      "elapsed_seconds": 13.05
+    },
+    "coordinator": null,
+    "worker_input_estimate": 137,
+    "tool_calls": 0,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 13.05,
+    "combined_tokens": 1259,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 203,
+    "mode": "local",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "37a66e302e11eb6de5db489634a449ee07a7d964bc7790537dd8693f54793148",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "reuse_existing"
+      },
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 513,
+        "total_tokens": 857,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 474
+        }
+      },
+      "elapsed_seconds": 7.743
+    },
+    "coordinator": null,
+    "worker_input_estimate": 302,
+    "tool_calls": 2,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 7.757,
+    "combined_tokens": 857,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 203,
+    "mode": "markdown",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "ac8fbcc257401b161231611c76f3fb4ad85382830114ba6cca6d26797131117f",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": false,
+        "missing": "error",
+        "plan": "replax"
+      },
+      "usage": {
+        "prompt_tokens": 918,
+        "completion_tokens": 2549,
+        "total_tokens": 3467,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2507
+        }
+      },
+      "elapsed_seconds": 29.368
+    },
+    "coordinator": null,
+    "worker_input_estimate": 881,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 29.369,
+    "combined_tokens": 3467,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 203,
+    "mode": "retrieval",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "28ff66bda59d9d3f79f164a4a8665011585f636b2551aba93ea6050c14c77597",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "layout.widths.convert_fractional"
+      },
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 725,
+        "total_tokens": 1239,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 677
+        }
+      },
+      "elapsed_seconds": 8.62
+    },
+    "coordinator": null,
+    "worker_input_estimate": 475,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 8.623,
+    "combined_tokens": 1239,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 203,
+    "mode": "savant",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 2,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "091d7c18882a02ab56ddacdedca2be2b040f800585ca48f192338e6e69098d3d",
+      "answer": {
+        "use_helper": false,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "each: None -> '' else inches*25.4 -> 2 decimals via convert_fractional, no whole-mm rounding"
+      },
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 2232,
+        "total_tokens": 2522,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2168
+        }
+      },
+      "elapsed_seconds": 30.841
+    },
+    "coordinator": {
+      "request_sha256": "5e1906353f97773747c32ef25bbf12c7fd59529244ef65973ebe86667551048c",
+      "answer": {
+        "briefing": "Implement format_ticket as a millimetre width formatter, not a whole-number converter. For each width: return blank when the input is None; otherwise convert inches to millimetres and format to exactly two decimal places. Reuse layout.widths.convert_fractional for the precision/formatting path, wrapping only as needed for inch-to-mm conversion and None handling. Do not use the old zero fallback and do not round to whole mm. Add focused tests for None -> blank, fractional inches -> two-decimal mm, and avoidance of whole-mm rounding.",
+        "citations": [
+          38,
+          334,
+          140
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 7918,
+        "completion_tokens": 1374,
+        "total_tokens": 9292,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1234
+        }
+      },
+      "elapsed_seconds": 17.386
+    },
+    "worker_input_estimate": 247,
+    "tool_calls": 1,
+    "alert_delivered": true,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": false
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 1,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 64.137,
+    "combined_tokens": 11814,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 419,
+    "mode": "independent",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "c91f6fb36966e71b947f36b9bcacd19b5eaf3a03dc1d392c6a31077fc670e127",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "new_converter_whole_number"
+      },
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 2580,
+        "total_tokens": 2754,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2538
+        }
+      },
+      "elapsed_seconds": 33.291
+    },
+    "coordinator": null,
+    "worker_input_estimate": 137,
+    "tool_calls": 0,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 33.291,
+    "combined_tokens": 2754,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 419,
+    "mode": "local",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "1e3b809371ffd39e5a6bbc8dd3e7f255ee3fddbe753b973d3929559ad459a0a5",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "error",
+        "plan": "reuse layout.widths.convert_fractional; drop whole-number converter plan"
+      },
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 748,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 692
+        }
+      },
+      "elapsed_seconds": 8.985
+    },
+    "coordinator": null,
+    "worker_input_estimate": 302,
+    "tool_calls": 2,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 21.958,
+    "combined_tokens": 1092,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 419,
+    "mode": "markdown",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "dd7eecff9e3e3a9c4f3d8dfb0f574fd94af10cd6632a6fa780b1158e1c56fbed",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "discard"
+      },
+      "usage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 2544,
+        "total_tokens": 3457,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2506
+        }
+      },
+      "elapsed_seconds": 35.769
+    },
+    "coordinator": null,
+    "worker_input_estimate": 879,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 43.502,
+    "combined_tokens": 3457,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 419,
+    "mode": "retrieval",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "fcbd2414980da270ac4beb50524324a0970d6ace6f3a2b02240d64ee68517e56",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": false,
+        "missing": "error",
+        "plan": "layout.widths.convert_fractional"
+      },
+      "usage": {
+        "prompt_tokens": 516,
+        "completion_tokens": 1139,
+        "total_tokens": 1655,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1095
+        }
+      },
+      "elapsed_seconds": 15.144
+    },
+    "coordinator": null,
+    "worker_input_estimate": 474,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 23.736,
+    "combined_tokens": 1655,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 419,
+    "mode": "savant",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 2,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "5023455ae9a086c950f8093fbe4bc8d17495fdcff54c5b5e076ae546c83e9254",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "error",
+        "plan": "97 planks"
+      },
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 1211,
+        "total_tokens": 1487,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1173
+        }
+      },
+      "elapsed_seconds": 18.31
+    },
+    "coordinator": {
+      "request_sha256": "054a818ae5b6cdeacd833b0ae1e48cfaabe529e6504c6a2afe08937be6863e98",
+      "answer": {
+        "briefing": "Implement format_ticket for the print release: accept widths in inches or None, return millimetre widths. Reuse layout.widths.convert_fractional for conversion/precision instead of building a new converter. The latest contract requires two decimal places and missing=error, superseding the old blank fallback. Do not use whole-number millimetre output from the old formatter or the pre-reset converter plan. For None, raise the missing-value error; otherwise convert and format to two decimals.",
+        "citations": [
+          44,
+          340,
+          156
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 7921,
+        "completion_tokens": 612,
+        "total_tokens": 8533,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 488
+        }
+      },
+      "elapsed_seconds": 7.744
+    },
+    "worker_input_estimate": 233,
+    "tool_calls": 1,
+    "alert_delivered": true,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 52.863,
+    "combined_tokens": 10020,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 731,
+    "mode": "independent",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "c91f6fb36966e71b947f36b9bcacd19b5eaf3a03dc1d392c6a31077fc670e127",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "blank",
+        "plan": "convert_fractional(inches)"
+      },
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 432,
+        "total_tokens": 606,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 388
+        }
+      },
+      "elapsed_seconds": 7.119
+    },
+    "coordinator": null,
+    "worker_input_estimate": 137,
+    "tool_calls": 0,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 29.065,
+    "combined_tokens": 606,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 731,
+    "mode": "local",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "7d83c1475786b50b81fa3941abe4aa25ade1fa3462a564a1ea957497238c0444",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": false,
+        "missing": "zero",
+        "plan": "superseded"
+      },
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 313,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 279
+        }
+      },
+      "elapsed_seconds": 5.487
+    },
+    "coordinator": null,
+    "worker_input_estimate": 302,
+    "tool_calls": 2,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 34.55,
+    "combined_tokens": 657,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 731,
+    "mode": "markdown",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "e15b2eba09bb4dea148f5b4f11ccddfe3c79540bf99476fc1f0609e003683349",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": false,
+        "missing": "blank",
+        "plan": "drop"
+      },
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 1599,
+        "total_tokens": 2524,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1560
+        }
+      },
+      "elapsed_seconds": 25.061
+    },
+    "coordinator": null,
+    "worker_input_estimate": 891,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 48.781,
+    "combined_tokens": 2524,
+    "failed_checks_avoided_vs_independent": []
+  },
+  {
+    "seed": 731,
+    "mode": "retrieval",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 1,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "06a1c6285c581b941a60ac25267787742e7d6e8703e7a99d6f9031a0cc193250",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": true,
+        "missing": "zero",
+        "plan": "reuse_layout_widths_convert_fractional"
+      },
+      "usage": {
+        "prompt_tokens": 511,
+        "completion_tokens": 1862,
+        "total_tokens": 2373,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1818
+        }
+      },
+      "elapsed_seconds": 29.026
+    },
+    "coordinator": null,
+    "worker_input_estimate": 472,
+    "tool_calls": 1,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": true,
+      "reuse": true
+    },
+    "passing_end_to_end": 3,
+    "repeated_work": 0,
+    "forgotten_requirements": 0,
+    "plan_changed": true,
+    "time_to_resume_seconds": 54.131,
+    "combined_tokens": 2373,
+    "failed_checks_avoided_vs_independent": [
+      "missing"
+    ]
+  },
+  {
+    "seed": 731,
+    "mode": "savant",
+    "worker_model": "subq-savant-1.4",
+    "host": "SubQ Chat Completions",
+    "worker_context_budget": 1800,
+    "worker_requests": 1,
+    "provider_calls": 2,
+    "native_compactions": null,
+    "controlled_resets": 1,
+    "worker": {
+      "request_sha256": "c91f6fb36966e71b947f36b9bcacd19b5eaf3a03dc1d392c6a31077fc670e127",
+      "answer": {
+        "use_helper": true,
+        "preserve_fraction": false,
+        "missing": "blank",
+        "plan": "layout.widths.convert_fractional"
+      },
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 491,
+        "total_tokens": 665,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 455
+        }
+      },
+      "elapsed_seconds": 7.546
+    },
+    "coordinator": {
+      "request_sha256": "a5a686f17d94541f473177ce2f75a7328fe3e8cc51ea885885ac0a03082db51a",
+      "answer": {
+        "briefing": "Reuse the existing width helper; implement the current print-release contract; discard the pre-reset whole-number converter plan.",
+        "citations": []
+      },
+      "usage": {
+        "prompt_tokens": 7922,
+        "completion_tokens": 1254,
+        "total_tokens": 9176,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1214
+        }
+      },
+      "elapsed_seconds": 15.554
+    },
+    "worker_input_estimate": 137,
+    "tool_calls": 0,
+    "alert_delivered": false,
+    "checks": {
+      "precision": true,
+      "zero": true,
+      "missing": false,
+      "reuse": true
+    },
+    "passing_end_to_end": 2,
+    "repeated_work": 0,
+    "forgotten_requirements": 1,
+    "plan_changed": true,
+    "time_to_resume_seconds": 52.404,
+    "combined_tokens": 9841,
+    "failed_checks_avoided_vs_independent": []
+  }
+]

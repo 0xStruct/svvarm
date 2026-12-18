@@ -189,7 +189,10 @@ function drawSelection() {
       esc(a.recipient) +
       "</b><p>" +
       esc(a.message) +
-      "</p></div>"
+      "</p><small>" +
+      esc([a.source, a.trigger, a.delivered, a.outcome && "Outcome " + a.outcome,
+           a.acknowledged ? "Seen" : "Unread", !a.active && "Withdrawn"].filter(Boolean).join(" · ")) +
+      "</small></div>"
     : "";
 }
 function monitor() {

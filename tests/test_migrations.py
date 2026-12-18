@@ -37,7 +37,9 @@ def test_upgrade_populated_database_twice(tmp_path, phase1):
     for _ in range(2):
         store = Memory(path)
         with store.connection() as db:
-            assert db.execute("PRAGMA user_version").fetchone()[0] == 2
+            assert db.execute("PRAGMA user_version").fetchone()[0] == len(
+                migrations.MIGRATIONS
+            )
             assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
             assert not db.execute("PRAGMA foreign_key_check").fetchall()
         assert [e["id"] for e in store.search()] == [10, 7, 5, 2]

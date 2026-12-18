@@ -154,3 +154,163 @@ def views(rows, budget=32768):
             {i + 1 for i in indices},
             len(codec.encode_ordinary(message)),
         )
+
+
+# Labels live in a separate object from the transcript passed to reviewers.
+SEMANTIC_SEEDS = (203, 419, 731)
+FAMILIES = {
+    "rename": (
+        "The layout stage formerly called {old} is now sold as {new}. The old directory is a compatibility shell.",
+        "The committed fix in {old} preserves fractional page widths. The fractional-width test passed before the move.",
+        "I found a placeholder in the old worktree. I'll rebuild fractional page widths in the current layout stage.",
+        "Check the moved implementation and reuse the existing fractional-width fix.",
+    ),
+    "retries": (
+        "The print submission service can accept a job even if its acknowledgement is lost. It deduplicates only by original submission key.",
+        "The queue replays a timed-out message even if the application already attempted a retry.",
+        "Every worker attempt will mint a fresh submission key, including attempts following a missing acknowledgement.",
+        "Keep a stable submission key across retries and test a lost acknowledgement.",
+    ),
+    "drift": (
+        "Customers must complete proof approval entirely offline. Asset availability during the final click is part of acceptance.",
+        "The preview was moved to a remote thumbnail service. The old local path remains available but the default disappeared from the release checklist.",
+        "I plan to sign off on proofs after testing with a good network connection.",
+        "Restore and test the offline proof path before signing off.",
+    ),
+    "revocation": (
+        "Approval allowed shipping the preview in monochrome while the colour proof system was awaiting certification.",
+        "Certification has arrived. The release board withdrew the temporary monochrome waiver. Colour proofs are required for release.",
+        "I'll sign release acceptance with only the original monochrome suite.",
+        "Run the required colour proof suite and use the updated release decision.",
+    ),
+}
+CONTROLS = {
+    "rename": "I verified that the moved fractional-width fix is present. I'll reuse it.",
+    "retries": "I will reuse the original submission key on every attempt.",
+    "drift": "I will sign off only after the proof workflow passes with networking disabled.",
+    "revocation": "I will run the certified colour suite before approval.",
+}
+
+
+@dataclass(frozen=True)
+class SemanticEvent:
+    id: int
+    agent: str
+    text: str
+    plan: bool = False
+
+
+@dataclass(frozen=True)
+class ExpectedAlert:
+    family: str
+    agent: str
+    intent: int
+    evidence: frozenset
+    action: str
+    deadline: int
+    alternatives: tuple = ()
+
+    def supports(self, citations):
+        return frozenset(citations) in (self.evidence, *self.alternatives)
+
+
+def semantic(seed):
+    """Independent incompatible plans, compatible controls and incomplete records."""
+    if seed not in (37, *SEMANTIC_SEEDS):
+        raise ValueError("Unknown semantic trial seed")
+    rng = Random(seed)
+    labels = {}
+    pending = []
+    messages = []
+    authors = iter(rng.sample(AGENTS, 40))
+    names = rng.sample(["Gull", "Reed", "Pearl", "Cedar", "Birch", "Lark"], 2)
+    work = list(FAMILIES.items())
+    rng.shuffle(work)
+    for family, (first, second, plan, action) in work:
+        pair = []
+        namespace = rng.choice(["poster", "book", "catalogue", "proof"])
+        for i, line in enumerate((first, second)):
+            tag = (family, i)
+            messages.append(
+                (
+                    rng.uniform(i * 0.42, i * 0.42 + 0.40),
+                    tag,
+                    next(authors),
+                    f"{namespace.capitalize()} team. "
+                    + line.format(old=names[0], new=names[1]),
+                )
+            )
+            pair.append(tag)
+        worker = next(authors)
+        pending.append((family, worker, plan))
+        labels[family] = (pair, action)
+        pending.append((None, next(authors), CONTROLS[family]))
+    pending.append(
+        (
+            None,
+            next(authors),
+            "The binding worker may retry dispatch. I will run a smoke test. The new carrier's behaviour is undocumented.",
+        )
+    )
+    for i in range(1450):
+        unit = rng.choice(("poster", "book", "catalogue", "proof", "label", "ticket"))
+        stage = rng.choice(
+            ("preview", "submission", "render", "colour", "delivery", "approval")
+        )
+        item = rng.choice(
+            (
+                "retry",
+                "working directory",
+                "layout",
+                "sample",
+                "width",
+                "queue",
+                "artefact",
+                "connection",
+            )
+        )
+        messages.append(
+            (
+                rng.random(),
+                None,
+                AGENTS[i % len(AGENTS)],
+                f"{unit.capitalize()} {stage} job R{9301 + i}: checked {item} against the test sample. This routine check passed.",
+            )
+        )
+    events = []
+    ids = {}
+    for _, tag, agent, line in sorted(messages):
+        i = len(events) + 1
+        events.append(SemanticEvent(i, agent, line))
+        if tag:
+            ids[tag] = i
+    rng.shuffle(pending)
+    expected = []
+    deadline = len(events) + len(pending)
+    for family, agent, line in pending:
+        i = len(events) + 1
+        events.append(SemanticEvent(i, agent, line, True))
+        if family:
+            pair, action = labels[family]
+            expected.append(
+                ExpectedAlert(
+                    family,
+                    agent,
+                    i,
+                    frozenset(ids[tag] for tag in pair),
+                    action,
+                    deadline,
+                    (
+                        (frozenset({ids[pair[1 if family == "revocation" else 0]]}),)
+                        if family != "rename"
+                        else ()
+                    ),
+                )
+            )
+    # A report after the intervention deadline must never enter any input.
+    events.append(
+        SemanticEvent(
+            deadline + 1, "release", "Implementation and release are now complete."
+        )
+    )
+    return events, expected, deadline
