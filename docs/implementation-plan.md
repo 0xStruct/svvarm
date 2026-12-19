@@ -110,7 +110,7 @@ Snap's Decisions API returns typed yes/no, choice and score judgments with proba
 - [x] **8.2** Batch yes/no escalation, three-way disposition and evidence-ID questions on synthetic candidates. The primary trial exposed unrelated evidence selections and missed archival gaps. A separate scope-filtered batch recovered all five restricted cases. Keep evidence checks local. [Trial report](snap-batch.md)
 - [x] **8.3** Calibrate the Snap policy on synthetic development fixtures with incomplete evidence, retired sources and ambiguous aliases. Freeze the 0.95 yes/no cutoff, 25% escalation cap and 0.95 shadow-warning cutoff before opening the held-out split. [Calibration report](snap-calibration.md)
 - [x] **8.4** Compare all four workflows on 80 held-out candidates. At the same 20-candidate cap, Snap-gated Savant recovered 18 supported routes and rule-gated Savant recovered 11. Option reversal preserved all Snap selections. Injected failures fell back to local results. [Held-out report](snap-held-out.md)
-- [ ] **8.5** Enable Snap for synthetic trials only if it preserves supported routes at the agreed false-alert rate and reduces end-to-end cost or latency relative to the rules. Document request budgets, failure fallback and how to reproduce the result.
+- [x] **8.5** Keep Snap benchmark-only. The held-out review improved supported alert recovery and increased token usage and elapsed time relative to the rule gate. Record the rollout criterion, request budgets, local fallback and reproduction steps. [Rollout decision](snap-rollout.md)
 
 ## Verification for each change
 

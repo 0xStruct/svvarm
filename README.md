@@ -35,7 +35,7 @@ Use it when agents share files across worktrees, when release constraints need t
 | Snap-gated Savant | 18 / 32 | 20 |
 | Always-full Savant | 28 / 32 | 80 |
 
-All four workflows produced zero false alerts on this split. Snap improved selection at the matched review budget and used more tokens and wall time than the rule gate. Provider-failure tests retained the local result. These are synthetic benchmark results. [Held-out report and raw results](docs/snap-held-out.md)
+All four workflows produced zero false alerts on this split. Snap improved selection at the matched review budget and used more tokens and wall time than the rule gate. Snap stays benchmark-only, and provider-failure tests retained the local result. [Held-out report and raw results](docs/snap-held-out.md) · [Rollout decision and request budgets](docs/snap-rollout.md)
 
 ## Run the replay locally
 

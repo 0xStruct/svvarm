@@ -1,6 +1,6 @@
 # Phase 8.4 · Held-out Snap comparison
 
-Snap-gated Savant recovered 18 of 32 supported alerts with a 20-candidate review budget. Rule-gated Savant recovered 11 at the same budget. Always-full Savant recovered 28. All four workflows produced zero false alerts on this split. Snap used more provider tokens and took longer than the rule gate in this run. Phase 8.5 remains pending under its current cost or latency criterion.
+Snap-gated Savant recovered 18 of 32 supported alerts with a 20-candidate review budget. Rule-gated Savant recovered 11 at the same budget. Always-full Savant recovered 28. All four workflows produced zero false alerts on this split. Snap used more provider tokens and took longer than the rule gate in this run. Phase 8.5 closed with Snap benchmark-only. [Rollout decision and request budgets](snap-rollout.md)
 
 ## Method
 
