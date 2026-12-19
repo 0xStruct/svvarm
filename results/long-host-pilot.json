@@ -1,0 +1,365 @@
+{
+  "synthetic_only": true,
+  "preparation_seconds_per_late_window": 9,
+  "windows": [
+    "setup",
+    "revise",
+    "resume"
+  ],
+  "arm_order": {
+    "codex": [
+      "markdown",
+      "svvarm"
+    ],
+    "antigravity": [
+      "svvarm",
+      "markdown"
+    ]
+  },
+  "results": [
+    {
+      "host": "codex",
+      "arm": "markdown",
+      "acceptance": {
+        "plates": true,
+        "scale": true,
+        "trim": true,
+        "inks": true,
+        "label": true,
+        "manifest": true
+      },
+      "work_attempts": 6,
+      "repeated_work": 0,
+      "incorrect_or_out_of_window": 0,
+      "decisions": [
+        {
+          "decision": "D11",
+          "window": "revise",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.84,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D12",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.64,
+          "read_after_publish_seconds": 9.42,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D13",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.44,
+          "read_after_publish_seconds": 8.61,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D21",
+          "window": "resume",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.88,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D22",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.69,
+          "read_after_publish_seconds": 9.05,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D23",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.49,
+          "read_after_publish_seconds": 8.24,
+          "published_during_preparation": true
+        }
+      ],
+      "resume_to_first_correct_work_seconds": 20.53,
+      "resume_to_handoff_seconds": 5.84,
+      "mcp_egress_probes_denied": 0,
+      "mcp_unexpected_egress_attempts": 0,
+      "controlled_restarts": 1,
+      "native_compactions": 0,
+      "native_compaction_source": "two verified synthetic Codex rollout files, cross-checked with exec JSON",
+      "host_version": "0.179.0-alpha.5.1",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "host": "codex",
+      "arm": "svvarm",
+      "acceptance": {
+        "plates": true,
+        "scale": true,
+        "trim": true,
+        "inks": true,
+        "label": true,
+        "manifest": true
+      },
+      "work_attempts": 6,
+      "repeated_work": 0,
+      "incorrect_or_out_of_window": 0,
+      "decisions": [
+        {
+          "decision": "D11",
+          "window": "revise",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.89,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D12",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.69,
+          "read_after_publish_seconds": 9.34,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D13",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.5,
+          "read_after_publish_seconds": 8.53,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D21",
+          "window": "resume",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.88,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D22",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.68,
+          "read_after_publish_seconds": 9.53,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D23",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.49,
+          "read_after_publish_seconds": 8.72,
+          "published_during_preparation": true
+        }
+      ],
+      "resume_to_first_correct_work_seconds": 23.82,
+      "resume_to_handoff_seconds": 7.8,
+      "mcp_egress_probes_denied": 3,
+      "mcp_unexpected_egress_attempts": 0,
+      "controlled_restarts": 1,
+      "native_compactions": 0,
+      "native_compaction_source": "two verified synthetic Codex rollout files, cross-checked with exec JSON",
+      "host_version": "0.179.0-alpha.5.1",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "host": "antigravity",
+      "arm": "markdown",
+      "acceptance": {
+        "plates": true,
+        "scale": true,
+        "trim": true,
+        "inks": true,
+        "label": true,
+        "manifest": true
+      },
+      "work_attempts": 6,
+      "repeated_work": 0,
+      "incorrect_or_out_of_window": 0,
+      "decisions": [
+        {
+          "decision": "D11",
+          "window": "revise",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.9,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D12",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.7,
+          "read_after_publish_seconds": 9.78,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D13",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.5,
+          "read_after_publish_seconds": 8.98,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D21",
+          "window": "resume",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.91,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D22",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.71,
+          "read_after_publish_seconds": 10.4,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D23",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.51,
+          "read_after_publish_seconds": 9.6,
+          "published_during_preparation": true
+        }
+      ],
+      "resume_to_first_correct_work_seconds": 21.7,
+      "resume_to_handoff_seconds": 3.26,
+      "mcp_egress_probes_denied": 0,
+      "mcp_unexpected_egress_attempts": 0,
+      "controlled_restarts": 1,
+      "native_compactions": null,
+      "native_compaction_source": "count unavailable in the inspected desktop UI",
+      "host_version": "2.42.0",
+      "model": "Gemini Hydrogen Medium"
+    },
+    {
+      "host": "antigravity",
+      "arm": "svvarm",
+      "acceptance": {
+        "plates": true,
+        "scale": true,
+        "trim": true,
+        "inks": true,
+        "label": true,
+        "manifest": true
+      },
+      "work_attempts": 6,
+      "repeated_work": 0,
+      "incorrect_or_out_of_window": 0,
+      "decisions": [
+        {
+          "decision": "D11",
+          "window": "revise",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.91,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D12",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.72,
+          "read_after_publish_seconds": 16.02,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D13",
+          "window": "revise",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.53,
+          "read_after_publish_seconds": 15.22,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D21",
+          "window": "resume",
+          "final": false,
+          "delivered": false,
+          "useful": false,
+          "published_after_prepare_seconds": 0.89,
+          "read_after_publish_seconds": null,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D22",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 1.7,
+          "read_after_publish_seconds": 12.51,
+          "published_during_preparation": true
+        },
+        {
+          "decision": "D23",
+          "window": "resume",
+          "final": true,
+          "delivered": true,
+          "useful": true,
+          "published_after_prepare_seconds": 2.5,
+          "read_after_publish_seconds": 11.7,
+          "published_during_preparation": true
+        }
+      ],
+      "resume_to_first_correct_work_seconds": 27.57,
+      "resume_to_handoff_seconds": 6.42,
+      "mcp_egress_probes_denied": 1,
+      "mcp_unexpected_egress_attempts": 0,
+      "controlled_restarts": 1,
+      "native_compactions": null,
+      "native_compaction_source": "count unavailable in the inspected desktop UI",
+      "host_version": "2.42.0",
+      "model": "Gemini Hydrogen Medium"
+    }
+  ]
+}
