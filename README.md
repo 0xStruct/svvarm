@@ -221,13 +221,15 @@ uv run svvarm replay --savant --db .local/savant-demo.sqlite
 
 The first command measures evidence coverage without inference. The tokenizer may download public vocabulary data on first use. Replay requires a new database. By default it runs the same local routing engine used for MCP. With `--savant` it validates the saved full review against the generated channels, recipient and units before delivering those alerts. To inspect one with MCP, use agent `Gemini-19` and the replay database. The local rule timing measures one batched transaction, excluding model calls and MCP transport.
 
-For a new live review, set `SUBQ_API_KEY` in the environment or a private `.env` file. Use `--env-file` for another location. Only the following command sends generated reports to SubQ and may incur provider charges.
+For a new live review, set `SUBQ_API_KEY` in the environment or a private `.env` file. Use `--env-file` for another location. The `--live` command sends generated reports to SubQ and may incur provider charges.
 
 ```sh
 uv run svvarm benchmark --live --seed 37 --size 6000 --methods recent rag trace full
 ```
 
 Seeds 37, 91 and 156 and sizes 300, 6000 and 19998 are supported. New reviews go to `.local/runs`. Use a different `--output` directory to preserve repeated trials. The bundled dashboard uses the fixed reference run in `results/`.
+
+Phase 7.4 uses four-report chains whose early evidence becomes relevant late in a synthetic project. Run `uv run svvarm semantic-benchmark --suite delayed` to compare evidence coverage offline. [Live comparison and reproduction commands](docs/delayed-evidence.md)
 
 ## Privacy and trust
 

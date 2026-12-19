@@ -55,7 +55,7 @@ def main():
         help="Measure MCP response tokens offline using the saved synthetic replay",
     )
     commands.add_parser(
-        "semantic-benchmark", help="Compare six methods on the semantic swarm"
+        "semantic-benchmark", help="Compare context strategies on synthetic swarms"
     )
     commands.add_parser(
         "simulate", help="Run synthetic milestone coordination in a new database"

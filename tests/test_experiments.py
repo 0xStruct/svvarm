@@ -1,11 +1,13 @@
 import asyncio
 import hashlib
 import json
+from itertools import pairwise
 
 import httpx
 import pytest
 
-from svvarm import outcomes
+from svvarm import outcomes, semantic_benchmark
+from svvarm.delayed_fixture import DELAYED_METHODS, DELAYED_SEEDS, delayed
 from svvarm.interventions import fresh, publish, simulate, stage
 from svvarm.semantic_benchmark import BUDGET, METHODS, request, score, select
 from svvarm.synthetic import SEMANTIC_SEEDS, semantic
@@ -44,6 +46,38 @@ def test_same_cutoff_and_no_labels_in_inputs(seed):
         [alert_for(label) for label in expected], set(range(1, cutoff + 1)), expected, 9
     )
     assert grades["precision"] == grades["recall"] == 1
+
+
+@pytest.mark.parametrize("seed", DELAYED_SEEDS)
+def test_delayed_evidence_requires_four_reports_at_the_shared_cutoff(seed):
+    events, expected, cutoff = delayed(seed)
+    plans = [event for event in events if event.plan]
+    assert len(expected) == 4 and len(plans) == 9
+    for label in expected:
+        ids = sorted(label.evidence)
+        assert len(ids) == 4 and ids[-1] < label.intent <= cutoff
+        assert all(right - left > 100 for left, right in pairwise(ids))
+
+    for method in DELAYED_METHODS:
+        selected, _ = select(events, cutoff, method)
+        assert [event for event in selected if event.plan] == plans
+        assert selected[-1].id == cutoff
+        visible = {event.id for event in selected}
+        payload = request(
+            selected, semantic_benchmark.DELAYED_PROMPT, restrict_plan_ids=True
+        )
+        schema = payload["response_format"]["json_schema"]["schema"]
+        fields = schema["properties"]["alerts"]["items"]["properties"]
+        assert fields["intent"]["enum"] == [event.id for event in plans]
+        assert all(
+            label.action not in payload["messages"][1]["content"] for label in expected
+        )
+        for label in expected:
+            complete = alert_for(label)
+            partial = {**complete, "citations": complete["citations"][1:]}
+            result = score([complete, partial], visible, expected, len(plans))
+            assert result["grades"][0]["supported"] == (label.evidence <= visible)
+            assert not result["grades"][1]["supported"]
 
 
 def test_delayed_review_cannot_revive_closed_evidence(tmp_path):
@@ -202,3 +236,32 @@ def test_saved_paired_trials_match_current_fixture():
                 == row["worker"]["usage"]["total_tokens"]
                 + row["coordinator"]["usage"]["total_tokens"]
             )
+
+
+def test_saved_delayed_trials_match_live_inputs_and_scores():
+    from svvarm.replay import RESULTS
+
+    artifact = json.loads((RESULTS / "delayed-evidence-trials.json").read_text())
+    for mode in ("open", "enum"):
+        rows = artifact[mode]
+        assert len(rows) == len(DELAYED_SEEDS) * len(DELAYED_METHODS)
+        assert {(row["seed"], row["method"]) for row in rows} == {
+            (seed, method) for seed in DELAYED_SEEDS for method in DELAYED_METHODS
+        }
+        for row in rows:
+            seed, method = row["seed"], row["method"]
+            offline = asyncio.run(
+                semantic_benchmark.trial(
+                    seed, method, suite="delayed", open_plan_ids=mode == "open"
+                )
+            )
+            assert all(row[key] == value for key, value in offline.items())
+            events, expected, cutoff = delayed(seed)
+            selected, _ = select(events, cutoff, method)
+            grades = score(
+                row["alerts"],
+                {e.id for e in selected},
+                expected,
+                row["eligible_agents"],
+            )
+            assert all(row[key] == value for key, value in grades.items())

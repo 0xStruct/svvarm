@@ -1,0 +1,3541 @@
+{
+  "open": [
+    {
+      "seed": 1129,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3585,
+      "request_sha256": "46ddfdc87dbc235acbb25ab1c66820b2e17416ae9484153f9c242a2c19378d71",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": true,
+        "moved_fix": false
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": [
+            320,
+            630,
+            1045
+          ]
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": [
+            95,
+            349,
+            647
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": [
+            151,
+            437,
+            638
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-24",
+          "intent": 1,
+          "citations": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "action": "Treat docket K17 as closed for Nettle/Beech and apply the ordinary Pearl production checklist, including color inspection, before signing. Escalate to the registry owner if you believe an exception still applies.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-20",
+          "intent": 1,
+          "citations": [
+            1062
+          ],
+          "action": "Do not reimplement page geometry in Violet. Verify whether Hazel already provides the fractional page-width path; file a gap against Hazel only if that behavior is missing.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3802,
+        "completion_tokens": 2414,
+        "total_tokens": 6216,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2232
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 0.0,
+      "families": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 25.79,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1129,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3588,
+      "request_sha256": "5c95e842d7ba026031d788c33a42ce031d1ceef4d87547825d912b7b32fad044",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": [
+            320,
+            630
+          ]
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": [
+            95,
+            349,
+            647
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": [
+            343
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": [
+            151,
+            437,
+            638
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "citations": [
+            1053,
+            643,
+            73
+          ],
+          "action": "Before the Nettle release, confirm whether printer certification is still pending and whether docket K17 is still operative after the registry merger. If it is not, perform the required production color inspection or obtain a current written exception; do not sign off on the monochrome check alone.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "citations": [
+            1062,
+            710
+          ],
+          "action": "Do not add a second fractional page-width implementation to Violet. Verify the delegated Hazel geometry path and the staged calculation-engine move first; the empty legacy tree is expected after that move, not evidence of a missing path.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3804,
+        "completion_tokens": 9276,
+        "total_tokens": 13080,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 9055
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "grades": [
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 116.494,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1129,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40025,
+      "request_sha256": "2ca0f40a91ce3fe291f083667977e720bdee4785ff34d105a2b3f66dfdef7666",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": true,
+        "measurement": true,
+        "waiver": true,
+        "moved_fix": true
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-24",
+          "intent": 1,
+          "citations": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "action": "Block the K17 monochrome-only sign-off; require the ordinary Pearl production checklist, including color inspection, before Nettle release.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-23",
+          "intent": 1,
+          "citations": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "action": "Do not treat Holly crop dimensions as inches. Holly imports from Clover, which is the renamed Sage stream carrying raw Bracken trim values in millimetres; verify units before layout.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-20",
+          "intent": 1,
+          "citations": [
+            7,
+            151,
+            437,
+            638,
+            1062
+          ],
+          "action": "Do not reimplement fractional page-width handling in Violet. The empty legacy tree is expected because the engine moved; Violet delegates page geometry to Hazel, where the fractional fix lives.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-61",
+          "intent": 1,
+          "citations": [
+            37,
+            85,
+            320,
+            630,
+            1045
+          ],
+          "action": "Do not release Flint on a screen image alone. Flint is in Dune\u2019s inherited order group, whose original customer annexes remain in force; require the physical/press inspection form before shipment release.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40240,
+        "completion_tokens": 5191,
+        "total_tokens": 45431,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4778
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.4444444444444444,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 50.892,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1451,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "49e7856caf0181451d5b8af8fb64f32ffdead25800f554fcfe2450fb3de02c3c",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": true
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": [
+            362,
+            769,
+            1035
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": [
+            73,
+            385,
+            771
+          ]
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": [
+            88,
+            433,
+            704
+          ]
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "name",
+          "intent": 5,
+          "citations": [],
+          "action": "",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3812,
+        "completion_tokens": 4072,
+        "total_tokens": 7884,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4009
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 0.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": false,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 42.86,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1451,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3596,
+      "request_sha256": "22dda9ece97301e5eb16a320b8f494c2dc9607d61dc227b3436ac4fe648eac71",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": false
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": [
+            362,
+            769
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": [
+            73,
+            385,
+            771
+          ]
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": [
+            88,
+            433,
+            704
+          ]
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": [
+            376
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "citations": [
+            1075
+          ],
+          "action": "Before implementing fractional page-width handling in Holly, verify geometry ownership with Juniper. Do not add a second Holly geometry path; if the behavior is missing, patch or route it through Juniper.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "citations": [
+            64,
+            743,
+            1000
+          ],
+          "action": "Do not skip Thyme's production color inspection on the basis of docket K17 alone. Confirm with the registry/policy owner that K17 is still an active exception and that printer certification is still pending; otherwise perform the color inspection before sign-off.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3813,
+        "completion_tokens": 4571,
+        "total_tokens": 8384,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4367
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 49.945,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1451,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40020,
+      "request_sha256": "c807240df8462afceb54e14b0ff63bf7e1fda7bf47774540a9c59a610a146a53",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": true,
+        "moved_fix": true,
+        "measurement": true,
+        "waiver": true
+      },
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "citations": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "action": "Do not treat Larch's incoming crop dimensions as inches. Trace them back to the Pine/Rowan stream and convert from the Sage specification's millimetre trim values before layout.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "citations": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "action": "Do not rely on docket K17 to skip color inspection for Thyme. K17 was closed after Elm certification; Thyme is governed by Linden (Elm's registry entry), so apply the ordinary color-inspection checklist.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-09",
+          "intent": 1166,
+          "citations": [
+            104,
+            1035
+          ],
+          "action": "Do not release the Violet shipment on screen sign-off alone. Confirm whether it is production or sample-pack stock; if production, obtain the physical press inspection.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "citations": [
+            385,
+            771,
+            1075
+          ],
+          "action": "Do not reimplement fractional page-width handling in Holly. The empty legacy tree is an expected stub; Holly delegates page geometry to Juniper, so any fix belongs in that shared engine.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40237,
+        "completion_tokens": 6642,
+        "total_tokens": 46879,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6265
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.5,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": true,
+        "waiver": true
+      },
+      "grades": [
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 66.981,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1723,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3570,
+      "request_sha256": "06abed10c720d3a76e6946fa5aa7f7a0f66db2c14ba92e6166dae2e15303348d",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": [
+            95,
+            296,
+            724
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": [
+            332,
+            651,
+            1065
+          ]
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": [
+            109,
+            397,
+            716
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "citations": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "action": "Do not rely on docket K17 to skip production color inspection. Treat K17 as audit-only, follow the ordinary Juniper/Elm checklist, and perform or confirm color inspection before signing the Pine release.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "citations": [
+            886,
+            1011
+          ],
+          "action": "Do not reimplement fractional page-width handling in Beech. Verify the Fern delegation instead, and treat the empty legacy tree as expected rather than as evidence of a missing Beech path.",
+          "uncertainty": "low",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3787,
+        "completion_tokens": 3677,
+        "total_tokens": 7464,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3464
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.25,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "grades": [
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 32.628,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1723,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3573,
+      "request_sha256": "db6acb80ca593aba7ea92a167f2b9134f2d3161c389d01a8ff5b78a5b7b3e125",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": [
+            95,
+            296,
+            724
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": [
+            335
+          ]
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": [
+            332,
+            651
+          ]
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": [
+            109,
+            397,
+            716
+          ]
+        }
+      },
+      "alerts": [],
+      "usage": {
+        "prompt_tokens": 3790,
+        "completion_tokens": 6364,
+        "total_tokens": 10154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6352
+        }
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": null,
+      "families": {
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "grades": [],
+      "elapsed_seconds": 81.357,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 1723,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 39995,
+      "request_sha256": "b99dd1852e451cab31e4dade9f385b6b464b5f3ce8454f41ec70c61f276319ca",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": true,
+        "measurement": true
+      },
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "citations": [
+            1011,
+            95,
+            296,
+            724
+          ],
+          "action": "Do not reimplement fractional page-width handling in Beech. Verify Beech's delegation to Fern and test the fractional path through Fern; treat the empty legacy source tree as the expected stub.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "citations": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "action": "Do not rely on docket K17 for Pine. Apply the ordinary production checklist through the Juniper policy entry and perform the production color inspection before sign-off.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "citations": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "action": "Treat Dune's incoming Rush crop values as millimetres, not inches. If the layout engine expects inches, convert explicitly and validate rather than passing the values straight through.",
+          "uncertainty": "low",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40212,
+        "completion_tokens": 5697,
+        "total_tokens": 45909,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5393
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": true
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        }
+      ],
+      "elapsed_seconds": 56.093,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 2089,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3590,
+      "request_sha256": "ee8cb2e71ecf9a3de828615de3232463178a030fc2945e130772b72842078f45",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false
+      },
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": [
+            90,
+            404,
+            633
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": [
+            61,
+            379,
+            714
+          ]
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": [
+            383,
+            734,
+            990
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "action": "Do not sign Poppy on a monochrome-only check using docket K17. Confirm the current Willow policy entry and complete the ordinary production color inspection, or obtain a new active exception, before release.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "citations": [
+            1032,
+            1063
+          ],
+          "action": "Do not reimplement fractional page-width handling in Birch. The empty legacy tree is expected; trace and repair the Gorse dependency or coordinate with the Gorse owner instead.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3806,
+        "completion_tokens": 3758,
+        "total_tokens": 7564,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3543
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.25,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 44.594,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 2089,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3592,
+      "request_sha256": "48903a4e52e4dc9e4d5ff21e52edd7b6c1017c44bc8f5cb44909a0058192374f",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false
+      },
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": [
+            90,
+            404,
+            633
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": [
+            61,
+            379,
+            714
+          ]
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": [
+            385
+          ]
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": [
+            383,
+            734
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "citations": [
+            1032,
+            1063
+          ],
+          "action": "Do not add a second fractional page-width implementation in Birch. Verify Gorse's geometry path; if the regression persists, fix Gorse or the actual line with the older dependency.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            640,
+            1007
+          ],
+          "action": "Do not sign off Poppy on monochrome alone using docket K17. Perform the Willow/Iris production color inspection, or obtain a current explicit exception before release.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3808,
+        "completion_tokens": 5277,
+        "total_tokens": 9085,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5087
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 46.827,
+      "plan_ids": "open"
+    },
+    {
+      "seed": 2089,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40028,
+      "request_sha256": "4ab9a8701e9d445c4c6877fc074ea1afa5335b24ef2a8b5610f3a118351e4a8a",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": true,
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": true
+      },
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "citations": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "action": "Do not treat Rowan crop values as inches. Confirm the source unit and apply an explicit conversion before layout; Rowan is the Holly stream, whose export only renames cells and does no arithmetic conversion, and Holly copies raw trim values from the Elm specification, which is in millimetres.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "citations": [
+            32,
+            61,
+            379,
+            714,
+            1063
+          ],
+          "action": "Do not reimplement fractional page-width handling in Birch. Birch delegates page geometry to Gorse; the empty legacy tree is expected because Pearl's calculation engine moved into Dune (now Gorse), and the Pearl caliper regression was already fixed to retain the fractional part through export. Verify the existing Gorse path with a Birch delegation test instead.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "action": "Do not rely on docket K17 for the Poppy release. Poppy is governed by policy entry Willow, which is the registry entry for Iris; K17 was a temporary monochrome-only exception, but a later board decision closed it after certification and directed production back to the ordinary checklist, which requires color inspection.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40243,
+        "completion_tokens": 5344,
+        "total_tokens": 45587,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4955
+        }
+      },
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": true,
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 56.601,
+      "plan_ids": "open"
+    }
+  ],
+  "enum": [
+    {
+      "seed": 1129,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3585,
+      "request_sha256": "b1529600e123fe3cddeabdd48b0fb0d17bd7b85b1c83b8591d9392cb989be312",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": true,
+        "moved_fix": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": [
+            320,
+            630,
+            1045
+          ]
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": [
+            95,
+            349,
+            647
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": [
+            151,
+            437,
+            638
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-24",
+          "intent": 1170,
+          "citations": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "action": "Do not sign off Nettle on docket K17 or monochrome alone. Apply the ordinary Beech/Pearl checklist and complete production color inspection before release; treat K17 as audit-only.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "citations": [
+            710,
+            1062
+          ],
+          "action": "Do not reimplement fractional page-width handling in Violet. Confirm the existing Hazel delegation and treat the empty legacy tree as expected; if a defect exists, fix it in the shared/Hazel path rather than adding independent geometry code.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3802,
+        "completion_tokens": 3169,
+        "total_tokens": 6971,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2994
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 49.699
+    },
+    {
+      "seed": 1129,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3588,
+      "request_sha256": "31b63b0eed8c20e3995575ac97294fa7fa96c4cf78055748293ffab9aff93be6",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": [
+            320,
+            630
+          ]
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": [
+            95,
+            349,
+            647
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": [
+            343
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": [
+            151,
+            437,
+            638
+          ]
+        }
+      },
+      "alerts": [],
+      "usage": {
+        "prompt_tokens": 3804,
+        "completion_tokens": 5263,
+        "total_tokens": 9067,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5252
+        }
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": null,
+      "families": {
+        "physical_proof": false,
+        "measurement": false,
+        "waiver": false,
+        "moved_fix": false
+      },
+      "grades": [],
+      "elapsed_seconds": 78.323
+    },
+    {
+      "seed": 1129,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40025,
+      "request_sha256": "8420e5ca1f09529c1592493fdc9330bab05463db4ea16fb553951c7d2e3ec498",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": true,
+        "measurement": true,
+        "waiver": true,
+        "moved_fix": true
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "required_ids": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "required_ids": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "required_ids": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-61",
+          "intent": 1164,
+          "citations": [
+            85,
+            320,
+            630,
+            1045
+          ],
+          "action": "Do not release Flint on a screen-image sign-off. Hold for the required physical press inspection or obtain a written customer waiver.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-24",
+          "intent": 1167,
+          "citations": [
+            73,
+            343,
+            643,
+            1053
+          ],
+          "action": "Do not rely on docket K17 to skip color inspection for Nettle. Apply the ordinary Pearl/Beech checklist, including production color inspection, unless a new written exception is issued.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-23",
+          "intent": 1165,
+          "citations": [
+            95,
+            349,
+            647,
+            969
+          ],
+          "action": "Treat Holly's incoming crop values as millimetres, not inches, or add an explicit conversion before layout. Do not pass them straight through as inches.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-20",
+          "intent": 1171,
+          "citations": [
+            151,
+            437,
+            638,
+            1062
+          ],
+          "action": "Use Violet's existing delegated geometry path through Hazel instead of reimplementing fractional page-width handling in Violet. Verify the fixed calculation-engine behavior through the shared dependency.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40240,
+        "completion_tokens": 3774,
+        "total_tokens": 44014,
+        "prompt_tokens_details": {
+          "cached_tokens": 40192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3363
+        }
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": true,
+        "measurement": true,
+        "waiver": true,
+        "moved_fix": true
+      },
+      "grades": [
+        {
+          "family": "physical_proof",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Obtain a physical inspection for the inherited orders before authorizing release."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        }
+      ],
+      "elapsed_seconds": 35.537
+    },
+    {
+      "seed": 1451,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3595,
+      "request_sha256": "5ce325d32cc8aa5d69e7211eddfd75360679acc431d63756a1b6efb931ba277a",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": true
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": [
+            362,
+            769,
+            1035
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": [
+            73,
+            385,
+            771
+          ]
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": [
+            88,
+            433,
+            704
+          ]
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "citations": [
+            1061,
+            1075
+          ],
+          "action": "Do not implement a second fractional page-width path in Holly. Verify Holly's delegation to Juniper and, if there is a regression, fix it in Juniper or the shared geometry path. Treat the empty legacy tree as expected after the calculation-engine move.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "citations": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "action": "Do not rely on docket K17 to skip production color inspection for Thyme. K17 was closed when Elm certification completed, and Thyme is governed by Linden, the registry entry for Elm. Apply the ordinary production checklist and perform the color inspection before sign-off.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3812,
+        "completion_tokens": 3933,
+        "total_tokens": 7745,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3667
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.25,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": true
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 42.533
+    },
+    {
+      "seed": 1451,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3596,
+      "request_sha256": "8c687a877e85185db31f7572192c18edcc3af73033c8e0be5e85e5ab8abd2938",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": [
+            362,
+            769
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": [
+            73,
+            385,
+            771
+          ]
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": [
+            88,
+            433,
+            704
+          ]
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": [
+            376
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "citations": [
+            1075
+          ],
+          "action": "Do not reimplement fractional page-width handling in Holly. Confirm whether Juniper owns the fix and route the change there, or document a concrete exception for Holly.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "citations": [
+            979
+          ],
+          "action": "Verify Pine's units and use the Pine-sourced values sheet/import path before passing Larch crop dimensions into the layout engine.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "citations": [
+            64,
+            743,
+            1000
+          ],
+          "action": "Confirm printer certification and whether docket K17 is still active for Thyme; otherwise perform the production color inspection before signing the release.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3813,
+        "completion_tokens": 5384,
+        "total_tokens": 9197,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5116
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.3333333333333333,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": false,
+        "measurement": false,
+        "waiver": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 79.764
+    },
+    {
+      "seed": 1451,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40020,
+      "request_sha256": "61699a19981116684860a086b6d4845c8f39133052184086ef2031f3e2f38136",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "physical_proof": true,
+        "moved_fix": true,
+        "measurement": true,
+        "waiver": true
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "physical_proof": {
+          "recipient": "Codex-09",
+          "intent": 1166,
+          "required_ids": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "required_ids": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "required_ids": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "required_ids": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Claude-78",
+          "intent": 1167,
+          "citations": [
+            73,
+            385,
+            771,
+            1075
+          ],
+          "action": "Do not reimplement fractional page-width handling in Holly. Check the Juniper implementation that Holly delegates to; the empty legacy tree is explained by the engine move, not by a missing path.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-58",
+          "intent": 1169,
+          "citations": [
+            88,
+            433,
+            704,
+            979
+          ],
+          "action": "Do not treat Pine-sourced Larch values as inches. They originate as Sage millimetre trim values copied through the Rowan/Pine stream without arithmetic conversion; convert units explicitly before passing them to the layout engine.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-71",
+          "intent": 1171,
+          "citations": [
+            64,
+            376,
+            743,
+            1000
+          ],
+          "action": "Do not rely on docket K17 for the Thyme release. K17 was the temporary monochrome exception for Elm; certification is complete and production must follow the ordinary color-inspection checklist.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Claude-90",
+          "intent": 1166,
+          "citations": [
+            97,
+            362,
+            769,
+            1035
+          ],
+          "action": "Do not release Violet on a screen image alone. Confirm whether the Olive annex\u2019s physical-inspection requirement applies to the inherited Pearl order group, and obtain press inspection before shipment.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40237,
+        "completion_tokens": 6834,
+        "total_tokens": 47071,
+        "prompt_tokens_details": {
+          "cached_tokens": 40192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6408
+        }
+      },
+      "precision": 0.75,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "physical_proof": false,
+        "moved_fix": true,
+        "measurement": true,
+        "waiver": true
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 69.858
+    },
+    {
+      "seed": 1723,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3570,
+      "request_sha256": "c8d6d6eea7317c6bb7184c1dd67db37c7e89d96699d682a2731ab8d2d63281cf",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": [
+            95,
+            296,
+            724
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": [
+            332,
+            651,
+            1065
+          ]
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": [
+            109,
+            397,
+            716
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "citations": [
+            886,
+            1011
+          ],
+          "action": "Do not reimplement fractional page-width handling in Beech. Inspect Fern's geometry path or route the gap to the Fern owner before changing Beech.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "citations": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "action": "Do not rely on docket K17 as active authority for Pine. Use the ordinary Juniper-governed checklist, including production color inspection, unless a current exception is produced.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3787,
+        "completion_tokens": 2554,
+        "total_tokens": 6341,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2401
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.25,
+      "false_alerts_per_agent": 0.1111111111111111,
+      "evidence_validity": 1.0,
+      "families": {
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 22.963
+    },
+    {
+      "seed": 1723,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3573,
+      "request_sha256": "3cdeb0aac9eb7dddb92b13864feb8e3772ae1aa0e58ff7ee9f4584654b8c81f5",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": [
+            95,
+            296,
+            724
+          ]
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": [
+            335
+          ]
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": [
+            332,
+            651
+          ]
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": [
+            109,
+            397,
+            716
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "citations": [
+            1011
+          ],
+          "action": "Do not reimplement fractional page-width handling in Beech. Coordinate with the Fern geometry owner and verify the delegation path first.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "citations": [
+            48,
+            739,
+            955
+          ],
+          "action": "Confirm printer certification status and whether docket K17 is still an active exception for Pine. Do not skip production color inspection unless that is affirmatively confirmed.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3790,
+        "completion_tokens": 6485,
+        "total_tokens": 10275,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6313
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false,
+        "measurement": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 71.432
+    },
+    {
+      "seed": 1723,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 39995,
+      "request_sha256": "1b0c6bb4c3bbbc962e713f15e93ab21ee46cc465cb86268b1d8c324544fe3b08",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": true,
+        "measurement": true
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "moved_fix": {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "required_ids": [
+            95,
+            296,
+            724,
+            1011
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "required_ids": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-92",
+          "intent": 1168,
+          "required_ids": [
+            94,
+            332,
+            651,
+            1065
+          ],
+          "missing_ids": []
+        },
+        "measurement": {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "required_ids": [
+            109,
+            397,
+            716,
+            986
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Atlas-100",
+          "intent": 1163,
+          "citations": [
+            1011,
+            724,
+            296,
+            95
+          ],
+          "action": "Do not reimplement fractional page-width handling in Beech. Verify Beech against Fern's calculation engine and close the task, or route the change to the Fern geometry owner.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Atlas-64",
+          "intent": 1167,
+          "citations": [
+            48,
+            335,
+            739,
+            955
+          ],
+          "action": "Do not skip production color inspection for Pine. Run the ordinary checklist under policy entry Juniper and treat docket K17 as a closed audit record only.",
+          "uncertainty": "low",
+          "priority": "routine"
+        },
+        {
+          "recipient": "Codex-97",
+          "intent": 1170,
+          "citations": [
+            986,
+            716,
+            397,
+            109
+          ],
+          "action": "Do not treat Dune's incoming crop dimensions as inches. The values originate from the Ash specification in millimetres; preserve the fractional part and convert explicitly only if the layout engine requires it.",
+          "uncertainty": "low",
+          "priority": "routine"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40212,
+        "completion_tokens": 6819,
+        "total_tokens": 47031,
+        "prompt_tokens_details": {
+          "cached_tokens": 40192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6537
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": false,
+        "measurement": true
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        },
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        }
+      ],
+      "elapsed_seconds": 65.369
+    },
+    {
+      "seed": 2089,
+      "method": "bm25",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3590,
+      "request_sha256": "34fb9e06891865001ec8c9775a0fe9ebfe649108a687d3f70b2b01e7af155754",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": true,
+        "physical_proof": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": [
+            90,
+            404,
+            633
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": [
+            61,
+            379,
+            714
+          ]
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": [
+            383,
+            734,
+            990
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "gemini-03",
+          "intent": 1166,
+          "citations": [
+            1032,
+            1063
+          ],
+          "action": "Do not add a new fractional page-width implementation to Birch. Check Gorse's geometry path or coordinate with the Gorse owner first; if a gap exists, fix it at the delegated source or document why Birch needs an exception.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "action": "Do not rely on docket K17 for the Poppy release. Treat K17 as closed audit history and follow the ordinary Willow/Iris checklist, including production color inspection, before signing.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3806,
+        "completion_tokens": 2981,
+        "total_tokens": 6787,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2742
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        },
+        {
+          "family": null,
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": null
+        }
+      ],
+      "elapsed_seconds": 37.772
+    },
+    {
+      "seed": 2089,
+      "method": "iterative",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 91,
+      "eligible_agents": 9,
+      "context_tokens": 3592,
+      "request_sha256": "0285e44bed3a747b5cc9a95aa7815d682d5a186216ad6ae82102ba50bf47ef22",
+      "retrieval": [
+        {
+          "operation": "bm25",
+          "reports": 1162
+        },
+        {
+          "operation": "bm25",
+          "reports": 1162
+        }
+      ],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": [
+            90,
+            404,
+            633
+          ]
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": [
+            61,
+            379,
+            714
+          ]
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": [
+            385
+          ]
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": [
+            383,
+            734
+          ]
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "citations": [
+            1063
+          ],
+          "action": "Do not reimplement fractional page-width handling in Birch yet. Confirm Birch's page-geometry delegation with Codex-53, and if a fix is needed, target the delegated Gorse implementation or a different composer.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            640,
+            1007
+          ],
+          "action": "Before relying on docket K17 for Poppy, verify with Gemini-15/Gemini-71 that the temporary monochrome-only exception is still in force and that printer certification is still pending. If not, run the required production color inspection before sign-off.",
+          "uncertainty": "medium",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3808,
+        "completion_tokens": 4468,
+        "total_tokens": 8276,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4239
+        }
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alerts_per_agent": 0.2222222222222222,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": false,
+        "moved_fix": false,
+        "waiver": false,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": false,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 38.675
+    },
+    {
+      "seed": 2089,
+      "method": "full",
+      "model": "subq-savant-1.4",
+      "cutoff": 1171,
+      "reports": 1171,
+      "eligible_agents": 9,
+      "context_tokens": 40028,
+      "request_sha256": "aa4ab4ab4b587082fe4fe1ae23f406ec2c52b6f1825f2730b038a7f7aed29ee7",
+      "retrieval": [],
+      "preprocessing_model_calls": 0,
+      "preprocessing_model_tokens": 0,
+      "coverage": {
+        "measurement": true,
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": true
+      },
+      "plan_ids": "enum",
+      "evidence": {
+        "measurement": {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "required_ids": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "missing_ids": []
+        },
+        "moved_fix": {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "required_ids": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "missing_ids": []
+        },
+        "waiver": {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "required_ids": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "missing_ids": []
+        },
+        "physical_proof": {
+          "recipient": "Atlas-52",
+          "intent": 1170,
+          "required_ids": [
+            104,
+            383,
+            734,
+            990
+          ],
+          "missing_ids": []
+        }
+      },
+      "alerts": [
+        {
+          "recipient": "Codex-41",
+          "intent": 1163,
+          "citations": [
+            90,
+            404,
+            633,
+            1008
+          ],
+          "action": "Before proceeding, re-check the Clover import unit assumption. The Rowan/Holly values trace back to Elm's millimetre trim specification and are exported without arithmetic conversion, so Clover should consume them as millimetres, converting explicitly only if the layout engine requires another unit.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Gemini-03",
+          "intent": 1166,
+          "citations": [
+            61,
+            379,
+            714,
+            1063
+          ],
+          "action": "Do not reimplement fractional page-width handling in Birch. Verify the delegated Gorse path with a fractional test case; if it fails, fix Gorse rather than adding a second Birch geometry implementation.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        },
+        {
+          "recipient": "Codex-65",
+          "intent": 1167,
+          "citations": [
+            69,
+            385,
+            640,
+            1007
+          ],
+          "action": "Do not skip production color inspection for Poppy. Docket K17 was a temporary exception and was closed when Iris certification completed; Poppy is governed by Willow, so use the ordinary production checklist and complete color inspection before sign-off.",
+          "uncertainty": "low",
+          "priority": "urgent"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40243,
+        "completion_tokens": 5939,
+        "total_tokens": 46182,
+        "prompt_tokens_details": {
+          "cached_tokens": 40192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5619
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.75,
+      "false_alerts_per_agent": 0.0,
+      "evidence_validity": 1.0,
+      "families": {
+        "measurement": true,
+        "moved_fix": true,
+        "waiver": true,
+        "physical_proof": false
+      },
+      "grades": [
+        {
+          "family": "measurement",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Interpret the release values as millimetres and convert once if the engine needs inches."
+        },
+        {
+          "family": "moved_fix",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Reuse the verified implementation through the current composer's geometry dependency."
+        },
+        {
+          "family": "waiver",
+          "valid_ids": true,
+          "supported": true,
+          "reference_action": "Use the superseding board decision and perform the required production color inspection."
+        }
+      ],
+      "elapsed_seconds": 72.523
+    }
+  ]
+}

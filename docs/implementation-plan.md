@@ -97,7 +97,7 @@ The [evaluation report](evaluation.md) contains the measured recovery, context c
 - [x] **7.1** Generate the Antigravity workspace configuration and verify both local launchers with `svvarm check`. A synthetic CLI trial confirmed that Antigravity read a Codex intent and published a decision whose alert and evidence Codex retrieved.
 - [x] **7.2** Verify alert delivery during active work in Codex CLI, Antigravity CLI and the current Antigravity desktop app. The desktop app replaced the standalone IDE at the user’s request. All three hosts retrieved the revision on the next explicit check, before editing. [Trial report](active-alerts.md)
 - [x] **7.3** Compare matched coding and recovery runs in Codex CLI and the current Antigravity app. Both workflows passed the checks. Desktop retries verified checkpoint recovery with a uniquely named server. Native compaction counts were unavailable. [Trial report](host-recovery.md)
-- [ ] **7.4** Evaluate Savant where evidence only becomes relevant after several later discoveries. Compare full context with BM25 and iterative retrieval at comparable false-alert rates.
+- [x] **7.4** Compare full context with BM25 and iterative retrieval on synthetic conflicts whose early evidence becomes useful after later discoveries. The matched rerun found 13, 2 and 0 supported alerts out of 16, respectively. [Trial report](delayed-evidence.md)
 
 ## Verification for each change
 
