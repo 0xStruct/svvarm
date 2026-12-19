@@ -11,6 +11,7 @@ import httpx
 
 from .escalation_fixture import SEEDS, generate
 from .semantic_benchmark import key_from
+from .snap_candidates import LIMITED_BATCH, SCOPED_BATCH, batch_fixture, batch_questions
 
 MODEL = "subq-snap-1.3"
 ENDPOINT = "https://api.subq.ai/v1/systemone"
@@ -31,8 +32,7 @@ class SnapError(RuntimeError):
 
 def fixture_request(seed):
     reports, plans, _, _ = generate(seed)
-    # A small direct contract exercises the wire format. Phase 8.2 will define
-    # the real triage questions and candidate views for the benchmark.
+    # Keep the single-contract smoke check alongside the batched comparison.
     plan = next(p for p in plans if p["topic"].startswith("press-"))
     return {
         "model": MODEL,
@@ -69,6 +69,30 @@ def fixture_request(seed):
                 ],
             },
         },
+    }
+
+
+def batch_request(batch_id):
+    candidates, _ = batch_fixture(batch_id)
+    questions = batch_questions(candidates, batch_id)
+    if batch_id == SCOPED_BATCH:
+        # Preserve the order of the surviving options from the same questions
+        # in the unfiltered batch so scope is the only input change.
+        original, _ = batch_fixture(LIMITED_BATCH)
+        original_questions = batch_questions(original, LIMITED_BATCH)
+        for name, question in questions.items():
+            if name.endswith("_evidence"):
+                scoped_options = question["criteria"]
+                question["criteria"] = {
+                    key: value
+                    for key, value in original_questions[name]["criteria"].items()
+                    if key in scoped_options
+                }
+    return {
+        "model": MODEL,
+        "store": False,
+        "state": {"candidates": candidates},
+        "questions": questions,
     }
 
 
@@ -172,9 +196,11 @@ def _retry_after(header):
     return seconds if math.isfinite(seconds) and seconds >= 0 else None
 
 
-async def decide_fixture(seed, key):
+async def decide_fixture(seed, key, *, batch=False):
     """Regenerate the fixture internally before any network call."""
-    body = fixture_request(seed)
+    if type(batch) is not bool:
+        raise ValueError("Choose either a smoke fixture or a batch")
+    body = batch_request(seed) if batch else fixture_request(seed)
     if not isinstance(key, str) or not key.strip():
         raise SnapError("missing_credential")
     async with httpx.AsyncClient(

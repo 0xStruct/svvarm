@@ -4,8 +4,9 @@ import json
 import httpx
 import pytest
 
-from svvarm import cli, escalation_benchmark, snap
+from svvarm import cli, escalation_benchmark, snap, snap_benchmark
 from svvarm.memory import Memory
+from svvarm.snap_candidates import LIMITED_BATCH, NO_REPORT
 
 
 def valid_response():
@@ -36,6 +37,27 @@ def valid_response():
             },
         },
         "usage": {"input_tokens": 241, "output_tokens": 0},
+    }
+
+
+def batch_response(request):
+    answers = {}
+    for name, question in request["questions"].items():
+        if question["type"] == "noul":
+            answers[name] = {"type": "noul", "noul": 0.3}
+        else:
+            options = question["criteria"]
+            choice = NO_REPORT if NO_REPORT in options else "compatible"
+            answers[name] = {
+                "type": "choice",
+                "choice": choice,
+                "confidence": 1,
+                "probabilities": {option: int(option == choice) for option in options},
+            }
+    return {
+        "model": snap.MODEL,
+        "answers": answers,
+        "usage": {"input_tokens": 250, "output_tokens": 0},
     }
 
 
@@ -98,6 +120,36 @@ def test_rejects_missing_named_answer(mock_http):
     mock_http(lambda req: httpx.Response(200, json=response))
     with pytest.raises(snap.SnapError, match="^invalid_response$"):
         asyncio.run(snap.decide_fixture(2411, "fixture-token"))
+
+
+def test_batch_rejects_evidence_that_belongs_only_to_another_candidate(mock_http):
+    def transport(request):
+        body = json.loads(request.content)
+        response = batch_response(body)
+        evidence = [
+            (question, set(spec["criteria"]))
+            for question, spec in body["questions"].items()
+            if question.endswith("_evidence")
+        ]
+        name, options = evidence[0]
+        other_options = evidence[1][1]
+        response["answers"][name]["choice"] = min(other_options - options)
+        return httpx.Response(200, json=response)
+
+    calls = mock_http(transport)
+    with pytest.raises(snap.SnapError, match="^invalid_response$"):
+        asyncio.run(snap.decide_fixture(LIMITED_BATCH, "fixture-token", batch=True))
+    assert len(calls) == 1
+
+
+def test_failed_batch_keeps_only_normalized_error(mock_http):
+    calls = mock_http(
+        lambda request: httpx.Response(403, text="PRIVATE_PROVIDER_DETAIL")
+    )
+    result = asyncio.run(snap_benchmark.trial(2411, "fixture-token"))
+    assert result["status"] == "failed" and result["error"] == "http_error"
+    assert result["http_status"] == 403 and "answers" not in result
+    assert len(calls) == 1 and "PRIVATE_PROVIDER_DETAIL" not in json.dumps(result)
 
 
 @pytest.mark.parametrize(
@@ -282,7 +334,11 @@ def test_private_memory_and_session_stay_out_of_both_providers(
         )
         assert request.url.host == "api.subq.ai"
         if request.url.path == "/v1/systemone":
-            assert json.loads(request.content)["store"] is False
+            body = json.loads(request.content)
+            assert body["store"] is False
+            if "candidates" in body["state"]:
+                assert body == snap.batch_request(LIMITED_BATCH)
+                return httpx.Response(200, json=batch_response(body))
             return httpx.Response(200, json=valid_response())
         assert request.url.path == "/v1/chat/completions"
         return httpx.Response(
@@ -304,6 +360,16 @@ def test_private_memory_and_session_stay_out_of_both_providers(
         assert exc.value.code == 2
     assert not calls
     capsys.readouterr()
+    for args in (
+        ["--db", str(db)],
+        ["--batches", str(transcript)],
+        ["--prompt", marker],
+    ):
+        with pytest.raises(SystemExit) as exc:
+            snap_benchmark.main(["--live", *args])
+        assert exc.value.code == 2
+    assert not calls
+    capsys.readouterr()
 
     with pytest.raises(ValueError, match="Unknown escalation trial seed"):
         asyncio.run(
@@ -316,9 +382,15 @@ def test_private_memory_and_session_stay_out_of_both_providers(
     monkeypatch.setattr("sys.argv", ["svvarm", "snap-fixture", "--live"])
     cli.main()
     assert json.loads(capsys.readouterr().out) == valid_response()
+    monkeypatch.setattr(
+        "sys.argv", ["svvarm", "evaluate-snap", "--live", "--batches", LIMITED_BATCH]
+    )
+    cli.main()
+    assert json.loads(capsys.readouterr().out)["summary"]["reviewed_batches"] == 1
     savant = asyncio.run(escalation_benchmark.trial(2411, "fixture-token"))
     assert marker not in json.dumps(savant)
     assert [req.url.path for req in calls] == [
+        "/v1/systemone",
         "/v1/systemone",
         "/v1/chat/completions",
         "/v1/chat/completions",

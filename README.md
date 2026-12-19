@@ -237,6 +237,8 @@ To check from Codex or the current Antigravity app, use `svvarm init --review-ch
 
 Run `uv run svvarm snap-fixture` to inspect a generated SubQ Snap Decisions request offline. The explicit `--live` option sends the generated fixture only. [Snap client and verification](docs/snap-fixture.md)
 
+Run `uv run svvarm evaluate-snap` to prepare the batch benchmark offline. The benchmark compares yes/no escalation, three-way classification, and evidence ID selection on the same synthetic candidate views. [Batch results and reproduction commands](docs/snap-batch.md)
+
 ## Privacy and trust
 
 Svvarm does not import chat logs, inspect code or forward the project database to Savant. Only explicit MCP tool arguments enter memory. The benchmark constructs its own inputs from fixed presets and has no transcript or database input. The dashboard listens on IPv4 loopback and uses local assets. Its HTTP API has no write or inference endpoint.

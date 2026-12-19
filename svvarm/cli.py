@@ -25,6 +25,10 @@ def main():
         from .snap import main as snap_fixture
 
         return snap_fixture(sys.argv[2:])
+    if sys.argv[1:2] == ["evaluate-snap"]:
+        from .snap_benchmark import main as evaluate_snap
+
+        return evaluate_snap(sys.argv[2:])
     if sys.argv[1:2] == ["benchmark"]:
         from .benchmark import main as benchmark
 
@@ -92,6 +96,10 @@ def main():
     )
     commands.add_parser(
         "snap-fixture", help="Exercise Snap Decisions on a generated fixture"
+    )
+    commands.add_parser(
+        "evaluate-snap",
+        help="Compare Snap decisions on batches of synthetic candidates",
     )
     review = commands.add_parser(
         "review-intent", help="Check a unit contract in local memory"
