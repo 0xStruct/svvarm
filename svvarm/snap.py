@@ -11,6 +11,7 @@ import httpx
 
 from .escalation_fixture import SEEDS, generate
 from .semantic_benchmark import key_from
+from .snap_calibration_fixtures import DEVELOPMENT_SEEDS, project
 from .snap_candidates import LIMITED_BATCH, SCOPED_BATCH, batch_fixture, batch_questions
 
 MODEL = "subq-snap-1.3"
@@ -73,7 +74,10 @@ def fixture_request(seed):
 
 
 def batch_request(batch_id):
-    candidates, _ = batch_fixture(batch_id)
+    if type(batch_id) is int and batch_id in DEVELOPMENT_SEEDS:
+        candidates, _, _ = project(batch_id)
+    else:
+        candidates, _ = batch_fixture(batch_id)
     questions = batch_questions(candidates, batch_id)
     if batch_id == SCOPED_BATCH:
         # Preserve the order of the surviving options from the same questions

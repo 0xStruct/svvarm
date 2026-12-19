@@ -239,6 +239,8 @@ Run `uv run svvarm snap-fixture` to inspect a generated SubQ Snap Decisions requ
 
 Run `uv run svvarm evaluate-snap` to prepare the batch benchmark offline. The benchmark compares yes/no escalation, three-way classification, and evidence ID selection on the same synthetic candidate views. [Batch results and reproduction commands](docs/snap-batch.md)
 
+`svvarm calibrate-snap` collects decisions on fixed synthetic development projects and freezes an operating policy from saved results. [Frozen thresholds, budgets and reserved split](docs/snap-calibration.md)
+
 ## Privacy and trust
 
 Svvarm does not import chat logs, inspect code or forward the project database to Savant. Only explicit MCP tool arguments enter memory. The benchmark constructs its own inputs from fixed presets and has no transcript or database input. The dashboard listens on IPv4 loopback and uses local assets. Its HTTP API has no write or inference endpoint.

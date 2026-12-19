@@ -1,0 +1,701 @@
+{
+  "model": "subq-snap-1.3",
+  "development_seeds": [
+    8111,
+    8123,
+    8147,
+    8161,
+    8171,
+    8181,
+    8209,
+    8219
+  ],
+  "reserved_held_out_seeds": [
+    9011,
+    9013,
+    9029,
+    9041,
+    9059,
+    9067,
+    9091,
+    9103
+  ],
+  "development_sha256": "b93eadc16630896669df0dd66d73469d9a7ab575cb7f29fdd932a73118ce46ef",
+  "held_out_fixture_sha256": {
+    "9011": "77a7667ec686b44b3fd6db278be8908ebfbd18de2ddea15f660fe137828b831d",
+    "9013": "f268912cd49a75c509eaa8315aa58f05be1da41275ca2d731a6fd637ad1bcbe1",
+    "9029": "32f5ad4aeafbb661b57d65c81aae4746342826d9a208322e17a5dda5c1ca639b",
+    "9041": "e07c1c2ffb68240ee7e324669b61fb046a4e7fc66c19b4fb60ea345c3262de71",
+    "9059": "dcce67b55872870aba16afd943784e568b520a4a5316f4d8897762ca5f1c5b0f",
+    "9067": "6084b76a489553116b890316585e3ae169a59d1a79b4964c7d96c45e78a9b039",
+    "9091": "554d4e49ea3cef645ec2472b00a99e134eb90022c3e74ccfdb027ac3054c2128",
+    "9103": "380b69dc69f7f603d8d096ec1f092854584aa8f1e9b966fc7c6f27cc212de53d"
+  },
+  "threshold_grid_percent": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    null
+  ],
+  "budgets": {
+    "escalation_percent": 25,
+    "false_shadow_warning_percent": 5,
+    "development_escalation_limit": 20,
+    "development_false_shadow_warning_limit": 4
+  },
+  "development_candidates": 80,
+  "escalation": {
+    "signal": "yes_no",
+    "threshold_percent": 95,
+    "qualified": 21,
+    "budget_deferred": 1,
+    "selected": 20,
+    "supported": 20,
+    "false": 0,
+    "missed": 4
+  },
+  "shadow_warning": {
+    "threshold_percent": 95,
+    "selected": 16,
+    "supported": 16,
+    "false": 0,
+    "missed": 0
+  },
+  "unguarded_threshold_reference_percent": 50,
+  "escalation_reference": {
+    "yes_no": {
+      "selected": 34,
+      "supported": 24,
+      "false": 10,
+      "missed": 0
+    },
+    "insufficient_evidence": {
+      "selected": 48,
+      "supported": 24,
+      "false": 24,
+      "missed": 0
+    }
+  },
+  "local_eligibility_reference": {
+    "selected": 56,
+    "supported": 24,
+    "false": 32,
+    "missed": 0
+  },
+  "escalation_grid": [
+    {
+      "signal": "yes_no",
+      "threshold_percent": 0,
+      "qualified": 56,
+      "budget_deferred": 36,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 5,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 10,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 15,
+      "qualified": 39,
+      "budget_deferred": 19,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 20,
+      "qualified": 37,
+      "budget_deferred": 17,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 25,
+      "qualified": 36,
+      "budget_deferred": 16,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 30,
+      "qualified": 36,
+      "budget_deferred": 16,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 35,
+      "qualified": 36,
+      "budget_deferred": 16,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 40,
+      "qualified": 36,
+      "budget_deferred": 16,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 45,
+      "qualified": 34,
+      "budget_deferred": 14,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 50,
+      "qualified": 34,
+      "budget_deferred": 14,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 55,
+      "qualified": 33,
+      "budget_deferred": 13,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 60,
+      "qualified": 33,
+      "budget_deferred": 13,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 65,
+      "qualified": 32,
+      "budget_deferred": 12,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 70,
+      "qualified": 31,
+      "budget_deferred": 11,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 75,
+      "qualified": 30,
+      "budget_deferred": 10,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 80,
+      "qualified": 28,
+      "budget_deferred": 8,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 85,
+      "qualified": 26,
+      "budget_deferred": 6,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 90,
+      "qualified": 24,
+      "budget_deferred": 4,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 95,
+      "qualified": 21,
+      "budget_deferred": 1,
+      "selected": 20,
+      "supported": 20,
+      "false": 0,
+      "missed": 4
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": 100,
+      "qualified": 0,
+      "budget_deferred": 0,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 24
+    },
+    {
+      "signal": "yes_no",
+      "threshold_percent": null,
+      "qualified": 0,
+      "budget_deferred": 0,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 24
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 0,
+      "qualified": 56,
+      "budget_deferred": 36,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 5,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 10,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 15,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 20,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 25,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 30,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 35,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 40,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 45,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 50,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 55,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 60,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 65,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 70,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 75,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 80,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 85,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 90,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 95,
+      "qualified": 40,
+      "budget_deferred": 20,
+      "selected": 20,
+      "supported": 10,
+      "false": 10,
+      "missed": 14
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": 100,
+      "qualified": 0,
+      "budget_deferred": 0,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 24
+    },
+    {
+      "signal": "insufficient_evidence",
+      "threshold_percent": null,
+      "qualified": 0,
+      "budget_deferred": 0,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 24
+    }
+  ],
+  "shadow_warning_grid": [
+    {
+      "threshold_percent": 0,
+      "selected": 32,
+      "supported": 16,
+      "false": 16,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 5,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 10,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 15,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 20,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 25,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 30,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 35,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 40,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 45,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 50,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 55,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 60,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 65,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 70,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 75,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 80,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 85,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 90,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 95,
+      "selected": 16,
+      "supported": 16,
+      "false": 0,
+      "missed": 0
+    },
+    {
+      "threshold_percent": 100,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 16
+    },
+    {
+      "threshold_percent": null,
+      "selected": 0,
+      "supported": 0,
+      "false": 0,
+      "missed": 16
+    }
+  ]
+}

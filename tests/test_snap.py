@@ -6,6 +6,7 @@ import pytest
 
 from svvarm import cli, escalation_benchmark, snap, snap_benchmark
 from svvarm.memory import Memory
+from svvarm.snap_calibration_fixtures import DEVELOPMENT_SEEDS, HELD_OUT_SEEDS
 from svvarm.snap_candidates import LIMITED_BATCH, NO_REPORT
 
 
@@ -337,7 +338,10 @@ def test_private_memory_and_session_stay_out_of_both_providers(
             body = json.loads(request.content)
             assert body["store"] is False
             if "candidates" in body["state"]:
-                assert body == snap.batch_request(LIMITED_BATCH)
+                assert body in (
+                    snap.batch_request(LIMITED_BATCH),
+                    snap.batch_request(DEVELOPMENT_SEEDS[0]),
+                )
                 return httpx.Response(200, json=batch_response(body))
             return httpx.Response(200, json=valid_response())
         assert request.url.path == "/v1/chat/completions"
@@ -387,9 +391,13 @@ def test_private_memory_and_session_stay_out_of_both_providers(
     )
     cli.main()
     assert json.loads(capsys.readouterr().out)["summary"]["reviewed_batches"] == 1
+    with pytest.raises(ValueError):
+        asyncio.run(snap.decide_fixture(HELD_OUT_SEEDS[0], "fixture-token", batch=True))
+    asyncio.run(snap.decide_fixture(DEVELOPMENT_SEEDS[0], "fixture-token", batch=True))
     savant = asyncio.run(escalation_benchmark.trial(2411, "fixture-token"))
     assert marker not in json.dumps(savant)
     assert [req.url.path for req in calls] == [
+        "/v1/systemone",
         "/v1/systemone",
         "/v1/systemone",
         "/v1/chat/completions",
