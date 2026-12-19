@@ -1,6 +1,6 @@
 # Svvarm implementation plan
 
-The v0.1 baseline is commit `cb87aaf`. The next release should help an agent recover the right evidence with fewer repeated tokens, even after a restart. A separate experiment will test whether Savant can find dependencies that the agents never declared.
+The v0.1 baseline is commit `0742679`. The next release should help an agent recover the right evidence with fewer repeated tokens, even after a restart. A separate experiment will test whether Savant can find dependencies that the agents never declared.
 
 ## Implementation model
 

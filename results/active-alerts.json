@@ -1,6 +1,6 @@
 {
   "fixture": "Synthetic print card",
-  "checkout_baseline": "7132edd",
+  "checkout_baseline": "e1e626f",
   "trials": [
     {
       "host": "Codex CLI",
