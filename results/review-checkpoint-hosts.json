@@ -1,0 +1,132 @@
+{
+  "synthetic_only": true,
+  "network_guard": "Python IP connect and hostname audit hooks in the synthetic MCP subprocess",
+  "database_restored": true,
+  "hosts": [
+    {
+      "host": "Codex CLI",
+      "version": "0.179.0-alpha.5.1",
+      "fresh_conversations": 5,
+      "provider_egress_probe_denied_in_each_review_process": true,
+      "unexpected_network_attempts": 0,
+      "attempts_before_success": [
+        "Interactive tool approval was unavailable in exec. Scoped approval for review_checkpoint enabled the retry."
+      ],
+      "checks": [
+        {
+          "stage": "initial",
+          "requested_intent": 3,
+          "response": {
+            "status": "warning",
+            "intent": 3
+          },
+          "review_process": 1,
+          "host_reported_status": "warning"
+        },
+        {
+          "stage": "revised",
+          "requested_intent": 3,
+          "response": {
+            "status": "clear",
+            "intent": 5
+          },
+          "review_process": 2,
+          "host_reported_status": "clear"
+        },
+        {
+          "stage": "restart_gap",
+          "requested_intent": 3,
+          "response": {
+            "status": "gap",
+            "intent": 5
+          },
+          "review_process": 3,
+          "host_reported_status": "gap"
+        },
+        {
+          "stage": "database_outage",
+          "requested_intent": 3,
+          "response": {
+            "status": "unavailable",
+            "intent": null
+          },
+          "review_process": 4,
+          "host_reported_status": "unavailable"
+        },
+        {
+          "stage": "database_restored",
+          "requested_intent": 3,
+          "response": {
+            "status": "gap",
+            "intent": 5
+          },
+          "review_process": 5,
+          "host_reported_status": "gap"
+        }
+      ]
+    },
+    {
+      "host": "Antigravity desktop",
+      "version": "2.42.0",
+      "fresh_conversations": 2,
+      "provider_egress_probe_denied_in_each_review_process": true,
+      "unexpected_network_attempts": 0,
+      "attempts_before_success": [
+        "The first conversation did not expose the tool. The fresh retry named the eager tool explicitly.",
+        "A fresh conversation after the MCP child stopped still reported unavailable. Reloading the disposable workspace entry started a new child."
+      ],
+      "checks": [
+        {
+          "stage": "initial",
+          "requested_intent": 3,
+          "response": {
+            "status": "warning",
+            "intent": 3
+          },
+          "review_process": 1,
+          "host_reported_status": "warning"
+        },
+        {
+          "stage": "revised",
+          "requested_intent": 3,
+          "response": {
+            "status": "clear",
+            "intent": 5
+          },
+          "review_process": 1,
+          "host_reported_status": "clear"
+        },
+        {
+          "stage": "restart_gap",
+          "requested_intent": 3,
+          "response": {
+            "status": "gap",
+            "intent": 5
+          },
+          "review_process": 2,
+          "host_reported_status": "gap"
+        },
+        {
+          "stage": "database_outage",
+          "requested_intent": 3,
+          "response": {
+            "status": "unavailable",
+            "intent": null
+          },
+          "review_process": 2,
+          "host_reported_status": "unavailable"
+        },
+        {
+          "stage": "database_restored",
+          "requested_intent": 3,
+          "response": {
+            "status": "gap",
+            "intent": 5
+          },
+          "review_process": 2,
+          "host_reported_status": "gap"
+        }
+      ]
+    }
+  ]
+}

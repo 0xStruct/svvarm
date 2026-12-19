@@ -39,6 +39,11 @@ def main():
     ]:
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("project", type=Path, nargs="?", default=Path.cwd())
+        cmd.add_argument(
+            "--review-checkpoint",
+            action="store_true",
+            help="Generate the status-only review launcher",
+        )
     verify = commands.add_parser(
         "check", help="Verify the Codex and Antigravity MCP launchers"
     )
@@ -46,9 +51,19 @@ def main():
     verify.add_argument(
         "--json", action="store_true", help="Print the machine-readable result"
     )
+    verify.add_argument(
+        "--review-checkpoint",
+        action="store_true",
+        help="Check the status-only review launcher",
+    )
     mcp = commands.add_parser("mcp", help="Start a local stdio MCP server")
     mcp.add_argument("--agent", required=True)
     mcp.add_argument("--db", required=True, type=Path)
+    review_mcp = commands.add_parser(
+        "review-mcp", help="Start the status-only local review MCP server"
+    )
+    review_mcp.add_argument("--agent", required=True)
+    review_mcp.add_argument("--db", required=True, type=Path)
     dashboard = commands.add_parser(
         "dashboard", help="Read-only local monitor with a synthetic demo"
     )
@@ -103,15 +118,20 @@ def main():
         from .connect import configs, init
 
         if args.command == "init":
-            return init(args.project)
-        for name, body in configs(args.project).items():
+            return init(args.project, review_checkpoint=args.review_checkpoint)
+        for name, body in configs(
+            args.project, review_checkpoint=args.review_checkpoint
+        ).items():
             print(name, body, sep="\n")
     if args.command == "check":
         import anyio
 
         from .connect import check, print_check
 
-        report = anyio.run(check, args.project)
+        async def check_config():
+            return await check(args.project, review_checkpoint=args.review_checkpoint)
+
+        report = anyio.run(check_config)
         if args.json:
             print(json.dumps(report, indent=2))
         else:
@@ -124,6 +144,12 @@ def main():
         from .server import serve
 
         anyio.run(serve, args.db, args.agent)
+    if args.command == "review-mcp":
+        import anyio
+
+        from .server import serve_review
+
+        anyio.run(serve_review, args.db, args.agent)
     if args.command == "measure":
         from .measure import measure
 

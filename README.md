@@ -233,6 +233,8 @@ Phase 7.4 uses four-report chains whose early evidence becomes relevant late in 
 
 For an active intent with a declared unit, run `uv run svvarm review-intent --db .svvarm/memory.sqlite --agent codex` to check the most recent owned plan locally. Supply `--intent` to select a specific plan. The result shows the BM25 findings, the linked source or missing evidence, and a local disposition. Use `uv run svvarm evaluate-escalation` for the separate synthetic comparison. [Local follow-up and selective Savant trial](docs/selective-escalation.md)
 
+To check from Codex or the current Antigravity app, use `svvarm init --review-checkpoint` for new configs or `svvarm config --review-checkpoint` for existing workspaces. The review launcher exposes `review_checkpoint`, which returns only a status and an intent ID. Read the underlying evidence locally with `review-intent`. [Setup and host results](docs/review-checkpoint.md)
+
 ## Privacy and trust
 
 Svvarm does not import chat logs, inspect code or forward the project database to Savant. Only explicit MCP tool arguments enter memory. The benchmark constructs its own inputs from fixed presets and has no transcript or database input. The dashboard listens on IPv4 loopback and uses local assets. Its HTTP API has no write or inference endpoint.

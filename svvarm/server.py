@@ -15,6 +15,8 @@ from .records import MEMORY_KINDS, identifier
 
 INBOX = AnyUrl("svvarm://local/inbox")
 CONNECTION = AnyUrl("svvarm://local/connection")
+REVIEW_TOOL = "review_checkpoint"
+REVIEW_SERVER = "svvarm_review"
 TOPIC = {
     "type": "string",
     "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,95}$",
@@ -333,3 +335,70 @@ async def serve(path, agent):
             await app.run(reader, writer, options)
         finally:
             tg.cancel_scope.cancel()
+
+
+async def serve_review(path, agent):
+    from .review import checkpoint
+
+    identifier(agent)
+    app = Server(
+        REVIEW_SERVER,
+        instructions=(
+            "At a user-requested review checkpoint, call review_checkpoint before acting "
+            "and again after a revision, restart or outage. A warning or gap calls for human "
+            "review in the local Svvarm interface. If the checkpoint is unavailable, pause "
+            "the affected action. Keep the local evidence out of the conversation."
+        ),
+    )
+    review_tool = types.Tool(
+        name=REVIEW_TOOL,
+        annotations=types.ToolAnnotations(
+            title="Review local unit contract",
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+        description=(
+            "Check your active unit contract locally. Optionally pass an intent ID to follow "
+            "its revisions. Returns warning, gap, clear, no_contract, no_active_intent, or unavailable."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {"intent": {**ID, "maximum": 2**63 - 1}},
+            "additionalProperties": False,
+        },
+        outputSchema={
+            "type": "object",
+            "properties": {
+                "intent": {"type": ["integer", "null"]},
+                "status": {
+                    "enum": [
+                        "warning",
+                        "gap",
+                        "clear",
+                        "no_contract",
+                        "no_active_intent",
+                        "unavailable",
+                    ]
+                },
+            },
+            "required": ["intent", "status"],
+            "additionalProperties": False,
+        },
+    )
+
+    @app.list_tools()
+    async def list_tools():
+        return [review_tool]
+
+    @app.call_tool()
+    async def call(name, arguments):
+        if name != REVIEW_TOOL:
+            raise ValueError("Unknown tool")
+        return await anyio.to_thread.run_sync(
+            checkpoint, path, agent, arguments.get("intent")
+        )
+
+    async with stdio_server() as (reader, writer):
+        await app.run(reader, writer, app.create_initialization_options())
