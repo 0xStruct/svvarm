@@ -92,6 +92,13 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 The [evaluation report](evaluation.md) contains the measured recovery, context comparison, intervention results, paired coding outcomes and reproduction commands. The local coordination upgrade is packaged and works without a provider key. Phase 4 ties are routed through BM25 in Phase 5. The Phase 6 measurements cover controlled resets. Native compactions were unavailable on the trial host.
 
+## Phase 7 — Pilot with Codex and Antigravity
+
+- [x] **7.1** Generate the Antigravity workspace configuration and verify both local launchers with `svvarm check`. A synthetic CLI trial confirmed that Antigravity read a Codex intent and published a decision whose alert and evidence Codex retrieved.
+- [ ] **7.2** Test whether an alert reaches an agent during active work through a notification or at its next inbox check. Include the Antigravity IDE.
+- [ ] **7.3** Compare matched coding and recovery runs in both hosts. Track native compactions where exposed and report controlled restarts separately.
+- [ ] **7.4** Evaluate Savant where evidence only becomes relevant after several later discoveries. Compare full context with BM25 and iterative retrieval at comparable false-alert rates.
+
 ## Verification for each change
 
 Run `uv run pytest -q` and `uv run ruff check svvarm tests`. For dashboard changes run `uv run python tests/browser.py` with the synthetic viewer on port 8732. Before release run `uv build --wheel` and test a fresh installation. Keep private data, secrets, generated host configs and local databases outside Git.

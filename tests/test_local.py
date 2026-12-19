@@ -78,5 +78,11 @@ def test_init(tmp_path):
     a = json.loads((tmp_path / ".mcp.json").read_text())["mcpServers"]["svvarm"]
     assert c["args"][-1] == a["args"][-1]
     assert c["args"][-3] != a["args"][-3]
-    with pytest.raises(SystemExit):
-        init(tmp_path)
+    antigravity = json.loads((tmp_path / ".agents/mcp_config.json").read_text())[
+        "mcpServers"
+    ]["svvarm"]
+    assert antigravity["args"][-1] == c["args"][-1]
+    assert antigravity["args"][-3] == "antigravity"
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+    init(tmp_path)
+    assert before == {path: path.read_bytes() for path in before}

@@ -331,11 +331,11 @@ async function connect() {
       "Connect agents",
       "Use different agent names with the same local SQLite file.",
     ) +
-    '<div class="stack"><div class="panel padding"><h2>Project configuration</h2><p>These entries target the directory where this viewer was started. Run <code>svvarm init</code> once in a new project or merge the entries into existing configs. Open the project in each host and enable Svvarm.</p>' +
+    '<div class="stack"><div class="panel padding"><h2>Project configuration</h2><p>These entries target the directory where this viewer was started. Run <code>svvarm init</code> to create missing configs. Merge the entries into any existing host files. Run <code>svvarm check</code> to verify the Codex and Antigravity launchers, then enable Svvarm inside each host.</p>' +
     Object.entries(configs)
       .map(([k, v]) => "<b>" + esc(k) + "</b><pre>" + esc(v) + "</pre>")
       .join("") +
-    '</div><div class="panel padding"><h2>Try a handoff</h2><p>Ask Claude to publish a discovery on <code>print/width</code> with unit <code>inches</code>. Ask Codex to announce an intent on the same topic with unit <code>mm</code>. Review the alert and citations in the tool response.</p><p>The default viewer shows a separate simulation. For your local project, run the following from its directory.</p><pre>svvarm dashboard --db .svvarm/memory.sqlite --port 8733</pre><p>Svvarm never reads chat histories. Connected hosts may send tool results to their own models. Share only project facts approved for those hosts.</p></div></div>';
+    '</div><div class="panel padding"><h2>Try a handoff</h2><p>Ask Antigravity or Claude Code to publish a discovery on <code>print/width</code> with unit <code>inches</code>. Ask Codex to announce an intent on the same topic with unit <code>mm</code>. Review the alert and citations in the tool response.</p><p>The default viewer shows a separate simulation. For your local project, run the following from its directory.</p><pre>svvarm dashboard --db .svvarm/memory.sqlite --port 8733</pre><p>Svvarm never reads chat histories. Connected hosts may send tool results to their own models. Share only project facts approved for those hosts.</p></div></div>';
 }
 async function load() {
   clearTimeout(poll);

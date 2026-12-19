@@ -27,11 +27,21 @@ def main():
     )
     commands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in [
-        ("init", "Create new project-only Codex and Claude MCP configs"),
+        (
+            "init",
+            "Create missing Codex, Claude Code and Antigravity project MCP configs",
+        ),
         ("config", "Print configuration snippets"),
     ]:
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("project", type=Path, nargs="?", default=Path.cwd())
+    verify = commands.add_parser(
+        "check", help="Verify the Codex and Antigravity MCP launchers"
+    )
+    verify.add_argument("project", type=Path, nargs="?", default=Path.cwd())
+    verify.add_argument(
+        "--json", action="store_true", help="Print the machine-readable result"
+    )
     mcp = commands.add_parser("mcp", help="Start a local stdio MCP server")
     mcp.add_argument("--agent", required=True)
     mcp.add_argument("--db", required=True, type=Path)
@@ -71,6 +81,18 @@ def main():
             return init(args.project)
         for name, body in configs(args.project).items():
             print(name, body, sep="\n")
+    if args.command == "check":
+        import anyio
+
+        from .connect import check, print_check
+
+        report = anyio.run(check, args.project)
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            print_check(report)
+        if not report["ok"]:
+            raise SystemExit(1)
     if args.command == "mcp":
         import anyio
 

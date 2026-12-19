@@ -135,6 +135,11 @@ with sync_playwright() as pw:
                 expect(p.locator(".record b").first).to_have_text("Gemini-19")
             if tab == "Benchmark":
                 assert p.locator("tbody tr").count() == 4
+            if tab == "Connect":
+                expect(
+                    p.get_by_text(".agents/mcp_config.json", exact=True)
+                ).to_be_visible()
+                expect(p.get_by_text("svvarm check", exact=True)).to_be_visible()
         assert not errors, errors
         p.close()
     check_structured_memory(browser)

@@ -19,13 +19,28 @@ Open [the synthetic monitor](http://127.0.0.1:8732). Select Gemini-19. Event 648
 
 This is a replay of a real model evaluation on fictional reports. It runs in a temporary database separate from your project. No agents are launched by the viewer.
 
-## Connect two local clients
+## Connect local agents
 
-For a fresh checkout run `uv run svvarm init` once. If the two host files already exist, use `uv run svvarm config` to inspect the entries and merge any missing settings. The generator refuses to replace existing files. To target another directory, pass its path after `init` or `config`. Generated entries include absolute paths to the installed interpreter and shared database. Regenerate them if you move the installation.
+Run these commands from a trusted project with Svvarm installed.
 
-* [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) reads the project entry in `.codex/config.toml` for trusted projects. Open the Svvarm directory itself as the project. Check the MCP list in a new session. If your host ignores project configuration, use the printed stdio command and arguments in its MCP settings.
-* [Claude Code](https://code.claude.com/docs/en/mcp) uses `.mcp.json`. Open the same project and enable the server in the host when prompted.
-* Any stdio client can run the equivalent of `svvarm mcp --agent reviewer --db /absolute/project/.svvarm/memory.sqlite`. Use a unique name for each concurrent worker. Reuse a name on restart to pick up the same inbox.
+```sh
+uv run svvarm init
+uv run svvarm check
+```
+
+`init` creates missing project configs and preserves existing files. Run it again in a previously configured project to add Antigravity. If a host config already exists, use `uv run svvarm config` to get the entry to merge. All three launchers point to `.svvarm/memory.sqlite` with distinct agent names. Pass a project directory to `init`, `config` or `check` when working from elsewhere. Update the entries if you move the project or Python environment.
+
+| Host | Project config | Check inside the host |
+| --- | --- | --- |
+| Codex | `.codex/config.toml` | Open the trusted project and look for Svvarm in `/mcp`. |
+| Antigravity | `.agents/mcp_config.json` | Open the trusted workspace and look for Svvarm in `/mcp` in the CLI, or the MCP server panel in the editor. |
+| Claude Code | `.mcp.json` | Open the project and enable Svvarm when prompted. |
+
+`check` starts the configured Codex and Antigravity stdio launchers, lists their tools and confirms that both reach the same resolved database using distinct agent names. It diagnoses missing or disabled entries, tool filters, startup failures and mismatched databases. It may initialize an empty project database. The check reads connection metadata without reading or writing memory events. Use `uv run svvarm check --json` for structured output. A failed check exits with status 1.
+
+Host sessions apply their own trust, sign-in and permission settings. A passing launcher check confirms the local connection. In a headless run, approve the Svvarm tools your task needs through the host's scoped settings. For example, Codex supports a per-tool `approval_mode` and Antigravity supports `permissions.allow` entries such as `mcp(svvarm/get_briefing)`. [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) · [Antigravity MCP setup](https://antigravity.google/docs/mcp/) · [Antigravity permissions](https://antigravity.google/docs/permissions/) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+
+Other stdio clients can run `svvarm mcp --agent reviewer --db /absolute/project/.svvarm/memory.sqlite`. Use a unique name for each concurrent worker and the same name after a restart to recover its inbox.
 
 Run the project monitor separately in the project directory.
 
@@ -38,7 +53,7 @@ Open [local project activity](http://127.0.0.1:8733). The monitor refreshes ever
 ### Try a handoff
 
 1. Ask Codex to call `announce_intent` with topic `preview/width`, body `Render the preview` and unit `mm`.
-2. Ask Claude to call `publish_discovery` with topic `paper/width`, body `Paper sizes are recorded in inches`, unit `inches` and evidence `spec.md:24`.
+2. Ask Antigravity or Claude Code to call `publish_discovery` with topic `paper/width`, body `Paper sizes are recorded in inches`, unit `inches` and evidence `spec.md:24`.
 3. Ask Claude to call `link_topics` with upstream `paper/width`, topic `preview/width` and body `The preview copies the value unchanged`.
 4. Ask Codex to call `get_alert` for the oldest unread alert and all three citations. Verify the conversion, call `acknowledge` with the alert ID and retire the finished plan through `close_event`.
 

@@ -14,6 +14,7 @@ from .memory import Memory
 from .records import MEMORY_KINDS, identifier
 
 INBOX = AnyUrl("svvarm://local/inbox")
+CONNECTION = AnyUrl("svvarm://local/connection")
 TOPIC = {
     "type": "string",
     "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,95}$",
@@ -281,17 +282,22 @@ async def serve(path, agent):
     @app.list_resources()
     async def resources():
         return [
-            types.Resource(uri=INBOX, name="Svvarm inbox", mimeType="application/json")
+            types.Resource(uri=INBOX, name="Svvarm inbox", mimeType="application/json"),
+            types.Resource(
+                uri=CONNECTION, name="Svvarm connection", mimeType="application/json"
+            ),
         ]
 
     @app.read_resource()
     async def read(uri):
-        if uri != INBOX:
+        if uri == INBOX:
+            data = store.inbox(agent)
+        elif uri == CONNECTION:
+            data = {"agent": agent, "database": str(store.path)}
+        else:
             raise ValueError("Unknown resource")
         return [
-            ReadResourceContents(
-                content=json.dumps(store.inbox(agent)), mime_type="application/json"
-            )
+            ReadResourceContents(content=json.dumps(data), mime_type="application/json")
         ]
 
     @app.subscribe_resource()

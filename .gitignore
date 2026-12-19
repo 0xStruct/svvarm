@@ -14,3 +14,4 @@ dist/
 # Generated, host-specific MCP configs
 /.codex/config.toml
 /.mcp.json
+/.agents/mcp_config.json
