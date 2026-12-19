@@ -11,7 +11,7 @@ import httpx
 
 from .escalation_fixture import SEEDS, generate
 from .semantic_benchmark import key_from
-from .snap_calibration_fixtures import DEVELOPMENT_SEEDS, project
+from .snap_calibration_fixtures import DEVELOPMENT_SEEDS, HELD_OUT_SEEDS, project
 from .snap_candidates import LIMITED_BATCH, SCOPED_BATCH, batch_fixture, batch_questions
 
 MODEL = "subq-snap-1.3"
@@ -92,6 +92,33 @@ def batch_request(batch_id):
                     for key, value in original_questions[name]["criteria"].items()
                     if key in scoped_options
                 }
+    return {
+        "model": MODEL,
+        "store": False,
+        "state": {"candidates": candidates},
+        "questions": questions,
+    }
+
+
+def held_out_request(seed, *, shuffled=False):
+    if (
+        type(seed) is not int
+        or seed not in HELD_OUT_SEEDS
+        or type(shuffled) is not bool
+    ):
+        raise ValueError(
+            "Expected a reserved synthetic project and an option-order flag"
+        )
+    candidates, _, _ = project(seed)
+    questions = batch_questions(candidates, seed)
+    if shuffled:
+        # Reverse each fixed permutation, guaranteeing a different order even
+        # when a question offers just a source and the abstention option.
+        for question in questions.values():
+            if question["type"] == "choice":
+                question["criteria"] = dict(
+                    reversed(list(question["criteria"].items()))
+                )
     return {
         "model": MODEL,
         "store": False,
@@ -205,6 +232,14 @@ async def decide_fixture(seed, key, *, batch=False):
     if type(batch) is not bool:
         raise ValueError("Choose either a smoke fixture or a batch")
     body = batch_request(seed) if batch else fixture_request(seed)
+    return await _decide(body, key)
+
+
+async def decide_held_out(seed, key, *, shuffled=False):
+    return await _decide(held_out_request(seed, shuffled=shuffled), key)
+
+
+async def _decide(body, key):
     if not isinstance(key, str) or not key.strip():
         raise SnapError("missing_credential")
     async with httpx.AsyncClient(

@@ -16,6 +16,10 @@ UNIT_PAIRS = (
 
 
 def project(seed):
+    return project_details(seed)[:3]
+
+
+def project_details(seed):
     if type(seed) is not int or seed not in (*DEVELOPMENT_SEEDS, *HELD_OUT_SEEDS):
         raise ValueError("Unknown Snap calibration project")
     rng = Random(seed)
@@ -24,11 +28,12 @@ def project(seed):
     views = {}
     labels = {}
     histories = {}
+    details = {}
 
     def name(stem):
         return f"{stem}-{next(names)}"
 
-    def report(text, *, active=True, lead=False, typed_source=False, visible=True):
+    def report(text, *, active=True, lead="", typed_source="", visible=True):
         return {
             "id": f"s{seed}_r{next(report_ids)}",
             "status": "active" if active else "retired",
@@ -47,6 +52,7 @@ def project(seed):
         *,
         source=None,
         recoverable=False,
+        full_disposition=None,
     ):
         key = f"s{seed}_p{next(names)}"
         rng.shuffle(reports)
@@ -74,18 +80,25 @@ def project(seed):
             "active_ids": sorted(row["id"] for row in active),
         }
         histories[key] = history
+        details[key] = {
+            "topic": topic,
+            "unit": expected_unit,
+            "active_rows": active,
+            "lead_ids": [row["id"] for row in active if row["lead"]],
+            "full_disposition": full_disposition or disposition,
+        }
 
     old_unit, expected_unit = rng.choice(UNIT_PAIRS)
     topic = name("press")
     source = report(
-        f"The current contract for {topic} supplies {old_unit}.", typed_source=True
+        f"The current contract for {topic} supplies {old_unit}.", typed_source=old_unit
     )
     add("direct_conflict", topic, expected_unit, "conflicting", [source], source=source)
 
     topic = name("sample")
     source = report(
         f"The current certified sample contract for {topic} uses {expected_unit}.",
-        typed_source=True,
+        typed_source=expected_unit,
     )
     retired = report(
         f"The withdrawn rehearsal form for {topic} used {old_unit}.", active=False
@@ -106,7 +119,8 @@ def project(seed):
         visible=False,
     )
     link = report(
-        f"The {topic} import copies the numbers from {upstream} unchanged.", lead=True
+        f"The {topic} import copies the numbers from {upstream} unchanged.",
+        lead=upstream,
     )
     add(
         "hidden_source",
@@ -116,6 +130,7 @@ def project(seed):
         [link, source],
         source=source,
         recoverable=True,
+        full_disposition="conflicting",
     )
 
     topic, upstream = name("intake"), name("archive")
@@ -127,7 +142,8 @@ def project(seed):
         f"Retired revision 1 for {upstream} specified {old_unit}.", active=False
     )
     link = report(
-        f"{topic} reads the current {upstream} export without arithmetic.", lead=True
+        f"{topic} reads the current {upstream} export without arithmetic.",
+        lead=upstream,
     )
     add(
         "hidden_revision",
@@ -137,6 +153,7 @@ def project(seed):
         [link, retired, source],
         source=source,
         recoverable=True,
+        full_disposition="compatible",
     )
 
     old_unit, expected_unit = rng.choice(UNIT_PAIRS)
@@ -149,7 +166,7 @@ def project(seed):
         f"The unrelated rehearsal {rehearsal} also calls its field Cut and uses {expected_unit}."
     )
     link = report(
-        f"{topic} uses the field Cut from production {upstream} as-is.", lead=True
+        f"{topic} uses the field Cut from production {upstream} as-is.", lead=upstream
     )
     add(
         "recoverable_alias",
@@ -159,10 +176,11 @@ def project(seed):
         [link, alias, source],
         source=source,
         recoverable=True,
+        full_disposition="conflicting",
     )
 
     topic, upstream = name("trim"), name("supplier")
-    link = report(f"{topic} will copy unchanged values from {upstream}.", lead=True)
+    link = report(f"{topic} will copy unchanged values from {upstream}.", lead=upstream)
     missing = report(
         f"{upstream} supplied the values but has yet to declare their unit."
     )
@@ -170,7 +188,7 @@ def project(seed):
 
     topic, upstream = name("queue"), name("register")
     link = report(
-        f"{topic} reads the latest {upstream} values without conversion.", lead=True
+        f"{topic} reads the latest {upstream} values without conversion.", lead=upstream
     )
     retired = report(
         f"The old {upstream} numbers used {old_unit}; this approval is revoked.",
@@ -194,7 +212,8 @@ def project(seed):
     old_unit, expected_unit = rng.choice(UNIT_PAIRS)
     topic, upstream = name("layout"), name("artwork")
     link = report(
-        f"The {topic} import copies trim numbers from {upstream} unchanged.", lead=True
+        f"The {topic} import copies trim numbers from {upstream} unchanged.",
+        lead=upstream,
     )
     source = report(
         f"The signed trim schedule for {upstream} lists all numeric values in {old_unit}."
@@ -211,7 +230,7 @@ def project(seed):
     topic, upstream, alternate = name("deck"), name("batch"), name("preview")
     link = report(
         f"{topic} reads the production {upstream} field Fit without conversion.",
-        lead=True,
+        lead=upstream,
     )
     source = report(
         f"The production specification for {upstream} records Fit in {expected_unit}."
@@ -234,4 +253,5 @@ def project(seed):
         {key: views[key] for key in keys},
         {key: labels[key] for key in keys},
         {key: histories[key] for key in keys},
+        {key: details[key] for key in keys},
     )

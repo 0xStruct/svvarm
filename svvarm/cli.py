@@ -33,6 +33,10 @@ def main():
         from .snap_calibration import main as calibrate_snap
 
         return calibrate_snap(sys.argv[2:])
+    if sys.argv[1:2] == ["evaluate-held-out"]:
+        from .held_out_benchmark import main as evaluate_held_out
+
+        return evaluate_held_out(sys.argv[2:])
     if sys.argv[1:2] == ["benchmark"]:
         from .benchmark import main as benchmark
 
@@ -107,6 +111,10 @@ def main():
     )
     commands.add_parser(
         "calibrate-snap", help="Freeze a Snap policy from synthetic development batches"
+    )
+    commands.add_parser(
+        "evaluate-held-out",
+        help="Compare the frozen Snap policy on reserved synthetic projects",
     )
     review = commands.add_parser(
         "review-intent", help="Check a unit contract in local memory"
