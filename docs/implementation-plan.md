@@ -27,11 +27,11 @@ The targets below are proposed acceptance criteria. Record actual measurements a
 
 **Exit check** · All 12 correct alerts still reach their recipients with complete citations. Target at least 30% lower median payload for the same evidence. An unchanged incremental read repeats no alert bodies.
 
-**Measured result** · [Seed-37 offline replay](../results/context-6000-37.json) verified 12/12 routes with identical ordered evidence. Median estimated response tokens fell from 717 to 407 (43.24%) for a complete review and from 303 to 88.5 for three unchanged polls. Incremental reads carried no unchanged alert bodies. See [usage and limitations](../README.md#measure-the-context-cost).
+**Measured result** · [Seed-37 offline replay](../results/context-6000-37.json) verified 12/12 routes with identical ordered evidence. Median estimated response tokens fell from 717 to 407 (43.24%) for a complete review and from 303 to 88.5 for three unchanged polls. Incremental reads carried no unchanged alert bodies. See [usage and limitations](coordination.md#measure-the-context-cost).
 
 ## Phase 2 — Make memory and intent durable
 
-**Model** · GPT-6.3 Astra, high. **Complete.** See [structured memory and handoffs](../README.md#record-a-decision-and-explain-a-failure).
+**Model** · GPT-6.3 Astra, high. **Complete.** See [structured memory and handoffs](coordination.md#record-a-decision-and-explain-a-failure).
 
 - [x] **2.1** Add versioned SQLite migrations. Test upgrades from a populated v0.1 database, a failed migration and a second run. Preserve event IDs, links, owners and acknowledgements.
 - [x] **2.2** Extend intents with optional objective, affected resources, assumptions, dependencies and completion checks. Keep the existing topic and body sufficient for simple plans.
