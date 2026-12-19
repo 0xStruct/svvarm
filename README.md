@@ -231,6 +231,8 @@ Seeds 37, 91 and 156 and sizes 300, 6000 and 19998 are supported. New reviews go
 
 Phase 7.4 uses four-report chains whose early evidence becomes relevant late in a synthetic project. Run `uv run svvarm semantic-benchmark --suite delayed` to compare evidence coverage offline. [Live comparison and reproduction commands](docs/delayed-evidence.md)
 
+For an active intent with a declared unit, run `uv run svvarm review-intent --db .svvarm/memory.sqlite --agent codex` to check the most recent owned plan locally. Supply `--intent` to select a specific plan. The result shows the BM25 findings, the linked source or missing evidence, and a local disposition. Use `uv run svvarm evaluate-escalation` for the separate synthetic comparison. [Local follow-up and selective Savant trial](docs/selective-escalation.md)
+
 ## Privacy and trust
 
 Svvarm does not import chat logs, inspect code or forward the project database to Savant. Only explicit MCP tool arguments enter memory. The benchmark constructs its own inputs from fixed presets and has no transcript or database input. The dashboard listens on IPv4 loopback and uses local assets. Its HTTP API has no write or inference endpoint.

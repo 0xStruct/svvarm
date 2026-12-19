@@ -17,6 +17,10 @@ def main():
         from .outcomes import main as evaluate
 
         return evaluate(sys.argv[2:])
+    if sys.argv[1:2] == ["evaluate-escalation"]:
+        from .escalation_benchmark import main as evaluate_escalation
+
+        return evaluate_escalation(sys.argv[2:])
     if sys.argv[1:2] == ["benchmark"]:
         from .benchmark import main as benchmark
 
@@ -63,6 +67,16 @@ def main():
     commands.add_parser(
         "evaluate-handoffs", help="Compare five controlled-reset workflows"
     )
+    commands.add_parser(
+        "evaluate-escalation",
+        help="Compare local follow-up and hosted review on synthetic projects",
+    )
+    review = commands.add_parser(
+        "review-intent", help="Check a unit contract in local memory"
+    )
+    review.add_argument("--db", required=True, type=Path)
+    review.add_argument("--agent", required=True)
+    review.add_argument("--intent", type=int)
     commands.add_parser("benchmark", help="Run the synthetic swarm evaluation")
     replay = commands.add_parser(
         "replay", help="Replay the seed-37 simulation in a NEW database"
@@ -74,6 +88,17 @@ def main():
         help="Deliver verified saved Savant routes instead of local rules",
     )
     args = parser.parse_args()
+    if args.command == "review-intent":
+        from .memory import Memory
+        from .review import review_intent
+
+        if not args.db.expanduser().is_file():
+            review.error("Use an existing project database")
+        try:
+            result = review_intent(Memory(args.db), args.agent, args.intent)
+        except ValueError as exc:
+            review.error(str(exc))
+        print(json.dumps(result, indent=2))
     if args.command in ("init", "config"):
         from .connect import configs, init
 

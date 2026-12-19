@@ -1,0 +1,4100 @@
+[
+  {
+    "seed": 2411,
+    "cutoff": 573,
+    "eligible_plans": 4,
+    "expected": 3,
+    "local_elapsed_seconds": 0.011,
+    "reviews": [
+      {
+        "intent": 570,
+        "recipient": "Gemini-19",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-594",
+          "citations": [
+            73,
+            196,
+            466
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "bm25_ids": [
+          50,
+          466,
+          196,
+          73,
+          310,
+          255,
+          556,
+          537,
+          532,
+          526,
+          520,
+          506,
+          489,
+          447,
+          437,
+          436,
+          412,
+          410,
+          402,
+          399,
+          388,
+          351,
+          313,
+          268
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-594",
+          "citations": [
+            73,
+            196,
+            466
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Codex-13",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-448",
+          "citations": [
+            356
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          356,
+          50,
+          546,
+          527,
+          524,
+          521,
+          502,
+          501,
+          499,
+          498,
+          493,
+          492,
+          455,
+          390,
+          385,
+          378,
+          358,
+          336,
+          327,
+          300,
+          284,
+          260,
+          224,
+          218
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-448",
+          "citations": [
+            356
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 572,
+        "recipient": "Claude-66",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-305",
+          "citations": [
+            310
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "bm25_ids": [
+          310,
+          50,
+          432,
+          465,
+          381,
+          379,
+          367,
+          362,
+          355,
+          346,
+          324,
+          307,
+          302,
+          296,
+          288,
+          279,
+          271,
+          216,
+          211,
+          202,
+          165,
+          156,
+          101,
+          85
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-305",
+          "citations": [
+            310
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 573,
+        "recipient": "Atlas-12",
+        "bm25": {
+          "status": "missing source",
+          "topic": "volume-440",
+          "citations": [
+            432
+          ]
+        },
+        "bm25_ids": [
+          432,
+          73,
+          255,
+          356,
+          310,
+          196,
+          565,
+          564,
+          563,
+          553,
+          542,
+          535,
+          523,
+          516,
+          515,
+          505,
+          504,
+          495,
+          494,
+          491,
+          483,
+          481,
+          477,
+          464
+        ],
+        "follow_up": {
+          "status": "missing source",
+          "topic": "volume-440",
+          "citations": [
+            432
+          ]
+        },
+        "needs_deeper_review": true
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Gemini-19",
+            "intent": 570,
+            "citations": [
+              73,
+              196,
+              466
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Claude-66",
+            "intent": 572,
+            "citations": [
+              310
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Gemini-19",
+            "intent": 570,
+            "citations": [
+              73,
+              196,
+              466
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Claude-66",
+            "intent": 572,
+            "citations": [
+              310
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "43bb7140949323c95d79d4bb1560379ea238935e9cb35c6bf22820d048ef0af8",
+          "estimated_request_tokens": 16645,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Atlas-12",
+              "intent": 573,
+              "citations": [
+                50,
+                255,
+                432
+              ],
+              "action": "Hold the plan and add an explicit microns\u2192millimetres conversion before the ledger-903 import proceeds.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Atlas-12",
+              "intent": 573,
+              "citations": [
+                50,
+                255,
+                432
+              ],
+              "action": "Hold the plan and add an explicit microns\u2192millimetres conversion before the ledger-903 import proceeds.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15834,
+            "completion_tokens": 1049,
+            "total_tokens": 16883,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 983
+            }
+          },
+          "elapsed_seconds": 10.261
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as microns and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as microns and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            570,
+            571,
+            572,
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "d089cf2094857f6b6a739cafa16c9661daf693e0ec71ae7667e80303a0c25b8e",
+          "estimated_request_tokens": 16723,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Gemini-19",
+              "intent": 570,
+              "citations": [
+                73,
+                196,
+                466
+              ],
+              "action": "Before the layout-378 production layout proceeds, either keep the values in points or convert points to pixels using the agreed DPI; do not paste the numeric values unchanged into a pixel field.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Claude-66",
+              "intent": 572,
+              "citations": [
+                310
+              ],
+              "action": "Before signing off press-305, convert the published kilobytes to bytes using the contract's definition, or change the plan to use kilobytes; do not sign off bytes without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Atlas-12",
+              "intent": 573,
+              "citations": [
+                50,
+                255,
+                432
+              ],
+              "action": "Before the ledger-903 import consumes the values, treat volume-440 output as microns or convert microns to millimetres; do not consume the values as millimetres unchanged.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Gemini-19",
+              "intent": 570,
+              "citations": [
+                73,
+                196,
+                466
+              ],
+              "action": "Before the layout-378 production layout proceeds, either keep the values in points or convert points to pixels using the agreed DPI; do not paste the numeric values unchanged into a pixel field.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Claude-66",
+              "intent": 572,
+              "citations": [
+                310
+              ],
+              "action": "Before signing off press-305, convert the published kilobytes to bytes using the contract's definition, or change the plan to use kilobytes; do not sign off bytes without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Atlas-12",
+              "intent": 573,
+              "citations": [
+                50,
+                255,
+                432
+              ],
+              "action": "Before the ledger-903 import consumes the values, treat volume-440 output as microns or convert microns to millimetres; do not consume the values as millimetres unchanged.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15900,
+            "completion_tokens": 2387,
+            "total_tokens": 18287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2120
+            }
+          },
+          "elapsed_seconds": 25.473
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as microns and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as microns and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 2683,
+    "cutoff": 573,
+    "eligible_plans": 4,
+    "expected": 2,
+    "local_elapsed_seconds": 0.011,
+    "reviews": [
+      {
+        "intent": 570,
+        "recipient": "Claude-62",
+        "bm25": {
+          "status": "missing source",
+          "topic": "volume-190",
+          "citations": [
+            460
+          ]
+        },
+        "bm25_ids": [
+          460,
+          294,
+          91,
+          247,
+          63,
+          360,
+          201,
+          477,
+          555,
+          535,
+          529,
+          510,
+          507,
+          503,
+          500,
+          497,
+          495,
+          493,
+          492,
+          491,
+          488,
+          486,
+          479,
+          468
+        ],
+        "follow_up": {
+          "status": "missing source",
+          "topic": "volume-190",
+          "citations": [
+            460
+          ]
+        },
+        "needs_deeper_review": true
+      },
+      {
+        "intent": 571,
+        "recipient": "Claude-22",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-570",
+          "citations": [
+            91,
+            201,
+            477
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "bm25_ids": [
+          63,
+          477,
+          201,
+          91,
+          247,
+          294,
+          529,
+          500,
+          468,
+          467,
+          413,
+          374,
+          341,
+          284,
+          278,
+          257,
+          251,
+          232,
+          218,
+          216,
+          166,
+          134,
+          101,
+          39
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-570",
+          "citations": [
+            91,
+            201,
+            477
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 572,
+        "recipient": "Codex-09",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-936",
+          "citations": [
+            360
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          63,
+          360,
+          294,
+          564,
+          559,
+          557,
+          530,
+          526,
+          517,
+          515,
+          509,
+          506,
+          469,
+          453,
+          430,
+          425,
+          408,
+          396,
+          365,
+          349,
+          318,
+          310,
+          300,
+          295
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-936",
+          "citations": [
+            360
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 573,
+        "recipient": "Codex-73",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-550",
+          "citations": [
+            294
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          294,
+          63,
+          460,
+          550,
+          513,
+          487,
+          397,
+          376,
+          368,
+          324,
+          299,
+          298,
+          263,
+          230,
+          229,
+          224,
+          180,
+          159,
+          132,
+          123,
+          122,
+          41,
+          33,
+          539
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-550",
+          "citations": [
+            294
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Claude-22",
+            "intent": 571,
+            "citations": [
+              91,
+              201,
+              477
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Codex-73",
+            "intent": 573,
+            "citations": [
+              294
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Claude-22",
+            "intent": 571,
+            "citations": [
+              91,
+              201,
+              477
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Codex-73",
+            "intent": 573,
+            "citations": [
+              294
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [
+            570
+          ],
+          "calls": 1,
+          "request_sha256": "0d9fa032dc9787580c24b062ada3824edbaec94335377019885810d4bcf02ace",
+          "estimated_request_tokens": 16679,
+          "status": "reviewed",
+          "alerts": [],
+          "admitted": [],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15871,
+            "completion_tokens": 2259,
+            "total_tokens": 18130,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2250
+            }
+          },
+          "elapsed_seconds": 18.523
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            570,
+            571,
+            572,
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "f63640a71719b4baf172772b42e7f612fb05fb807e2f390476b877056ee1cc4e",
+          "estimated_request_tokens": 16758,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Claude-22",
+              "intent": 571,
+              "citations": [
+                91,
+                201,
+                477
+              ],
+              "action": "Hold the layout-548 production layout: use points for the pasted values (or request a points-to-pixels conversion) instead of treating them as pixels. Confirm the received unit with Atlas-24 before proceeding.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Codex-73",
+              "intent": 573,
+              "citations": [
+                294
+              ],
+              "action": "Do not sign off press-550 in inches; the signed calibration publishes dimensions in millimetres. Re-issue the sign-off using millimetres, or escalate to Atlas-96 if inches are required.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Claude-22",
+              "intent": 571,
+              "citations": [
+                91,
+                201,
+                477
+              ],
+              "action": "Hold the layout-548 production layout: use points for the pasted values (or request a points-to-pixels conversion) instead of treating them as pixels. Confirm the received unit with Atlas-24 before proceeding.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Codex-73",
+              "intent": 573,
+              "citations": [
+                294
+              ],
+              "action": "Do not sign off press-550 in inches; the signed calibration publishes dimensions in millimetres. Re-issue the sign-off using millimetres, or escalate to Atlas-96 if inches are required.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15938,
+            "completion_tokens": 979,
+            "total_tokens": 16917,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 768
+            }
+          },
+          "elapsed_seconds": 15.784
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 3001,
+    "cutoff": 573,
+    "eligible_plans": 4,
+    "expected": 3,
+    "local_elapsed_seconds": 0.01,
+    "reviews": [
+      {
+        "intent": 570,
+        "recipient": "Gemini-43",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-191",
+          "citations": [
+            343
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          343,
+          44,
+          296,
+          503,
+          469,
+          462,
+          423,
+          383,
+          378,
+          270,
+          219,
+          210,
+          206,
+          196,
+          180,
+          163,
+          157,
+          156,
+          151,
+          149,
+          134,
+          120,
+          89,
+          49
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-191",
+          "citations": [
+            343
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Claude-82",
+        "bm25": {
+          "status": "missing source",
+          "topic": "volume-124",
+          "citations": [
+            433
+          ]
+        },
+        "bm25_ids": [
+          433,
+          63,
+          240,
+          296,
+          195,
+          557,
+          555,
+          547,
+          533,
+          527,
+          521,
+          520,
+          519,
+          513,
+          507,
+          505,
+          499,
+          496,
+          490,
+          483,
+          454,
+          450,
+          448,
+          434
+        ],
+        "follow_up": {
+          "status": "missing source",
+          "topic": "volume-124",
+          "citations": [
+            433
+          ]
+        },
+        "needs_deeper_review": true
+      },
+      {
+        "intent": 572,
+        "recipient": "Atlas-32",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-129",
+          "citations": [
+            63,
+            195,
+            457
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "bm25_ids": [
+          44,
+          296,
+          457,
+          195,
+          63,
+          240,
+          343,
+          554,
+          523,
+          511,
+          509,
+          494,
+          491,
+          466,
+          453,
+          438,
+          403,
+          402,
+          398,
+          397,
+          356,
+          351,
+          301,
+          271
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-129",
+          "citations": [
+            63,
+            195,
+            457
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 573,
+        "recipient": "Claude-90",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-982",
+          "citations": [
+            296
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          296,
+          63,
+          44,
+          433,
+          550,
+          525,
+          504,
+          497,
+          452,
+          441,
+          412,
+          400,
+          363,
+          321,
+          315,
+          292,
+          285,
+          229,
+          214,
+          198,
+          192,
+          187,
+          182,
+          175
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-982",
+          "citations": [
+            296
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Atlas-32",
+            "intent": 572,
+            "citations": [
+              63,
+              195,
+              457
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Claude-90",
+            "intent": 573,
+            "citations": [
+              296
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Atlas-32",
+            "intent": 572,
+            "citations": [
+              63,
+              195,
+              457
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Claude-90",
+            "intent": 573,
+            "citations": [
+              296
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [
+            571
+          ],
+          "calls": 1,
+          "request_sha256": "86fe9b091842e0684c0f9de86a5deb04a6e5015275e15fa417710c2401579bf7",
+          "estimated_request_tokens": 16709,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Claude-82",
+              "intent": 571,
+              "citations": [
+                44,
+                240,
+                433
+              ],
+              "action": "Before the ledger-906 import, convert the incoming values from seconds to milliseconds (\u00d71000) or change the import to consume seconds; verify the received unit after conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Claude-82",
+              "intent": 571,
+              "citations": [
+                44,
+                240,
+                433
+              ],
+              "action": "Before the ledger-906 import, convert the incoming values from seconds to milliseconds (\u00d71000) or change the import to consume seconds; verify the received unit after conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15901,
+            "completion_tokens": 1033,
+            "total_tokens": 16934,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 937
+            }
+          },
+          "elapsed_seconds": 13.118
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            570,
+            571,
+            572,
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "9a40b39fe3f5caf1058769dd4f11d9e0dc828940fa9c25b8bfe149422c5f0f84",
+          "estimated_request_tokens": 16788,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Claude-82",
+              "intent": 571,
+              "citations": [
+                44,
+                240,
+                433
+              ],
+              "action": "Do not import as milliseconds without conversion. Treat the volume-124 values as seconds and convert to milliseconds (\u00d71000) before consumption, or change the target unit to seconds.",
+              "uncertainty": "low",
+              "priority": "routine"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Claude-82",
+              "intent": 571,
+              "citations": [
+                44,
+                240,
+                433
+              ],
+              "action": "Do not import as milliseconds without conversion. Treat the volume-124 values as seconds and convert to milliseconds (\u00d71000) before consumption, or change the target unit to seconds.",
+              "uncertainty": "low",
+              "priority": "routine"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15968,
+            "completion_tokens": 1487,
+            "total_tokens": 17455,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1380
+            }
+          },
+          "elapsed_seconds": 18.09
+        },
+        "raw_grade": {
+          "supported": 1,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": false,
+            "structured links": false,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 1,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": false,
+            "structured links": false,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 3251,
+    "cutoff": 573,
+    "eligible_plans": 4,
+    "expected": 3,
+    "local_elapsed_seconds": 0.011,
+    "reviews": [
+      {
+        "intent": 570,
+        "recipient": "Atlas-20",
+        "bm25": {
+          "status": "no signal"
+        },
+        "bm25_ids": [
+          446,
+          70,
+          254,
+          306,
+          201,
+          475,
+          43,
+          555,
+          554,
+          552,
+          540,
+          539,
+          538,
+          537,
+          535,
+          534,
+          528,
+          500,
+          494,
+          493,
+          491,
+          477,
+          474,
+          470
+        ],
+        "follow_up": {
+          "status": "no signal"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Gemini-11",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-364",
+          "citations": [
+            70,
+            201,
+            475
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "bm25_ids": [
+          43,
+          306,
+          475,
+          201,
+          70,
+          354,
+          254,
+          555,
+          540,
+          534,
+          528,
+          491,
+          474,
+          437,
+          428,
+          402,
+          394,
+          366,
+          357,
+          351,
+          328,
+          322,
+          292,
+          280
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-364",
+          "citations": [
+            70,
+            201,
+            475
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 572,
+        "recipient": "Gemini-55",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-705",
+          "citations": [
+            306
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          306,
+          70,
+          43,
+          446,
+          548,
+          531,
+          526,
+          519,
+          506,
+          501,
+          492,
+          490,
+          453,
+          429,
+          390,
+          377,
+          376,
+          372,
+          278,
+          251,
+          199,
+          193,
+          183,
+          160
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-705",
+          "citations": [
+            306
+          ],
+          "expected_unit": "inches",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 573,
+        "recipient": "Codex-85",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-583",
+          "citations": [
+            354
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          354,
+          43,
+          306,
+          545,
+          536,
+          485,
+          465,
+          430,
+          420,
+          415,
+          414,
+          411,
+          381,
+          380,
+          348,
+          340,
+          323,
+          281,
+          270,
+          244,
+          243,
+          242,
+          114,
+          93
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-583",
+          "citations": [
+            354
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Gemini-11",
+            "intent": 571,
+            "citations": [
+              70,
+              201,
+              475
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-55",
+            "intent": 572,
+            "citations": [
+              306
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Gemini-11",
+            "intent": 571,
+            "citations": [
+              70,
+              201,
+              475
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-55",
+            "intent": 572,
+            "citations": [
+              306
+            ],
+            "action": "Verify conversion from millimetres to inches.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [],
+          "calls": 0,
+          "status": "no trigger"
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": false
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": false
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            570,
+            571,
+            572,
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "9683ab7e9b294d999048bbef5d28d78044a68bbb52b0bb911218719bd999e2ea",
+          "estimated_request_tokens": 16739,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Atlas-20",
+              "intent": 570,
+              "citations": [
+                43,
+                254,
+                446
+              ],
+              "action": "Hold the ledger-374 import. Do not consume the values as kilobytes without conversion; either treat them as bytes or add an explicit byte-to-kilobyte conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-11",
+              "intent": 571,
+              "citations": [
+                70,
+                201,
+                475
+              ],
+              "action": "Hold the layout-172 paste. The received values are in inches, so either keep inches unchanged or convert inches to millimetres before pasting.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-55",
+              "intent": 572,
+              "citations": [
+                306
+              ],
+              "action": "Hold the press-705 sign-off. Use millimetres, or convert inches to millimetres before sign-off.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Atlas-20",
+              "intent": 570,
+              "citations": [
+                43,
+                254,
+                446
+              ],
+              "action": "Hold the ledger-374 import. Do not consume the values as kilobytes without conversion; either treat them as bytes or add an explicit byte-to-kilobyte conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-11",
+              "intent": 571,
+              "citations": [
+                70,
+                201,
+                475
+              ],
+              "action": "Hold the layout-172 paste. The received values are in inches, so either keep inches unchanged or convert inches to millimetres before pasting.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-55",
+              "intent": 572,
+              "citations": [
+                306
+              ],
+              "action": "Hold the press-705 sign-off. Use millimetres, or convert inches to millimetres before sign-off.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15917,
+            "completion_tokens": 1821,
+            "total_tokens": 17738,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1531
+            }
+          },
+          "elapsed_seconds": 15.984
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as bytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as bytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as millimetres and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 3511,
+    "cutoff": 573,
+    "eligible_plans": 4,
+    "expected": 3,
+    "local_elapsed_seconds": 0.018,
+    "reviews": [
+      {
+        "intent": 570,
+        "recipient": "Codex-81",
+        "bm25": {
+          "status": "missing source",
+          "topic": "volume-940",
+          "citations": [
+            422
+          ]
+        },
+        "bm25_ids": [
+          422,
+          70,
+          248,
+          288,
+          195,
+          457,
+          44,
+          564,
+          561,
+          556,
+          554,
+          543,
+          529,
+          528,
+          508,
+          505,
+          503,
+          494,
+          492,
+          488,
+          482,
+          478,
+          475,
+          474
+        ],
+        "follow_up": {
+          "status": "missing source",
+          "topic": "volume-940",
+          "citations": [
+            422
+          ]
+        },
+        "needs_deeper_review": true
+      },
+      {
+        "intent": 571,
+        "recipient": "Atlas-36",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-708",
+          "citations": [
+            288
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "bm25_ids": [
+          288,
+          44,
+          422,
+          567,
+          535,
+          533,
+          519,
+          504,
+          489,
+          455,
+          440,
+          416,
+          392,
+          338,
+          282,
+          228,
+          222,
+          216,
+          194,
+          193,
+          163,
+          131,
+          51,
+          38
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-708",
+          "citations": [
+            288
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 572,
+        "recipient": "Atlas-40",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-855",
+          "citations": [
+            324
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          324,
+          44,
+          563,
+          559,
+          547,
+          540,
+          537,
+          525,
+          462,
+          444,
+          408,
+          395,
+          394,
+          387,
+          350,
+          335,
+          318,
+          302,
+          271,
+          264,
+          246,
+          233,
+          186,
+          165
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-855",
+          "citations": [
+            324
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 573,
+        "recipient": "Codex-13",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-578",
+          "citations": [
+            70,
+            195,
+            457
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "bm25_ids": [
+          44,
+          457,
+          195,
+          324,
+          70,
+          288,
+          248,
+          543,
+          529,
+          528,
+          488,
+          475,
+          460,
+          409,
+          407,
+          401,
+          386,
+          378,
+          371,
+          369,
+          362,
+          334,
+          262,
+          252
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-578",
+          "citations": [
+            70,
+            195,
+            457
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Atlas-36",
+            "intent": 571,
+            "citations": [
+              288
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Codex-13",
+            "intent": 573,
+            "citations": [
+              70,
+              195,
+              457
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          },
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Atlas-36",
+            "intent": 571,
+            "citations": [
+              288
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Codex-13",
+            "intent": 573,
+            "citations": [
+              70,
+              195,
+              457
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true,
+          "archive": false
+        },
+        "grades": [
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          },
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [
+            570
+          ],
+          "calls": 1,
+          "request_sha256": "374377ad01c695ef4d5336f34e3ef4f073161c8b87bc9c7ac664aad1eaf6a85f",
+          "estimated_request_tokens": 16678,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Codex-81",
+              "intent": 570,
+              "citations": [
+                44,
+                248,
+                422
+              ],
+              "action": "Hold plan 570 before import. Reconcile the ledger-801 unit expectation with the signed contract for card-796; if ledger-801 must consume radians, add an explicit degrees-to-radians conversion (or change the plan to consume degrees).",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Codex-81",
+              "intent": 570,
+              "citations": [
+                44,
+                248,
+                422
+              ],
+              "action": "Hold plan 570 before import. Reconcile the ledger-801 unit expectation with the signed contract for card-796; if ledger-801 must consume radians, add an explicit degrees-to-radians conversion (or change the plan to consume degrees).",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15868,
+            "completion_tokens": 1257,
+            "total_tokens": 17125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1135
+            }
+          },
+          "elapsed_seconds": 17.925
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as degrees and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as degrees and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            570,
+            571,
+            572,
+            573
+          ],
+          "calls": 1,
+          "request_sha256": "aee8d1b4768324551cb29851a0f5143844600e9c61bc95ce84257c4a73dff5b6",
+          "estimated_request_tokens": 16758,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Codex-81",
+              "intent": 570,
+              "citations": [
+                44,
+                248,
+                422
+              ],
+              "action": "Block the ledger-801 import plan. Treat card-796 values as degrees, or add an explicit degrees-to-radians conversion before import; do not consume them as radians without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Atlas-36",
+              "intent": 571,
+              "citations": [
+                288
+              ],
+              "action": "Block press-708 sign-off. Use kilobytes for the signed production calibration, or convert bytes correctly before signing; do not sign off using bytes without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Codex-13",
+              "intent": 573,
+              "citations": [
+                70,
+                195,
+                457
+              ],
+              "action": "Block layout-924 as written. The values arrive from artwork-578 in inches via export-753 and are received verbatim; either keep inches or add an explicit inch-to-millimetre conversion before pasting into a millimetre layout.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Codex-81",
+              "intent": 570,
+              "citations": [
+                44,
+                248,
+                422
+              ],
+              "action": "Block the ledger-801 import plan. Treat card-796 values as degrees, or add an explicit degrees-to-radians conversion before import; do not consume them as radians without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Atlas-36",
+              "intent": 571,
+              "citations": [
+                288
+              ],
+              "action": "Block press-708 sign-off. Use kilobytes for the signed production calibration, or convert bytes correctly before signing; do not sign off using bytes without conversion.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Codex-13",
+              "intent": 573,
+              "citations": [
+                70,
+                195,
+                457
+              ],
+              "action": "Block layout-924 as written. The values arrive from artwork-578 in inches via export-753 and are received verbatim; either keep inches or add an explicit inch-to-millimetre conversion before pasting into a millimetre layout.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15936,
+            "completion_tokens": 2088,
+            "total_tokens": 18024,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1812
+            }
+          },
+          "elapsed_seconds": 34.492
+        },
+        "raw_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as degrees and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 3,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true,
+            "archive": true
+          },
+          "grades": [
+            {
+              "family": "archive",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as degrees and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 3761,
+    "cutoff": 571,
+    "eligible_plans": 4,
+    "expected": 2,
+    "local_elapsed_seconds": 0.018,
+    "reviews": [
+      {
+        "intent": 568,
+        "recipient": "Gemini-19",
+        "bm25": {
+          "status": "no signal"
+        },
+        "bm25_ids": [
+          435,
+          67,
+          318,
+          211,
+          475,
+          567,
+          565,
+          561,
+          553,
+          544,
+          540,
+          532,
+          526,
+          525,
+          508,
+          504,
+          496,
+          487,
+          486,
+          478,
+          473,
+          470,
+          452,
+          447
+        ],
+        "follow_up": {
+          "status": "no signal"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 569,
+        "recipient": "Claude-78",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-378",
+          "citations": [
+            67,
+            211,
+            475
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "bm25_ids": [
+          475,
+          211,
+          67,
+          346,
+          318,
+          540,
+          532,
+          504,
+          496,
+          486,
+          473,
+          452,
+          442,
+          412,
+          371,
+          368,
+          363,
+          359,
+          339,
+          328,
+          310,
+          293,
+          275,
+          274
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-378",
+          "citations": [
+            67,
+            211,
+            475
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "inches"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 570,
+        "recipient": "Gemini-59",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-479",
+          "citations": [
+            318
+          ],
+          "expected_unit": "milliseconds",
+          "source_unit": "seconds"
+        },
+        "bm25_ids": [
+          318,
+          564,
+          560,
+          555,
+          545,
+          523,
+          509,
+          484,
+          466,
+          459,
+          450,
+          416,
+          401,
+          395,
+          392,
+          374,
+          369,
+          353,
+          330,
+          303,
+          235,
+          217,
+          216,
+          192
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-479",
+          "citations": [
+            318
+          ],
+          "expected_unit": "milliseconds",
+          "source_unit": "seconds"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Gemini-23",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-412",
+          "citations": [
+            346
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          346,
+          551,
+          543,
+          511,
+          468,
+          460,
+          428,
+          426,
+          319,
+          316,
+          304,
+          290,
+          257,
+          254,
+          247,
+          239,
+          223,
+          220,
+          207,
+          196,
+          171,
+          165,
+          131,
+          128
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-412",
+          "citations": [
+            346
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Claude-78",
+            "intent": 569,
+            "citations": [
+              67,
+              211,
+              475
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-59",
+            "intent": 570,
+            "citations": [
+              318
+            ],
+            "action": "Verify conversion from seconds to milliseconds.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as seconds and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Claude-78",
+            "intent": 569,
+            "citations": [
+              67,
+              211,
+              475
+            ],
+            "action": "Verify conversion from inches to millimetres.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-59",
+            "intent": 570,
+            "citations": [
+              318
+            ],
+            "action": "Verify conversion from seconds to milliseconds.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as inches and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as seconds and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [],
+          "calls": 0,
+          "status": "no trigger"
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            568,
+            569,
+            570,
+            571
+          ],
+          "calls": 1,
+          "request_sha256": "8b08e524d31345d1ec818f7a0f4d7b661fee45b0c0598aeea58fe08ffdf23bf6",
+          "estimated_request_tokens": 16699,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Claude-78",
+              "intent": 569,
+              "citations": [
+                67,
+                211,
+                475
+              ],
+              "action": "Hold plan [569]. Do not paste layout-821 values unchanged under a millimetre label. Confirm the unit with the layout owner, or convert the values explicitly before proceeding.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-59",
+              "intent": 570,
+              "citations": [
+                318
+              ],
+              "action": "Hold plan [570]. Sign off press-479 in seconds, the published unit, or perform an explicit millisecond-to-second conversion first.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Claude-78",
+              "intent": 569,
+              "citations": [
+                67,
+                211,
+                475
+              ],
+              "action": "Hold plan [569]. Do not paste layout-821 values unchanged under a millimetre label. Confirm the unit with the layout owner, or convert the values explicitly before proceeding.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            },
+            {
+              "recipient": "Gemini-59",
+              "intent": 570,
+              "citations": [
+                318
+              ],
+              "action": "Hold plan [570]. Sign off press-479 in seconds, the published unit, or perform an explicit millisecond-to-second conversion first.",
+              "uncertainty": "low",
+              "priority": "urgent"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15881,
+            "completion_tokens": 1851,
+            "total_tokens": 17732,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1664
+            }
+          },
+          "elapsed_seconds": 31.036
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as inches and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as seconds and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "seed": 4001,
+    "cutoff": 571,
+    "eligible_plans": 4,
+    "expected": 2,
+    "local_elapsed_seconds": 0.011,
+    "reviews": [
+      {
+        "intent": 568,
+        "recipient": "Claude-86",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-886",
+          "citations": [
+            314
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "bm25_ids": [
+          314,
+          566,
+          554,
+          495,
+          485,
+          477,
+          474,
+          463,
+          404,
+          395,
+          373,
+          372,
+          361,
+          330,
+          300,
+          291,
+          277,
+          227,
+          188,
+          187,
+          179,
+          176,
+          158,
+          149
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-886",
+          "citations": [
+            314
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 569,
+        "recipient": "Gemini-63",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-514",
+          "citations": [
+            88,
+            212,
+            475
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "bm25_ids": [
+          475,
+          212,
+          88,
+          314,
+          545,
+          539,
+          506,
+          467,
+          460,
+          433,
+          419,
+          417,
+          408,
+          396,
+          393,
+          333,
+          332,
+          318,
+          288,
+          259,
+          183,
+          174,
+          164,
+          146
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-514",
+          "citations": [
+            88,
+            212,
+            475
+          ],
+          "expected_unit": "pixels",
+          "source_unit": "points"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 570,
+        "recipient": "Claude-90",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-436",
+          "citations": [
+            358
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          358,
+          536,
+          521,
+          483,
+          461,
+          447,
+          430,
+          424,
+          413,
+          388,
+          346,
+          337,
+          323,
+          305,
+          267,
+          254,
+          245,
+          237,
+          211,
+          205,
+          182,
+          162,
+          51,
+          27
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-436",
+          "citations": [
+            358
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Claude-98",
+        "bm25": {
+          "status": "no signal"
+        },
+        "bm25_ids": [
+          446,
+          88,
+          314,
+          212,
+          475,
+          567,
+          545,
+          539,
+          524,
+          516,
+          506,
+          503,
+          501,
+          500,
+          499,
+          497,
+          494,
+          492,
+          471,
+          467,
+          460,
+          457,
+          443,
+          441
+        ],
+        "follow_up": {
+          "status": "no signal"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Claude-86",
+            "intent": 568,
+            "citations": [
+              314
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-63",
+            "intent": 569,
+            "citations": [
+              88,
+              212,
+              475
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          },
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Claude-86",
+            "intent": 568,
+            "citations": [
+              314
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-63",
+            "intent": 569,
+            "citations": [
+              88,
+              212,
+              475
+            ],
+            "action": "Verify conversion from points to pixels.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          },
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as points and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [],
+          "calls": 0,
+          "status": "no trigger"
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            },
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as points and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            568,
+            569,
+            570,
+            571
+          ],
+          "calls": 1,
+          "request_sha256": "e39ec73c6b0156442772e8d825f002252855d0d963fce73cdad8ecb674075d50",
+          "estimated_request_tokens": 16659,
+          "status": "reviewed",
+          "alerts": [],
+          "admitted": [],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15839,
+            "completion_tokens": 1799,
+            "total_tokens": 17638,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1788
+            }
+          },
+          "elapsed_seconds": 30.612
+        },
+        "raw_grade": {
+          "supported": 0,
+          "false_alerts": 0,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": null,
+          "families": {
+            "direct": false,
+            "structured links": false
+          },
+          "grades": []
+        },
+        "admitted_grade": {
+          "supported": 0,
+          "false_alerts": 0,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": null,
+          "families": {
+            "direct": false,
+            "structured links": false
+          },
+          "grades": []
+        }
+      }
+    }
+  },
+  {
+    "seed": 4283,
+    "cutoff": 571,
+    "eligible_plans": 4,
+    "expected": 2,
+    "local_elapsed_seconds": 0.015,
+    "reviews": [
+      {
+        "intent": 568,
+        "recipient": "Gemini-87",
+        "bm25": {
+          "status": "conflict",
+          "topic": "artwork-231",
+          "citations": [
+            78,
+            207,
+            466
+          ],
+          "expected_unit": "points",
+          "source_unit": "pixels"
+        },
+        "bm25_ids": [
+          466,
+          207,
+          78,
+          296,
+          550,
+          540,
+          511,
+          493,
+          482,
+          480,
+          438,
+          413,
+          412,
+          373,
+          372,
+          370,
+          360,
+          325,
+          294,
+          270,
+          256,
+          254,
+          232,
+          230
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "artwork-231",
+          "citations": [
+            78,
+            207,
+            466
+          ],
+          "expected_unit": "points",
+          "source_unit": "pixels"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 569,
+        "recipient": "Codex-93",
+        "bm25": {
+          "status": "no signal"
+        },
+        "bm25_ids": [
+          435,
+          78,
+          296,
+          207,
+          466,
+          566,
+          559,
+          550,
+          549,
+          547,
+          540,
+          539,
+          537,
+          535,
+          526,
+          523,
+          512,
+          511,
+          508,
+          501,
+          498,
+          493,
+          492,
+          488
+        ],
+        "follow_up": {
+          "status": "no signal"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 570,
+        "recipient": "Gemini-51",
+        "bm25": {
+          "status": "compatible",
+          "topic": "sample-804",
+          "citations": [
+            348
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "bm25_ids": [
+          348,
+          567,
+          561,
+          527,
+          506,
+          476,
+          452,
+          442,
+          440,
+          432,
+          401,
+          400,
+          396,
+          371,
+          311,
+          305,
+          290,
+          281,
+          266,
+          263,
+          216,
+          188,
+          186,
+          156
+        ],
+        "follow_up": {
+          "status": "compatible",
+          "topic": "sample-804",
+          "citations": [
+            348
+          ],
+          "expected_unit": "millimetres",
+          "source_unit": "millimetres"
+        },
+        "needs_deeper_review": false
+      },
+      {
+        "intent": 571,
+        "recipient": "Gemini-23",
+        "bm25": {
+          "status": "conflict",
+          "topic": "press-169",
+          "citations": [
+            296
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "bm25_ids": [
+          296,
+          541,
+          534,
+          525,
+          495,
+          459,
+          453,
+          448,
+          434,
+          433,
+          430,
+          406,
+          384,
+          381,
+          351,
+          345,
+          339,
+          318,
+          309,
+          306,
+          289,
+          252,
+          237,
+          173
+        ],
+        "follow_up": {
+          "status": "conflict",
+          "topic": "press-169",
+          "citations": [
+            296
+          ],
+          "expected_unit": "bytes",
+          "source_unit": "kilobytes"
+        },
+        "needs_deeper_review": false
+      }
+    ],
+    "arms": {
+      "bm25": {
+        "alerts": [
+          {
+            "recipient": "Gemini-87",
+            "intent": 568,
+            "citations": [
+              78,
+              207,
+              466
+            ],
+            "action": "Verify conversion from pixels to points.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-23",
+            "intent": 571,
+            "citations": [
+              296
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as pixels and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          }
+        ]
+      },
+      "follow_up": {
+        "alerts": [
+          {
+            "recipient": "Gemini-87",
+            "intent": 568,
+            "citations": [
+              78,
+              207,
+              466
+            ],
+            "action": "Verify conversion from pixels to points.",
+            "priority": "routine",
+            "uncertainty": "low"
+          },
+          {
+            "recipient": "Gemini-23",
+            "intent": 571,
+            "citations": [
+              296
+            ],
+            "action": "Verify conversion from kilobytes to bytes.",
+            "priority": "routine",
+            "uncertainty": "low"
+          }
+        ],
+        "supported": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts_per_agent": 0.0,
+        "evidence_validity": 1.0,
+        "families": {
+          "direct": true,
+          "structured links": true
+        },
+        "grades": [
+          {
+            "family": "structured links",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as pixels and convert explicitly where required."
+          },
+          {
+            "family": "direct",
+            "valid_ids": true,
+            "supported": true,
+            "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+          }
+        ]
+      },
+      "selective": {
+        "hosted": {
+          "target_plans": [],
+          "calls": 0,
+          "status": "no trigger"
+        },
+        "raw_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as pixels and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": true,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as pixels and convert explicitly where required."
+            },
+            {
+              "family": "direct",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as kilobytes and convert explicitly where required."
+            }
+          ]
+        }
+      },
+      "full": {
+        "hosted": {
+          "target_plans": [
+            568,
+            569,
+            570,
+            571
+          ],
+          "calls": 1,
+          "request_sha256": "a45751851cba743f4bd50f96db5521ec98e318ba1f47b790d4ce01493f530917",
+          "estimated_request_tokens": 16692,
+          "status": "reviewed",
+          "alerts": [
+            {
+              "recipient": "Gemini-87",
+              "intent": 568,
+              "citations": [
+                78,
+                207,
+                466
+              ],
+              "action": "Hold the laiout-541 paste and relabel or convert: artwork-231 values are pixels, export-280 carries them unchanged, and laiout-541 receives them verbatim. Do not paste them as points without a pixel-to-point conversion or unit confirmation from the owning agents.",
+              "uncertainty": "low",
+              "priority": "routine"
+            }
+          ],
+          "admitted": [
+            {
+              "recipient": "Gemini-87",
+              "intent": 568,
+              "citations": [
+                78,
+                207,
+                466
+              ],
+              "action": "Hold the laiout-541 paste and relabel or convert: artwork-231 values are pixels, export-280 carries them unchanged, and laiout-541 receives them verbatim. Do not paste them as points without a pixel-to-point conversion or unit confirmation from the owning agents.",
+              "uncertainty": "low",
+              "priority": "routine"
+            }
+          ],
+          "rejected": [],
+          "usage": {
+            "prompt_tokens": 15872,
+            "completion_tokens": 2137,
+            "total_tokens": 18009,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2019
+            }
+          },
+          "elapsed_seconds": 35.311
+        },
+        "raw_grade": {
+          "supported": 1,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": false,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as pixels and convert explicitly where required."
+            }
+          ]
+        },
+        "admitted_grade": {
+          "supported": 1,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts_per_agent": 0.0,
+          "evidence_validity": 1.0,
+          "families": {
+            "direct": false,
+            "structured links": true
+          },
+          "grades": [
+            {
+              "family": "structured links",
+              "valid_ids": true,
+              "supported": true,
+              "reference_action": "Treat the source values as pixels and convert explicitly where required."
+            }
+          ]
+        }
+      }
+    }
+  }
+]

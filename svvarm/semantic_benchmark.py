@@ -4,12 +4,12 @@ import argparse
 import asyncio
 import hashlib
 import json
-import math
 import os
 import re
 import time
 from collections import Counter
 from copy import deepcopy
+from operator import attrgetter
 from pathlib import Path
 
 import httpx
@@ -19,6 +19,7 @@ from dotenv import dotenv_values
 
 from .benchmark import ENDPOINT, MODEL
 from .delayed_fixture import DELAYED_METHODS, DELAYED_SEEDS, delayed
+from .retrieval import rank
 from .synthetic import SEMANTIC_SEEDS, semantic, terms
 
 METHODS = ("recent", "bm25", "trace", "iterative", "hierarchical", "full")
@@ -61,25 +62,7 @@ def line(event):
 
 
 def ranks(events, query):
-    query = set(query)
-    docs = [Counter(terms(event.text)) for event in events]
-    counts = Counter(term for doc in docs for term in doc if term in query)
-    avg = sum(d.total() for d in docs) / len(docs)
-    weights = {
-        t: math.log(1 + (len(docs) - n + 0.5) / (n + 0.5)) for t, n in counts.items()
-    }
-    scores = [
-        sum(
-            weight * doc[t] * 2.5 / (doc[t] + 1.5 * (0.25 + 0.75 * doc.total() / avg))
-            for t, weight in weights.items()
-            if doc[t]
-        )
-        for doc in docs
-    ]
-    return [
-        events[i]
-        for i in sorted(range(len(events)), key=lambda i: (-scores[i], -events[i].id))
-    ]
+    return rank(events, query, text=attrgetter("text"), identity=attrgetter("id"))
 
 
 def select(events, cutoff, method):
