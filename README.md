@@ -235,6 +235,8 @@ For an active intent with a declared unit, run `uv run svvarm review-intent --db
 
 To check from Codex or the current Antigravity app, use `svvarm init --review-checkpoint` for new configs or `svvarm config --review-checkpoint` for existing workspaces. The review launcher exposes `review_checkpoint`, which returns only a status and an intent ID. Read the underlying evidence locally with `review-intent`. [Setup and host results](docs/review-checkpoint.md)
 
+Run `uv run svvarm snap-fixture` to inspect a generated SubQ Snap Decisions request offline. The explicit `--live` option sends the generated fixture only. [Snap client and verification](docs/snap-fixture.md)
+
 ## Privacy and trust
 
 Svvarm does not import chat logs, inspect code or forward the project database to Savant. Only explicit MCP tool arguments enter memory. The benchmark constructs its own inputs from fixed presets and has no transcript or database input. The dashboard listens on IPv4 loopback and uses local assets. Its HTTP API has no write or inference endpoint.

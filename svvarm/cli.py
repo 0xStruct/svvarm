@@ -21,6 +21,10 @@ def main():
         from .escalation_benchmark import main as evaluate_escalation
 
         return evaluate_escalation(sys.argv[2:])
+    if sys.argv[1:2] == ["snap-fixture"]:
+        from .snap import main as snap_fixture
+
+        return snap_fixture(sys.argv[2:])
     if sys.argv[1:2] == ["benchmark"]:
         from .benchmark import main as benchmark
 
@@ -85,6 +89,9 @@ def main():
     commands.add_parser(
         "evaluate-escalation",
         help="Compare local follow-up and hosted review on synthetic projects",
+    )
+    commands.add_parser(
+        "snap-fixture", help="Exercise Snap Decisions on a generated fixture"
     )
     review = commands.add_parser(
         "review-intent", help="Check a unit contract in local memory"
