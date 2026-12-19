@@ -1,5 +1,8 @@
 const $ = (s) => document.querySelector(s),
   main = $("#main");
+const staticReplay = document.documentElement.dataset.replay === "static";
+const stateURL = staticReplay ? "./state.json" : "/state";
+const benchmarkURL = staticReplay ? "./benchmark.json" : "/benchmark";
 const esc = (x) =>
   String(x).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const num = (x) => x.toLocaleString("en-US");
@@ -8,6 +11,20 @@ const get = async (path) => {
   if (!r.ok) throw Error(r.status);
   return r.json();
 };
+let replayRecords;
+async function searchEvents(q) {
+  if (!staticReplay) return get("/search?q=" + encodeURIComponent(q));
+  replayRecords ??= get("./memory.json").catch((error) => {
+    replayRecords = undefined;
+    throw error;
+  });
+  const query = q.slice(0, 200).toLowerCase();
+  return (await replayRecords)
+    .filter((r) =>
+      [r.agent, r.topic, r.upstream, r.body].join(" ").toLowerCase().includes(query),
+    )
+    .slice(0, 60);
+}
 let state,
   selected = 0,
   revision = "",
@@ -254,7 +271,7 @@ async function memory() {
     rows = $("#rows");
   async function search() {
     const q = field.value;
-    const events = await get("/search?q=" + encodeURIComponent(q));
+    const events = await searchEvents(q);
     if (q !== field.value) return;
     rows.innerHTML =
       events
@@ -281,7 +298,7 @@ async function memory() {
   await search();
 }
 async function benchmark() {
-  const reports = await get("/benchmark");
+  const reports = await get(benchmarkURL);
   if (page() !== "benchmark") return;
   const names = {
     recent: "Recent history",
@@ -321,9 +338,15 @@ async function benchmark() {
       .join("") +
     "</tbody></table></section>" +
     '<div class="notice"><b>Following the channel IDs matched the full archive.</b><p>Both recovered all 12 routes in this run. The structured links make it possible to trace each plan back to a publisher. Svvarm can also do this locally without a model.</p></div>' +
-    '<section class="trail"><div class="line"><h2>How scoring works</h2></div><div class="cards"><article class="panel"><b>Find the affected agent</b><p>Each of the last 24 plans reads a forwarded value. Only half expect the wrong unit. All earlier plans are closed.</p></article><article class="panel"><b>Show the complete chain</b><p>A hit requires the right recipient and all three visible event IDs. Duplicate, unsupported and incorrect alerts count against precision.</p></article><article class="panel"><b>Read the limits</b><p>One saved provider call per strategy. Evidence counts complete chains in the input. The score does not assess wording or prove a failure was prevented.</p></article></div></section><div class="trail"><a class="action" href="/benchmark" download="svvarm-results.json">Download run data ↓</a></div>';
+    '<section class="trail"><div class="line"><h2>How scoring works</h2></div><div class="cards"><article class="panel"><b>Find the affected agent</b><p>Each of the last 24 plans reads a forwarded value. Only half expect the wrong unit. All earlier plans are closed.</p></article><article class="panel"><b>Show the complete chain</b><p>A hit requires the right recipient and all three visible event IDs. Duplicate, unsupported and incorrect alerts count against precision.</p></article><article class="panel"><b>Read the limits</b><p>One saved provider call per strategy. Evidence counts complete chains in the input. The score does not assess wording or prove a failure was prevented.</p></article></div></section><div class="trail"><a class="action" href="' + benchmarkURL + '" download="svvarm-results.json">Download run data ↓</a></div>';
 }
 async function connect() {
+  if (staticReplay) {
+    main.innerHTML =
+      intro("Connect agents locally", "Use Codex, Antigravity or Claude Code with a shared project database.") +
+      '<section class="panel padding"><h2>Run Svvarm in your workspace</h2><p>The public replay shows a fictional project. To connect your own agents, follow the setup in the <a href="https://github.com/0xStruct/svvarm#connect-local-agents">Svvarm repository</a>.</p><pre>uv run svvarm init\nuv run svvarm check</pre></section>';
+    return;
+  }
   const configs = await get("/config");
   if (page() !== "connect") return;
   main.innerHTML =
@@ -342,7 +365,7 @@ async function load() {
   const id = ++request,
     target = page();
   try {
-    const next = await get("/state");
+    const next = await get(stateURL);
     if (id !== request) return;
     state = next;
     $("#mode").textContent = state.synthetic
@@ -362,9 +385,10 @@ async function load() {
     if (!state.synthetic) poll = setTimeout(load, 2000);
   } catch (err) {
     main.innerHTML =
-      '<p class="empty">Viewer disconnected. Check the local server and reload.</p>';
+      '<p class="empty">' + (staticReplay ? "The replay could not load. Reload to try again." : "Viewer disconnected. Check the local server and reload.") + '</p>';
     console.error(err);
   }
 }
+if (staticReplay) $("#footer").textContent = "Svvarm · Read-only synthetic replay";
 window.onhashchange = load;
 load();

@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 from .connect import configs
 from .memory import Memory
 from .replay import replay, reports
+from .synthetic import AGENTS
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
@@ -16,6 +17,18 @@ ASSETS = {
     "/app.js": ("app.js", "text/javascript"),
     "/app.css": ("app.css", "text/css"),
 }
+
+
+def monitor_state(store, synthetic):
+    state = store.monitor()
+    for alert in state["alerts"]:
+        alert["records"] = [store.event(i) for i in alert["refs"]]
+    agents = {r["agent"] for r in state["events"]} | {
+        r["agent"] for alert in state["alerts"] for r in alert["records"]
+    }
+    return dict(
+        **state, synthetic=synthetic, agents=AGENTS if synthetic else sorted(agents)
+    )
 
 
 def handler(store, synthetic):
@@ -37,25 +50,7 @@ def handler(store, synthetic):
             else:
                 mime = "application/json"
                 if url.path == "/state":
-                    state = store.monitor()
-                    for a in state["alerts"]:
-                        a["records"] = [store.event(i) for i in a["refs"]]
-                    obj = dict(
-                        **state,
-                        synthetic=synthetic,
-                        agents=sorted(
-                            {r["agent"] for r in state["events"]}
-                            | {
-                                e["agent"]
-                                for a in state["alerts"]
-                                for e in a["records"]
-                            }
-                        ),
-                    )
-                    if synthetic:
-                        from .synthetic import AGENTS
-
-                        obj["agents"] = AGENTS
+                    obj = monitor_state(store, synthetic)
                 elif url.path == "/benchmark":
                     obj = reports()
                 elif url.path == "/config":

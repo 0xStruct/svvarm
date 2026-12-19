@@ -8,7 +8,9 @@ See the [implementation plan](docs/implementation-plan.md) for the next release,
 
 ## Start here
 
-Use Python 3.12 or 3.13 and uv. From the repository root, run
+Open the [public synthetic replay](https://0xstruct.github.io/svvarm/) and select Gemini-19 to see how a saved Savant alert links a source, a forwarding report and a pending plan.
+
+To run the replay locally, use Python 3.12 or 3.13 and uv. From the repository root, run
 
 ```sh
 uv sync --frozen --python 3.12

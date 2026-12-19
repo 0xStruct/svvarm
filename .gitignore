@@ -10,6 +10,7 @@ __pycache__/
 .local/
 .DS_Store
 dist/
+/_site/
 
 # Generated, host-specific MCP configs
 /.codex/config.toml
