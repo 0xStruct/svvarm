@@ -1,0 +1,84 @@
+{
+  "fixture": "Synthetic print card",
+  "checkout_baseline": "7132edd",
+  "trials": [
+    {
+      "host": "Codex CLI",
+      "agent": "codex",
+      "alert": 1,
+      "citations": [
+        2,
+        1
+      ],
+      "seconds_from_work_start": {
+        "work_started": 0.0,
+        "published": 0.399,
+        "work_finished": 24.002,
+        "inbox_checked": 26.127,
+        "inbox_response": 26.131,
+        "output_mtime": 30.572
+      },
+      "subscriptions": 0,
+      "notifications": 0,
+      "output": "57 mm",
+      "version": "0.179.0-alpha.5.1"
+    },
+    {
+      "host": "Antigravity CLI",
+      "agent": "antigravity",
+      "alert": 1,
+      "citations": [
+        2,
+        1
+      ],
+      "seconds_from_work_start": {
+        "work_started": 0.0,
+        "published": 0.511,
+        "work_finished": 24.005,
+        "inbox_checked": 28.478,
+        "inbox_response": 28.481,
+        "output_mtime": 48.443
+      },
+      "subscriptions": 0,
+      "notifications": 0,
+      "output": "57 mm",
+      "version": "1.5.31"
+    },
+    {
+      "host": "Antigravity desktop app",
+      "agent": "antigravity",
+      "alert": 1,
+      "citations": [
+        2,
+        1
+      ],
+      "seconds_from_work_start": {
+        "work_started": 0.0,
+        "published": 0.46,
+        "work_finished": 24.005,
+        "inbox_checked": 159.82,
+        "inbox_response": 159.829,
+        "output_mtime": 162.46
+      },
+      "subscriptions": 0,
+      "notifications": 0,
+      "output": "57 mm",
+      "version": "2.42.0"
+    }
+  ],
+  "other_attempts": [
+    {
+      "host": "Antigravity CLI",
+      "outcome": "Timed out after 100 seconds. Alert was stored during preparation. No post-publication inbox request or output edit was recorded."
+    },
+    {
+      "host": "Antigravity desktop app",
+      "outcome": "Initial session initialized MCP and listed tools. It stopped before work because it could not invoke the lazily loaded tools. The retry used eager loading for three tools in the workspace entry."
+    },
+    {
+      "host": "Antigravity IDE (standalone)",
+      "version": "2.10.0",
+      "outcome": "Startup did not yield an inspectable window. The user asked to continue with the current desktop app."
+    }
+  ]
+}

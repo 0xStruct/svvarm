@@ -346,3 +346,51 @@ async def recovery_handoff(path):
 
 def test_recovery_handoff(tmp_path):
     anyio.run(recovery_handoff, tmp_path / "db")
+
+
+def test_revision_reaches_next_inbox_check_during_work(tmp_path):
+    """Exercise the check-before-write workflow with independent MCP sessions."""
+
+    async def run(path):
+        unsolicited = []
+
+        async def receive(message):
+            if isinstance(message, types.ServerNotification) and isinstance(
+                message.root, types.ResourceUpdatedNotification
+            ):
+                unsolicited.append(message.root.params.uri)
+
+        async with (
+            client(path, "worker", receive) as worker,
+            client(path, "release-desk") as publisher,
+        ):
+            plan = await call(
+                worker,
+                "announce_intent",
+                topic="print/trim",
+                body="Prepare a test print card",
+                cursor=0,
+            )
+            assert plan["changes"] == []
+            published = await call(
+                publisher,
+                "publish_memory",
+                kind="decision",
+                topic="print/trim",
+                body="Use a trim width of 57 mm",
+                evidence="Synthetic release sheet row 2",
+            )
+            assert published["routed"] == 1
+            changes = await call(worker, "check_inbox", cursor=plan["cursor"])
+            (change,) = changes["changes"]
+            packet = await call(worker, "get_alert", alert=change["alert"])
+            assert change["kind"] == "new"
+            assert packet["alert"]["recipient"] == "worker"
+            assert [item["id"] for item in packet["evidence"]] == [
+                published["event"],
+                plan["event"],
+            ]
+            assert packet["evidence"][0]["body"] == "Use a trim width of 57 mm"
+            assert unsolicited == []
+
+    anyio.run(run, tmp_path / "active.sqlite")

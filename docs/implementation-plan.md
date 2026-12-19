@@ -95,7 +95,7 @@ The [evaluation report](evaluation.md) contains the measured recovery, context c
 ## Phase 7 — Pilot with Codex and Antigravity
 
 - [x] **7.1** Generate the Antigravity workspace configuration and verify both local launchers with `svvarm check`. A synthetic CLI trial confirmed that Antigravity read a Codex intent and published a decision whose alert and evidence Codex retrieved.
-- [ ] **7.2** Test whether an alert reaches an agent during active work through a notification or at its next inbox check. Include the Antigravity IDE.
+- [x] **7.2** Verify alert delivery during active work in Codex CLI, Antigravity CLI and the current Antigravity desktop app. The desktop app replaced the standalone IDE at the user’s request. All three hosts retrieved the revision on the next explicit check, before editing. [Trial report](active-alerts.md)
 - [ ] **7.3** Compare matched coding and recovery runs in both hosts. Track native compactions where exposed and report controlled restarts separately.
 - [ ] **7.4** Evaluate Savant where evidence only becomes relevant after several later discoveries. Compare full context with BM25 and iterative retrieval at comparable false-alert rates.
 
